@@ -173,8 +173,7 @@ ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .pn .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1}
 .slot{height:220px;border-radius:16px;background:#111;display:grid;place-items:center;color:#fff9;font-size:13px;text-align:center;padding:10px}
-.ytbox{position:fixed;z-index:70;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px #0007;display:none}
-.ytbox.show{display:block}
+.ytbox{position:fixed;z-index:70;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px #0007;left:-9999px;top:0;width:206px;height:200px}
 .ytbox iframe{width:100%;height:100%;border:0;display:block}
 .dockbar{position:fixed;z-index:71;display:none;align-items:center;gap:4px;background:#1b1214;color:#fff;border-radius:12px 12px 0 0;padding:3px 4px 3px 8px;font-size:12px;cursor:grab;touch-action:none;user-select:none}
 .dockbar::before{content:"⠿";opacity:.6;font-size:13px}
@@ -459,24 +458,28 @@ function place(){const box=$('ytbox'),bar=$('dockbar');
   else if(mode==='dock'){const app=$('app').getBoundingClientRect(),w=206,h=200,bh=30;let right=dockPos?dockPos.r:Math.max(10,innerWidth-app.right+10),bottom=dockPos?dockPos.b:parseInt(getComputedStyle(document.documentElement).getPropertyValue('--tab'))+14;right=Math.min(Math.max(4,right),innerWidth-w-4);bottom=Math.min(Math.max(4,bottom),innerHeight-h-bh-4);
     Object.assign(box.style,{left:'auto',right:right+'px',top:'auto',bottom:bottom+'px',width:w+'px',height:h+'px',borderRadius:'0 0 14px 14px'});box.classList.add('show');
     Object.assign(bar.style,{right:right+'px',bottom:(bottom+h)+'px',width:w+'px'});bar.classList.add('show')}
-  else{box.classList.remove('show');bar.classList.remove('show')}}
+  else{box.classList.remove('show');Object.assign(box.style,{left:'-9999px',right:'auto',top:'0',bottom:'auto'});bar.classList.remove('show')}}
 let dockPos=null;
 {let d0=null;const bar=$('dockbar');bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=$('ytbox').getBoundingClientRect();d0={x:e.clientX,y:e.clientY,r:innerWidth-r.right,b:innerHeight-r.bottom};bar.setPointerCapture(e.pointerId)});
  bar.addEventListener('pointermove',e=>{if(!d0)return;dockPos={r:d0.r-(e.clientX-d0.x),b:d0.b-(e.clientY-d0.y)};place()});bar.addEventListener('pointerup',()=>d0=null);bar.addEventListener('pointercancel',()=>d0=null)}
 addEventListener('resize',place);$('sheet').querySelector('.pn').addEventListener('scroll',()=>mode==='sheet'&&place());
-async function playAt(i){idx=i;const s=list()[i];$('dockt').textContent=s.t+' · '+s.a;if(mode==='off')mode=$('sheet').classList.contains('open')?'sheet':'dock';place();
-  const r=await loadYT();if(r==='fail'||!window.YT){$('slot').textContent='Không tải được trình phát nhạc. Kiểm tra kết nối mạng.';mode='off';place();return}
-  if(!player){player=new YT.Player('ytp',{width:'100%',height:'100%',videoId:s.id,playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1},
-    events:{onReady:e=>{e.target.setVolume(70);e.target.playVideo()},onStateChange:e=>{playing=e.data===1;$('disc').classList.toggle('spin',playing);$('ptoggle').textContent=playing?'❚❚':'▶';if(e.data===0)step(1);renderSongs()},onError:()=>step(1)}})}
-  else player.loadVideoById(s.id);renderSongs()}
+let pReady=false,pending=false,ytFail=false;
+function makePlayer(){loadYT().then(r=>{if(r==='fail'||!window.YT){ytFail=true;return}
+  player=new YT.Player('ytp',{width:'100%',height:'100%',videoId:list()[idx].id,playerVars:{playsinline:1,rel:0,modestbranding:1},
+    events:{onReady:e=>{pReady=true;e.target.setVolume(70);if(pending){pending=false;e.target.playVideo()}},onStateChange:e=>{playing=e.data===1;$('disc').classList.toggle('spin',playing);$('ptoggle').textContent=playing?'❚❚':'▶';if(playing){const s=list()[idx];$('dockt').textContent=s.t+' · '+s.a}if(e.data===0)step(1);renderSongs()},onError:()=>step(1)}})})}
+function playAt(i){idx=i;const s=list()[i];$('dockt').textContent=s.t+' · '+s.a;
+  if(ytFail){$('slot').textContent='Không tải được trình phát nhạc. Kiểm tra kết nối mạng.';mode='off';place();return}
+  if(mode==='off')mode=$('sheet').classList.contains('open')?'sheet':'dock';place();
+  if(pReady){const cur=(player.getVideoData&&player.getVideoData().video_id)||'';if(cur===s.id)player.playVideo();else player.loadVideoById(s.id)}else pending=true;renderSongs()}
+makePlayer();
 function step(d){const n=list().length;playAt((idx+d+n)%n)}
-function startMusic(){mode='dock';playAt(idx)}
-function openSheet(){$('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');renderSongs();if(player){mode='sheet';setTimeout(place,460);place()}}
-function closeSheet(){$('sheet').classList.remove('open');$('sheet').setAttribute('aria-hidden','true');mode=player&&playing?'dock':'off';place()}
+function startMusic(){mode='dock';playAt(idx);setTimeout(()=>{if(!playing&&mode==='dock')$('dockt').textContent='Chạm ▶ trong khung để nghe nhạc'},3500)}
+function openSheet(){$('sheet').classList.add('open');$('sheet').setAttribute('aria-hidden','false');renderSongs();if(pReady&&(playing||mode==='dock')){mode='sheet';setTimeout(place,460);place()}}
+function closeSheet(){$('sheet').classList.remove('open');$('sheet').setAttribute('aria-hidden','true');mode=playing?'dock':'off';place()}
 $('disc').addEventListener('click',openSheet);$('sclose').addEventListener('click',closeSheet);$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-$('ptoggle').addEventListener('click',()=>{if(!player)return playAt(idx);playing?player.pauseVideo():player.playVideo()});
+$('ptoggle').addEventListener('click',()=>{if(!pReady||!playing&&mode==='off')return playAt(idx);playing?player.pauseVideo():player.playVideo()});
 $('pnext').addEventListener('click',()=>step(1));$('pprev').addEventListener('click',()=>step(-1));$('dnext').addEventListener('click',()=>step(1));$('dlist').addEventListener('click',openSheet);
-$('dclose').addEventListener('click',()=>{if(player)player.pauseVideo();mode='off';place()});
+$('dclose').addEventListener('click',()=>{if(pReady)player.pauseVideo();pending=false;mode='off';place()});
 
 /* ======================= LIGHTBOX (focus · zoom · swipe) ======================= */
 const lb=$('lb'),img=$('lbimg');let li=0,sc=1,tx=0,ty=0,auto=null,ptrs=new Map(),gs=null;
