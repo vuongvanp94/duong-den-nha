@@ -79,6 +79,7 @@ details li{display:list-item;border:0;padding:0;font-size:15px;color:var(--ink)}
 .me{width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 0 #1a73e880,0 2px 8px #0005;animation:pl 1.8s infinite}
 .flow{stroke-dasharray:10 12;animation:fl 1.2s linear infinite}
 @keyframes fl{to{stroke-dashoffset:-22}}
+.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
 .leaflet-container{font-family:"Be Vietnam Pro",system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){.flow,.me,.dot.live{animation:none}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.mapwrap{position:relative;height:58vh;min-height:360px}.side{padding-top:18px}}
@@ -134,7 +135,7 @@ details li{display:list-item;border:0;padding:0;font-size:15px;color:var(--ink)}
         <li>Nút Google Maps được cài sẵn cửa vào và ngõ 6 làm điểm đi qua, nên Google dẫn đúng lối vào nhà.</li>
       </ol>
     </details>
-    <p class="foot">Bản đồ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, © CARTO. Tính đường: OSRM. Lối vào ngõ 6 đối chiếu với Google Maps (11/2026).</p>
+    <p class="foot">Bản đồ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Tính đường: OSRM. Lối vào ngõ 6 đối chiếu với Google Maps (11/2026).</p>
   </section>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -172,7 +173,8 @@ function nearLine(p,line){const kx=103571,ky=110700;let best=1e9,at=0,acc=0,tot=
 // ---------- map ----------
 const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
 const map=L.map('map',{zoomControl:false,attributionControl:true}).setView(ll(H),16);
-L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
+if(dark)map.getContainer().classList.add('dk');
 L.control.zoom({position:'bottomleft'}).addTo(map);
 const icon=(cls,html,size)=>L.divIcon({className:'',html:`<div class="pin ${cls}">${html}</div>`,iconSize:[size,size],iconAnchor:[size/2,size/2]});
 const tip=(m,t,dir,keep)=>m.bindTooltip(t,{permanent:true,direction:dir||'right',offset:[dir==='left'?-18:18,0],className:'lbl'+(keep?' keep':'')});
