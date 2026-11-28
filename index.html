@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đường đến nhà · Thác Hàn, Móng Cái</title>
+<meta name="description" content="Bản đồ dẫn đường đến nhà ở khu phố Thác Hàn, Móng Cái, theo vị trí hiện tại của bạn.">
+<meta name="theme-color" content="#c8102e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: thân thiện, rõ ràng, như người nhà gọi điện chỉ đường.
+   IDEA: màn hình dẫn đường trên điện thoại: bản đồ thật, chấm xanh là bạn, đường đỏ là chặng cuối vào nhà.
+   PICTURE: bản đồ sống chiếm nửa màn hình, chấm vị trí, tuyến đường tự tính.
+   COLOUR+TYPE: trắng, mực xanh lục đậm, đỏ cưới làm tuyến, xanh định vị cho "bạn", vàng cho nhà; Be Vietnam Pro.
+   LAYOUT: điện thoại xếp dọc bản đồ → thẻ gợi ý → các bước; máy tính bản đồ trái cố định, nội dung phải. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1713);--ink:light-dark(#17241c,#e8efe9);--mute:light-dark(#5b6b60,#9fb0a5);
+--line:light-dark(#e3e8df,#26342c);--soft:light-dark(#f3f6f0,#16211b);
+--red:light-dark(#c8102e,#ff4b5f);--blue:#1a73e8;--gold:light-dark(#d99a00,#f2b62e);--green:light-dark(#24543a,#7cc49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);min-height:100dvh}
+.mapwrap{position:sticky;top:0;height:100dvh}
+#map{position:absolute;inset:0;background:var(--soft)}
+.top{position:absolute;z-index:500;left:max(14px,env(safe-area-inset-left));right:14px;top:max(14px,env(safe-area-inset-top));display:flex;gap:8px;align-items:flex-start;pointer-events:none}
+.chip{pointer-events:auto;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 24px #0002;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;max-width:100%}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.dot.live{background:var(--blue);box-shadow:0 0 0 0 #1a73e880;animation:pl 1.8s infinite}
+@keyframes pl{to{box-shadow:0 0 0 10px #1a73e800}}
+.mapbtns{position:absolute;z-index:500;right:14px;bottom:24px;display:grid;gap:8px}
+.mapbtns button{width:48px;height:48px;border-radius:14px;padding:0;justify-content:center;box-shadow:0 6px 20px #0002}
+.side{padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px) 40px;display:grid;gap:22px;align-content:start}
+.brand{font-size:14px;color:var(--mute);margin:0}
+h1{font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:4px 0 0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:20px;line-height:1.2;margin:0 0 10px}
+.card{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--bg)}
+.rec{border-color:var(--red);box-shadow:0 10px 30px light-dark(#c8102e1f,#0006)}
+.rec small{display:block;color:var(--mute);font-size:14px}
+.rec h3{font-size:24px;line-height:1.15;margin:4px 0 6px;text-wrap:balance}
+.big{font-size:17px;margin:0 0 14px}
+.big b{font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:inherit;font-size:15px;font-weight:600;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.primary{background:var(--red);border-color:var(--red);color:#fff}
+.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.2em}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 4px;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+.n{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+li.go .n{background:var(--blue)}
+li.home .n{background:var(--gold);color:#17241c}
+li b{display:block;font-weight:600;line-height:1.3}
+li span{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:2px}
+li em{font-style:normal;font-weight:600;white-space:nowrap;font-size:14px;padding-top:2px}
+.alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.alt button{flex-direction:column;align-items:flex-start;justify-content:center;padding:10px 14px;min-height:64px;line-height:1.25;text-align:left}
+.alt button small{font-weight:400;color:var(--mute);font-size:13px}
+.alt button[aria-pressed=true]{border-color:var(--red);background:light-dark(#c8102e0d,#ff4b5f1a)}
+details{border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details ol{list-style:decimal;padding-left:20px;gap:8px;margin-bottom:14px}
+details li{display:list-item;border:0;padding:0;font-size:15px;color:var(--ink)}
+.foot{font-size:13px;color:var(--mute)}
+.foot a{color:inherit}
+/* map pieces */
+.pin{display:grid;place-items:center;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px #0004;font-weight:700;color:#fff}
+.pin.home{background:var(--gold);width:38px;height:38px}
+.pin.lm{background:#17241c;width:28px;height:28px;font-size:13px}
+.pin.gas{background:#2b6cb0;width:28px;height:28px;font-size:12px}
+.lbl{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font:600 12.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px #0002}
+.leaflet-tooltip.lbl:before{display:none}
+.lowz .lbl:not(.keep){display:none}
+.me{width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 0 #1a73e880,0 2px 8px #0005;animation:pl 1.8s infinite}
+.flow{stroke-dasharray:10 12;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-22}}
+.leaflet-container{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+@media(prefers-reduced-motion:reduce){.flow,.me,.dot.live{animation:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.mapwrap{position:relative;height:58vh;min-height:360px}.side{padding-top:18px}}
+@media(max-width:420px){.alt{grid-template-columns:minmax(0,1fr)}.rec h3{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="mapwrap">
+    <div id="map" role="region" aria-label="Bản đồ đường đến nhà"></div>
+    <div class="top"><div class="chip" id="chip" role="status"><span class="dot" id="dot"></span><span id="chipT">Chưa bật vị trí</span></div></div>
+    <div class="mapbtns">
+      <button id="fitMe" type="button" aria-label="Về vị trí của tôi" title="Vị trí của tôi"><svg viewBox="-12 -12 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle r="6"/><circle r="2" fill="currentColor"/><path d="M0 -11V-8M0 8V11M-11 0H-8M8 0H11"/></svg></button>
+      <button id="fitHome" type="button" aria-label="Xem khu nhà" title="Khu nhà"><svg viewBox="-12 -12 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M-8 0 0 -8 8 0M-6 -2V8H6V-2"/></svg></button>
+    </div>
+  </section>
+  <section class="side">
+    <div>
+      <p class="brand">Khu phố Thác Hàn · Móng Cái, Quảng Ninh</p>
+      <h1>Đường đến nhà</h1>
+    </div>
+    <div class="card rec" id="rec">
+      <small id="recK">Gợi ý cho bạn</small>
+      <h3 id="recT">Bật vị trí để trang chọn đường ngắn nhất từ chỗ bạn</h3>
+      <p class="big" id="recS">Trang chỉ dùng vị trí ngay trên máy bạn để vẽ đường, không lưu lại.</p>
+      <div class="actions">
+        <button id="locate" class="blue" type="button">Dùng vị trí của tôi</button>
+        <a id="gmaps" class="btn primary" href="#" target="_blank" rel="noopener">Dẫn đường bằng Google Maps</a>
+        <button id="share" type="button">Gửi trang này</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </div>
+    <div>
+      <h2 id="stepsH">Các bước</h2>
+      <ol id="steps"></ol>
+    </div>
+    <div>
+      <h2>Đi từ cây xăng Pvoil Ninh Dương</h2>
+      <p class="brand" style="margin:-4px 0 10px">Cây xăng nằm trên đường Tuệ Tĩnh. Chọn một cách để xem trên bản đồ.</p>
+      <div class="alt" role="group" aria-label="Hai cách đi từ cây xăng">
+        <button type="button" data-fix="r1" aria-pressed="false">Đường 1 · qua cổng chào<small>khoảng 1,2 km · có cổng chào và nhà thờ làm mốc</small></button>
+        <button type="button" data-fix="r2" aria-pressed="false">Đường 2 · vào từ phía dưới<small>khoảng 1,0 km · ít rẽ hơn</small></button>
+      </div>
+    </div>
+    <details>
+      <summary>Trang chọn đường như thế nào?</summary>
+      <ol>
+        <li>Mọi đường vào nhà đều phải qua <b>ngõ 6</b>, và chỉ có hai lối vào ngõ 6: từ <b>cổng chào giáo xứ</b> đi xuống, hoặc từ <b>đầu dưới Đường Nhà Thờ</b> đi lên.</li>
+        <li>Trang chia hai lối đó thành 5 cửa vào: cổng chào vào từ phía đông, phía tây hoặc phía bắc; đầu dưới vào từ phía đông hoặc phía tây nam.</li>
+        <li>Từ vị trí của bạn, trang tính quãng đường thật theo mạng đường (dịch vụ OSRM, dữ liệu OpenStreetMap) đến từng cửa vào, cộng thêm đoạn cố định từ cửa đó tới nhà (khoảng 250 m từ cổng chào, 360 m từ đầu dưới).</li>
+        <li>Cửa nào có tổng ngắn nhất thì chọn. Nếu hai lối chênh nhau dưới 60 m thì ưu tiên cổng chào vì dễ nhận ra.</li>
+        <li>Nếu bạn đang đứng ngay trên Đường Nhà Thờ hoặc trong ngõ 6, trang chỉ thẳng vào ngõ. Nếu mất mạng, trang dùng bảng tính sẵn theo hướng và khoảng cách từ nhà.</li>
+        <li>Nút Google Maps được cài sẵn cửa vào và ngõ 6 làm điểm đi qua, nên Google dẫn đúng lối vào nhà.</li>
+      </ol>
+    </details>
+    <p class="foot">Bản đồ © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, © CARTO. Tính đường: OSRM. Lối vào ngõ 6 đối chiếu với Google Maps (11/2026).</p>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const D={"home":[21.505967,107.955705],"gate":[21.506886,107.956148],"corner":[21.503596,107.95718],"ngo6":[21.50567,107.956341],"church":[21.5077921,107.9552156],"gas":[21.5077933,107.9600558],"tailG":[[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"tailC":[[21.503596,107.95718],[21.503932,107.956957],[21.50425,107.956735],[21.50452,107.956642],[21.504934,107.956481],[21.505256,107.956378],[21.50541,107.956333],[21.505641,107.956342],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"alley":[[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"street":[[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505641,107.956342],[21.50541,107.956333],[21.505256,107.956378],[21.504934,107.956481],[21.50452,107.956642],[21.50425,107.956735],[21.503932,107.956957],[21.503596,107.95718]],"r1":[[21.507752,107.960302],[21.506351,107.960031],[21.50535,107.9598],[21.504768,107.959646],[21.504641,107.959577],[21.504527,107.959503],[21.504318,107.959392],[21.504198,107.959321],[21.503955,107.959256],[21.504018,107.958973],[21.504036,107.958833],[21.504043,107.958719],[21.504036,107.958075],[21.504029,107.958031],[21.504023,107.958021],[21.503995,107.957977],[21.503979,107.95795],[21.504024,107.957926],[21.504479,107.957574],[21.504618,107.957438],[21.504919,107.957205],[21.505206,107.957008],[21.505358,107.956953],[21.505635,107.956837],[21.505891,107.956735],[21.506043,107.956683],[21.506242,107.956657],[21.506582,107.956598],[21.506805,107.956544],[21.506847,107.956396],[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"r2":[[21.507752,107.960302],[21.506351,107.960031],[21.50535,107.9598],[21.504768,107.959646],[21.504641,107.959577],[21.504527,107.959503],[21.504318,107.959392],[21.504198,107.959321],[21.503955,107.959256],[21.504018,107.958973],[21.504036,107.958833],[21.504043,107.958719],[21.504036,107.958075],[21.504029,107.958031],[21.504023,107.958021],[21.503995,107.957977],[21.503979,107.95795],[21.503894,107.957766],[21.503763,107.957553],[21.503596,107.95718],[21.503932,107.956957],[21.50425,107.956735],[21.50452,107.956642],[21.504934,107.956481],[21.505256,107.956378],[21.50541,107.956333],[21.505641,107.956342],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"arms":[[21.506858,107.95635],[21.506933,107.95595],[21.50706,107.956165],[21.503682,107.95737],[21.503527,107.957]],"samples":"00033334441111000033333333311000000333333300000003333333333000003333333333300000333333333330000333333333300000333333333333333033"};
+const $=id=>document.getElementById(id);
+const OSRM='https://router.project-osrm.org';
+const T_G=228,T_C=339;                     // đoạn cố định: cửa vào -> nhà (m)
+const ARMS=[
+ {e:'G',tail:21+T_G,name:'cổng chào giáo xứ',s1:'Đến cổng chào giáo xứ Ninh Dương',d1:'Bạn đi từ phía đường Ninh Dương vào. Cổng chào ở ngã tư, nhà thờ ở phía trước bên phải.',s2:'Rẽ trái, đi qua cổng chào'},
+ {e:'G',tail:21+T_G,name:'cổng chào giáo xứ',s1:'Đến cổng chào giáo xứ Ninh Dương',d1:'Bạn đi từ phía nhà thờ sang. Qua nhà thờ (bên trái) khoảng 80 m là tới ngã tư có cổng chào.',s2:'Rẽ phải, đi qua cổng chào'},
+ {e:'G',tail:19+T_G,name:'cổng chào giáo xứ',s1:'Đến cổng chào giáo xứ Ninh Dương',d1:'Bạn đi từ phía bắc xuống. Cổng chào ở ngã tư phía trước.',s2:'Đi thẳng qua ngã tư, qua cổng chào'},
+ {e:'C',tail:22+T_C,name:'đầu dưới Đường Nhà Thờ',s1:'Đến đầu dưới Đường Nhà Thờ',d1:'Từ ngã ba gặp đường Ninh Dương, đi theo đường nhỏ khoảng 90 m.',s2:'Rẽ phải vào Đường Nhà Thờ'},
+ {e:'C',tail:20+T_C,name:'đầu dưới Đường Nhà Thờ',s1:'Đến đầu dưới Đường Nhà Thờ',d1:'Bạn đi từ phía tây nam lên.',s2:'Rẽ trái vào Đường Nhà Thờ'}];
+const FIX={
+ r1:{name:'Đường 1 · qua cổng chào',sum:'Khoảng 1,2 km, đi xe 3–4 phút từ cây xăng.',e:'G',steps:[
+  ['Xuất phát từ cây xăng Pvoil Ninh Dương','Đi thẳng theo đường Tuệ Tĩnh, hướng về phía nam.','450 m'],['Rẽ phải vào đường nhỏ','Đi đến ngã ba gặp đường Ninh Dương.','130 m'],
+  ['Rẽ phải vào đường Ninh Dương','Đi thẳng theo đường Ninh Dương.','350 m'],['Rẽ trái','Cổng chào giáo xứ ở ngay bên tay trái. Nếu đã đi ngang nhà thờ (bên phải) là quá cổng chào khoảng 80 m.','40 m'],
+  ['Rẽ trái, đi qua cổng chào','Vào ngõ 7, Đường Nhà Thờ, đi thẳng đến đầu ngõ 6.','140 m'],['Rẽ phải vào ngõ 6','Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.','80 m']]},
+ r2:{name:'Đường 2 · vào từ phía dưới',sum:'Khoảng 1,0 km, đi xe khoảng 3 phút từ cây xăng.',e:'C',steps:[
+  ['Xuất phát từ cây xăng Pvoil Ninh Dương','Đi thẳng theo đường Tuệ Tĩnh, hướng về phía nam.','450 m'],['Rẽ phải vào đường nhỏ','Đi đến ngã ba gặp đường Ninh Dương.','130 m'],
+  ['Đi thẳng qua ngã ba','Không rẽ vào đường Ninh Dương, cứ đi thẳng xuống.','90 m'],['Rẽ phải vào Đường Nhà Thờ','Đi thẳng lên đến đầu ngõ 6.','250 m'],['Rẽ trái vào ngõ 6','Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.','80 m']]}};
+const H=D.home, ll=a=>L.latLng(a[0],a[1]);
+const dist=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const bearing=(a,b)=>{const r=Math.PI/180,y=Math.sin((b[1]-a[1])*r)*Math.cos(b[0]*r),x=Math.cos(a[0]*r)*Math.sin(b[0]*r)-Math.sin(a[0]*r)*Math.cos(b[0]*r)*Math.cos((b[1]-a[1])*r);return(Math.atan2(y,x)/r+360)%360};
+const DIRS=['bắc','đông bắc','đông','đông nam','nam','tây nam','tây','tây bắc'];
+const km=m=>m<950?Math.round(m/10)*10+' m':(m/1000).toLocaleString('vi-VN',{maximumFractionDigits:1})+' km';
+const mins=s=>{const m=Math.max(1,Math.round(s/60));return m<60?m+' phút':Math.floor(m/60)+' giờ '+(m%60?m%60+' phút':'')};
+// nearest distance from point to polyline (metres, local flat approx) + fraction along it
+function nearLine(p,line){const kx=103571,ky=110700;let best=1e9,at=0,acc=0,tot=0;const seg=[];
+  for(let i=1;i<line.length;i++){const ax=(line[i-1][1]-p[1])*kx,ay=(line[i-1][0]-p[0])*ky,bx=(line[i][1]-p[1])*kx,by=(line[i][0]-p[0])*ky,dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy||1;
+   let t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l2));const qx=ax+t*dx,qy=ay+t*dy,d=Math.hypot(qx,qy),len=Math.sqrt(l2);if(d<best){best=d;at=acc+t*len}acc+=len}
+  return{d:best,at,tot:acc}}
+// ---------- map ----------
+const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
+const map=L.map('map',{zoomControl:false,attributionControl:true}).setView(ll(H),16);
+L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{subdomains:'abcd',maxZoom:20,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+L.control.zoom({position:'bottomleft'}).addTo(map);
+const icon=(cls,html,size)=>L.divIcon({className:'',html:`<div class="pin ${cls}">${html}</div>`,iconSize:[size,size],iconAnchor:[size/2,size/2]});
+const tip=(m,t,dir,keep)=>m.bindTooltip(t,{permanent:true,direction:dir||'right',offset:[dir==='left'?-18:18,0],className:'lbl'+(keep?' keep':'')});
+const SV=(d,f)=>`<svg viewBox="-8 -8 16 16" width="15" height="15" fill="${f?'#fff':'none'}" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC={home:SV('<path d="M-6 0 0 -6 6 0M-4 -1V6H4V-1"/>'),cross:SV('<path d="M0 -6V6M-4 -2H4"/>'),gate:SV('<path d="M-6 6V-2Q0 -8 6 -2V6M-3 6V1Q0 -2 3 1V6"/>'),pump:SV('<path d="M-5 6V-6H2V6M-5 -1H2M2 -2 5 1V4"/>'),up:SV('<path d="M0 6V-5M-4 -1 0 -5 4 -1"/>'),six:'6'};
+const lineRed=dark?'#ff4b5f':'#c8102e';
+L.polyline(D.street.map(ll),{color:lineRed,weight:3,opacity:.25,dashArray:'4 6'}).addTo(map);
+L.polyline(D.alley.map(ll),{color:lineRed,weight:3,opacity:.35,dashArray:'4 6'}).addTo(map);
+tip(L.marker(ll(H),{icon:icon('home',IC.home,38),zIndexOffset:900}).addTo(map),'<b>Nhà mình</b>','left',true);
+tip(L.marker(ll(D.gate),{icon:icon('lm',IC.gate,28)}).addTo(map),'Cổng chào giáo xứ','left');
+tip(L.marker(ll(D.church),{icon:icon('lm',IC.cross,28)}).addTo(map),'Nhà thờ giáo xứ Ninh Dương');
+tip(L.marker(ll(D.corner),{icon:icon('lm',IC.up,28)}).addTo(map),'Đầu dưới Đường Nhà Thờ');
+tip(L.marker(ll(D.ngo6),{icon:icon('lm','6',28)}).addTo(map),'Ngõ 6');
+tip(L.marker(ll(D.gas),{icon:icon('gas',IC.pump,28)}).addTo(map),'Cây xăng Pvoil Ninh Dương','left');
+const zc=()=>map.getContainer().classList.toggle('lowz',map.getZoom()<15);map.on('zoomend',zc);zc();
+const layer=L.layerGroup().addTo(map);
+let me=null,meAcc=null;
+// ---------- UI helpers ----------
+function chip(t,live){$('chipT').textContent=t;$('dot').classList.toggle('live',!!live)}
+function setRec(k,t,s){$('recK').textContent=k;$('recT').textContent=t;$('recS').textContent=s}
+function steps(head,arr){$('stepsH').textContent=head;const last=arr.length-1;
+  $('steps').innerHTML=arr.map((s,i)=>`<li class="${s.c||''}"><div class="n">${s.c==='home'?'★':i+1}</div><div><b></b><span></span></div><em></em></li>`).join('');
+  [...$('steps').children].forEach((li,i)=>{li.querySelector('b').textContent=arr[i].t;li.querySelector('span').textContent=arr[i].d||'';li.querySelector('em').textContent=arr[i].m||''})}
+const HOME_STEP={t:'Đến nhà mình',c:'home',d:'Gọi cho nhà nếu cần người ra đón ở đầu ngõ.'};
+function gmapsUrl(via){const w=via.map(p=>p[0]+','+p[1]).join('%7C');return`https://www.google.com/maps/dir/?api=1&destination=${H[0]},${H[1]}${w?'&waypoints='+w:''}&travelmode=driving`}
+function setG(via){$('gmaps').href=gmapsUrl(via)}
+function armSteps(a,firstM){const tailMid=a.e==='G'?['Vào ngõ 7, Đường Nhà Thờ, đi thẳng đến đầu ngõ 6.','140 m']:['Đi thẳng lên đến đầu ngõ 6.','250 m'];
+  return[{t:a.s1,d:a.d1+' Google Maps sẽ dẫn bạn tới đây.',m:firstM,c:'go'},{t:a.s2,d:tailMid[0],m:tailMid[1]},{t:a.e==='G'?'Rẽ phải vào ngõ 6':'Rẽ trái vào ngõ 6',d:'Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.',m:'80 m'},HOME_STEP]}
+function drawTail(e){const tail=(e==='G'?D.tailG:D.tailC).map(ll);
+  L.polyline(tail,{color:lineRed,weight:7,opacity:.95,lineCap:'round',className:matchMedia('(prefers-reduced-motion: reduce)').matches?'':'flow'}).addTo(layer)}
+// ---------- fixed routes from the gas station ----------
+function showFix(k){stopFollow();const f=FIX[k];layer.clearLayers();
+  L.polyline(D[k].map(ll),{color:lineRed,weight:7,opacity:.95,lineCap:'round'}).addTo(layer);
+  map.fitBounds(L.latLngBounds(D[k].map(ll)).pad(.15));
+  document.querySelectorAll('[data-fix]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fix===k)));
+  setRec('Cách đi bạn chọn',f.name,f.sum);setG(f.e==='G'?[D.gate,D.ngo6]:[D.corner,D.ngo6]);
+  steps('Các bước từ cây xăng',f.steps.map(s=>({t:s[0],d:s[1],m:s[2]})).concat([HOME_STEP]));$('hint').textContent=''}
+document.querySelectorAll('[data-fix]').forEach(b=>b.addEventListener('click',()=>showFix(b.dataset.fix)));
+// ---------- the decision ----------
+function fallbackArm(p){const b=bearing(H,p),r=dist(H,p)/1000,R=[.4,.8,1.5,3,6,12,25,60];let best=0,bv=1e9;
+  R.forEach((rr,i)=>{for(let j=0;j<16;j++){let da=Math.abs(b-j*22.5);da=Math.min(da,360-da)/22.5;const dr=Math.log(Math.max(r,.05)/rr)/Math.LN2,v=da*da+dr*dr;if(v<bv){bv=v;best=+D.samples[i*16+j]}}});return best}
+async function getJSON(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error(r.status);const j=await r.json();if(j.code!=='Ok')throw new Error(j.code);return j}finally{clearTimeout(t)}}
+async function chooseArm(p){
+  const pts=[[p[1],p[0]]].concat(D.arms.map(a=>[a[1],a[0]])).map(c=>c[0].toFixed(6)+','+c[1].toFixed(6)).join(';');
+  const j=await getJSON(`${OSRM}/table/v1/driving/${pts}?sources=0&destinations=1;2;3;4;5&annotations=distance,duration`);
+  const sc=j.distances[0].map((d,i)=>d==null?1e12:d+ARMS[i].tail);
+  let g=0;for(const i of[1,2])if(sc[i]<sc[g])g=i;const c=sc[3]<=sc[4]?3:4;
+  return sc[g]-sc[c]<60?g:c}
+let lastRoute=null,lastTime=0,busy=false,follow=true,fixMode=false;
+function stopFollow(){fixMode=true}
+async function decide(p,acc){
+  const dh=dist(p,H);
+  if(dh<35){layer.clearLayers();setRec('Bạn đã tới nơi','Bạn đang ở ngay nhà mình','Chào mừng bạn!');steps('Đã đến',[HOME_STEP]);setG([]);chip('Bạn đang ở ngay nhà',true);return}
+  const inAlley=nearLine(p,D.alley),onStreet=nearLine(p,D.street),tol=Math.max(18,Math.min(acc||30,35));
+  if(inAlley.d<14){layer.clearLayers();L.polyline([ll(p)].concat(D.alley.map(ll).slice(1)),{color:lineRed,weight:7}).addTo(layer);
+    setRec('Bạn đang ở trong ngõ 6','Đi tiếp vào cuối ngõ là tới nhà','Còn khoảng '+km(dh)+'.');steps('Chặng cuối',[{t:'Đi tiếp vào cuối ngõ 6',d:'Ngõ ngoặt chéo sang phải.',m:km(dh)},HOME_STEP]);setG([]);return}
+  if(onStreet.d<tol){const atNgo=nearLine(D.ngo6,D.street).at,north=onStreet.at<atNgo;layer.clearLayers();
+    L.polyline([ll(p),ll(D.ngo6)].concat(D.alley.map(ll).slice(1)),{color:lineRed,weight:7}).addTo(layer);
+    setRec('Bạn đang ở Đường Nhà Thờ',north?'Đi xuống, rẽ phải vào ngõ 6':'Đi lên, rẽ trái vào ngõ 6','Còn khoảng '+km(dh+60)+'.');
+    steps('Chặng cuối',[{t:north?'Đi xuống theo Đường Nhà Thờ':'Đi lên theo Đường Nhà Thờ',d:'Đến đầu ngõ 6.',m:km(Math.abs(onStreet.at-atNgo))},{t:north?'Rẽ phải vào ngõ 6':'Rẽ trái vào ngõ 6',d:'Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.',m:'80 m'},HOME_STEP]);setG([D.ngo6]);return}
+  // re-route only when moved enough
+  if(busy)return;if(lastRoute&&dist(lastRoute,p)<150&&Date.now()-lastTime<120000)return;
+  busy=true;lastRoute=p;lastTime=Date.now();chip('Đang tính đường…',true);
+  let a,route=null,offline=false;
+  try{a=await chooseArm(p);const A=D.arms[a],E=ARMS[a].e==='G'?D.gate:D.corner;
+    const j=await getJSON(`${OSRM}/route/v1/driving/${p[1]},${p[0]};${A[1]},${A[0]};${E[1]},${E[0]}?overview=full&geometries=geojson`);route=j.routes[0]}
+  catch(e){offline=true;a=fallbackArm(p)}
+  busy=false;if(fixMode)return;
+  const arm=ARMS[a],via=arm.e==='G'?[D.gate,D.ngo6]:[D.corner,D.ngo6];
+  layer.clearLayers();
+  if(route)L.polyline(route.geometry.coordinates.map(c=>L.latLng(c[1],c[0])),{color:'#1a73e8',weight:6,opacity:.9}).addTo(layer);
+  else L.polyline([ll(p),ll(arm.e==='G'?D.gate:D.corner)],{color:'#1a73e8',weight:4,opacity:.7,dashArray:'2 8'}).addTo(layer);
+  drawTail(arm.e);
+  const dirTxt=DIRS[Math.round(bearing(H,p)/45)%8];
+  if(route){const total=route.distance+(arm.e==='G'?T_G:T_C),secs=route.duration+(arm.e==='G'?T_G:T_C)/4;
+    setRec('Gợi ý từ chỗ bạn','Vào nhà bằng '+arm.name,`Còn khoảng ${km(total)} · ${mins(secs)} đi xe`);chip(`Cách nhà ${km(total)} · ${mins(secs)}`,true);
+    steps('Các bước',armSteps(arm,km(route.distance)));$('hint').textContent='Bạn ở phía '+dirTxt+' của nhà. Đường được tính lại khi bạn đi thêm khoảng 150 m.'}
+  else{setRec('Gợi ý từ chỗ bạn','Vào nhà bằng '+arm.name,`Bạn ở phía ${dirTxt}, cách nhà khoảng ${km(dh)} đường chim bay`);chip(`Cách nhà ~${km(dh)} (chim bay)`,true);
+    steps('Các bước',armSteps(arm,''));$('hint').textContent='Chưa tính được đường theo mạng, trang đang dùng bảng tính sẵn. Google Maps vẫn dẫn đường bình thường.'}
+  setG(via);
+  if(follow){const b=L.latLngBounds([ll(p),ll(H)]);if(route)route.geometry.coordinates.forEach(c=>b.extend([c[1],c[0]]));map.fitBounds(b.pad(.12),{maxZoom:17});follow=false}
+}
+// ---------- location ----------
+let watchId=null,lastP=null;
+function onPos(pos){const p=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;lastP=p;
+  if(!me){me=L.marker(ll(p),{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1000}).addTo(map);
+    meAcc=L.circle(ll(p),{radius:acc,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(map)}
+  else{me.setLatLng(ll(p));meAcc.setLatLng(ll(p)).setRadius(acc)}
+  $('locate').textContent='Đang theo dõi vị trí';
+  if(!fixMode)decide(p,acc)}
+function onErr(e){const m=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn một cách đi từ cây xăng bên dưới.':'Chưa lấy được vị trí. Ra chỗ thoáng hoặc thử lại sau ít giây.';
+  $('hint').textContent=m;chip(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí',false);$('locate').textContent='Thử lại'}
+function start(){if(!navigator.geolocation){$('hint').textContent='Trình duyệt này không hỗ trợ định vị. Bạn chọn một cách đi từ cây xăng bên dưới nhé.';return}
+  fixMode=false;follow=true;lastRoute=null;document.querySelectorAll('[data-fix]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  chip('Đang lấy vị trí…',true);if(watchId!=null)navigator.geolocation.clearWatch(watchId);
+  watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
+$('locate').addEventListener('click',start);
+$('fitMe').addEventListener('click',()=>{if(lastP){map.setView(ll(lastP),Math.max(map.getZoom(),16))}else start()});
+$('fitHome').addEventListener('click',()=>map.setView(ll(H),18));
+$('share').addEventListener('click',async()=>{const url=location.href.split('#')[0];
+  try{if(navigator.share){await navigator.share({title:'Đường đến nhà',text:'Bản đồ dẫn đường đến nhà mình',url});return}await navigator.clipboard.writeText(url);$('hint').textContent='Đã sao chép link trang.'}
+  catch(e){if(e&&e.name!=='AbortError')$('hint').textContent='Link trang: '+url}});
+// ---------- start ----------
+showFix('r2');fixMode=false;document.querySelectorAll('[data-fix]').forEach(b=>b.setAttribute('aria-pressed','false'));
+setRec('Gợi ý cho bạn','Bật vị trí để trang chọn đường ngắn nhất từ chỗ bạn','Trang chỉ dùng vị trí ngay trên máy bạn để vẽ đường, không lưu lại.');
+steps('Các bước từ cây xăng (Đường 2)',FIX.r2.steps.map(s=>({t:s[0],d:s[1],m:s[2]})).concat([HOME_STEP]));
+setG([D.corner,D.ngo6]);
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(s=>{if(s.state==='granted')start()}).catch(()=>{});
+window.__test={decide,chooseArm,fallbackArm};
+}
+</script>
+</body>
+</html>
