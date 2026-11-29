@@ -139,6 +139,7 @@ img{display:block;max-width:100%}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
 .btn.red{background:var(--bbg);border-color:var(--bbg);color:var(--bink)}
+.btn[hidden]{display:none}
 .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.sm{min-height:42px;font-size:14px;padding:0 15px}
 .btn:focus-visible,.tab:focus-visible,.disc:focus-visible,.cbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -359,7 +360,9 @@ ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .mos{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr .8fr;gap:8px;aspect-ratio:3/4;max-width:432px;margin:22px auto 0}
 .mos[hidden],.cfw[hidden]{display:none}
 .mos .mt{position:relative;overflow:hidden;border-radius:12px;cursor:pointer;min-height:0;background:#d8cab8}
-.mos .mt img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .3s}
+.mos .mt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .3s}
+.mos .mt img.in{animation:mosin 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes mosin{from{opacity:0;transform:scale(1.08);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.mos .more{z-index:2}
 .mos .mt:hover img{transform:scale(1.03)}
 .mos .m1{grid-area:1/1/3}.mos .m2{grid-area:1/2}.mos .m3{grid-area:2/2}
 .mos .mrow{grid-area:3/1/auto/3;display:grid;grid-template-columns:2fr 3fr;gap:8px;min-height:0}
@@ -367,6 +370,16 @@ ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .tile.rv{transform:perspective(900px) rotateX(16deg) translateY(40px) scale(.96)}
 .cols .tile.rv:nth-child(3n+2){transition-delay:.08s}.cols .tile.rv:nth-child(3n){transition-delay:.16s}
 /* ---------- chế độ sửa (chủ thiệp) ---------- */
+.ownr{text-align:center;margin:6px 0 0}
+.ownr button{border:0;background:none;color:var(--mute);opacity:.6;font-size:12px;padding:10px 14px;letter-spacing:.04em}
+html.editing .ownr{display:none}
+.lsteps{text-align:left;margin:4px 0 0;padding:0 0 0 4px;list-style:none;counter-reset:st}
+.lsteps li{position:relative;padding:8px 0 8px 38px;font-size:14.5px;line-height:1.5;counter-increment:st;border-bottom:1px dashed var(--line)}
+.lsteps li:last-child{border-bottom:0}
+.lsteps li::before{content:counter(st);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bbg);color:var(--bink);font-weight:600;font-size:13px}
+.lsteps b{color:var(--head);font-weight:600}
+.ldev{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:2px 0 6px}
+.lnote{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.5}
 .abtn{position:fixed;z-index:95;top:max(14px,env(safe-area-inset-top));left:max(14px,calc(50% - 246px));height:40px;border-radius:20px;border:2px solid #fff;background:var(--red);color:var(--on);padding:0 14px;font-weight:600;font-size:13.5px;box-shadow:0 6px 20px #0005;display:none}
 .abtn.show{display:block}html.editing .abtn{display:none}
 .ebar{position:fixed;z-index:47;left:50%;translate:-50% 0;bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;background:#1b1214f2;color:#fff;padding:6px 6px 6px 14px;border-radius:999px;box-shadow:0 10px 30px #0006;font-size:12.5px;white-space:nowrap;max-width:96vw}
@@ -641,6 +654,7 @@ html.editing .atools{display:flex}
         <button class="btn" type="button" id="share">Gửi thiệp</button>
       </div>
     </section>
+    <p class="ownr"><button type="button" id="owner">✎ Dành cho chủ thiệp</button></p>
   </section>
 
   <!-- ============ LỊCH CƯỚI ============ -->
@@ -774,6 +788,17 @@ html.editing .atools{display:flex}
     <div class="gifts" id="gifts"></div>
     <p class="gend" data-e="gm_end">Trân trọng cảm ơn tấm lòng của bạn ♥</p>
     <div class="btns" style="margin-top:12px"><button class="btn red" type="button" id="gm2gb">Gửi lời chúc</button></div>
+  </div>
+</div>
+<div class="mdl" id="locm" aria-hidden="true">
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="loct">
+    <div class="mfl tl"></div><div class="mfl br"></div><button class="mx" type="button" data-close aria-label="Đóng">×</button>
+    <h3 class="mt1" id="loct">Bật định vị</h3>
+    <p class="msub" id="locsub">Trình duyệt đang chặn vị trí của thiệp. Làm theo vài bước dưới đây rồi tải lại trang nhé.</p>
+    <span class="ldev" id="locdev"></span>
+    <ol class="lsteps" id="locsteps"></ol>
+    <p class="lnote" id="locnote"></p>
+    <div class="btns" style="margin-top:14px"><button class="btn red" type="button" id="locreload">Đã bật xong · tải lại trang</button><button class="btn" type="button" id="loccopy" hidden>Sao chép link thiệp</button><a class="btn" id="locgm" href="#" target="_blank" rel="noopener">Mở Google Maps</a></div>
   </div>
 </div>
 <div class="lb" id="lb" aria-hidden="true">
@@ -1127,7 +1152,13 @@ function buildAlbum(t){const mosaic=t.album==='mosaic';$('cfw').hidden=mosaic;$(
   mosList=featured();const pick=mosList.slice(0,5),more=lib().length-pick.length;
   const T=(p,i,c,extra)=>p?`<div class="mt ${c}" data-i="${i}"><img loading="lazy" decoding="async" alt="Ảnh cưới ${i+1}" src="${U(c==='m1'?p.src:p.th)}">${extra||''}</div>`:`<div class="mt ${c}"></div>`;
   $('mos').innerHTML=T(pick[0],0,'m1')+T(pick[1],1,'m2')+T(pick[2],2,'m3')+`<div class="mrow">${T(pick[3],3,'m4')}${T(pick[4],4,'m5',more>0?`<span class="more" data-more>+${more}</span>`:'')}</div>`}
-$('mos').addEventListener('click',e=>{if(e.target.closest('[data-more]')){show('album');return}const m=e.target.closest('.mt[data-i]');if(m)openLb(mosList,+m.dataset.i)});
+$('mos').addEventListener('click',e=>{if(e.target.closest('[data-more]')){show('album');return}const m=e.target.closest('.mt[data-i]');if(m){mosHold=Date.now();openLb(mosList,+m.dataset.i)}});
+// lưới ảnh tự đổi ảnh từng ô (mờ dần), chỉ chạy khi đang thấy trên màn hình
+let mosHold=0,mosVis=false,mosT=-1;new IntersectionObserver(es=>mosVis=es[0].isIntersecting,{threshold:.25}).observe($('mos'));
+if(!reduce)setInterval(()=>{if($('mos').hidden||!mosVis||cur!=='home'||document.hidden||$('cover')||lb.classList.contains('open')||Date.now()-mosHold<6000||mosList.length<6)return;
+  const tiles=$$('#mos .mt[data-i]').filter(t=>!t.querySelector('[data-more]'));if(!tiles.length)return;mosT=(mosT+1)%tiles.length;const tile=tiles[mosT],shown=new Set($$('#mos .mt[data-i]').map(t=>+t.dataset.i));
+  const cand=mosList.map((p,i)=>i).filter(i=>!shown.has(i));if(!cand.length)return;const ni=cand[Math.floor(Math.random()*cand.length)],p=mosList[ni],big=tile.classList.contains('m1'),im=new Image();
+  im.alt='Ảnh cưới';im.decoding='async';im.onload=()=>{im.className='in';tile.appendChild(im);tile.dataset.i=ni;setTimeout(()=>{[...tile.querySelectorAll('img')].slice(0,-1).forEach(x=>x.remove())},1200)};im.src=U(big?p.src:p.th)},2800);
 albumReady=true;buildAlbum(THEMES[theme]);renderGrid();
 // ---- tabs with view transitions
 function show(v){if(v===cur||!views[v])return;const run=()=>{for(const k in views)views[k].hidden=k!==v;cur=v;$$('.tab').forEach(t=>t.dataset.go===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));window.scrollTo(0,0);watchRv(views[v]);if(v==='map')initMap();railShow(v==='home'&&!$('cover'));if(v==='home'){navI=-1;navUpdate()}};
@@ -1143,7 +1174,7 @@ function burst(cv,from,count){if(reduce)return;const t=THEMES[theme],r=(from||$(
     e.style.cssText=`width:${s}px;height:${s}px;font-size:${s}px;--x0:${cx-s/2}px;--y0:${cy-s/2}px;--x1:${cx-s/2+Math.cos(a)*d}px;--y1:${cy-s/2+Math.sin(a)*d-90}px;--r:${Math.random()*360-180}deg;animation-delay:${Math.random()*.14}s`;
     e.innerHTML=DEC.particle(t.part,t.partC[i%t.partC.length]);e.addEventListener('animationend',()=>e.remove());cv.appendChild(e)}}
 function openCard(){const cv=$('cover');if(!cv||cv.classList.contains('opening'))return;cv.classList.add('opening');if(!musicOn){musicOn=true;startMusic()}burst(cv);
-  setTimeout(()=>{cv.classList.add('fade');heroGo();watchRv(views.home);hiI=-1;nextHero();railShow(cur==='home');navI=-1;navUpdate();flyStart()},reduce?0:1250);setTimeout(()=>cv.remove(),reduce?60:2300)}
+  setTimeout(()=>{cv.classList.add('fade');heroGo();watchRv(views.home);hiI=-1;nextHero();railShow(cur==='home');navI=-1;navUpdate();flyStart();let gm=null;try{gm=sessionStorage.getItem('thiep_map');sessionStorage.removeItem('thiep_map')}catch(_){}if(gm){show('map');setTimeout(()=>{initMap();start()},700)}},reduce?0:1250);setTimeout(()=>cv.remove(),reduce?60:2300)}
 function bindCover(){$('open').addEventListener('click',openCard);$('seal').addEventListener('click',openCard)}
 bindCover();
 $('treplay').addEventListener('click',()=>{sheetOpen('tsheet',false);if($('cover'))return;railShow(false);document.body.insertAdjacentHTML('beforeend',coverTpl);for(const el of $$('#cover [data-k]'))el.textContent=CFG[el.dataset.k]||'';if(to)$('gn').textContent=to;$('hero').classList.add('wait');setupCover(THEMES[theme]);bindCover();window.scrollTo(0,0);if(cur!=='home')show('home')});
@@ -1266,7 +1297,8 @@ function auOut(){const t=AU.s&&AU.s.a;AU.s=null;try{localStorage.removeItem('thi
 async function auToken(){if(!AU.s)return null;if(Date.now()>AU.s.x){try{auSave(await auReq('token?grant_type=refresh_token',{refresh_token:AU.s.r}))}catch(_){auOut();return null}}return AU.s.a}
 async function api(url,o={}){const t=await auToken();if(!t)throw new Error('Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.');o.headers=Object.assign({apikey:GB.key,Authorization:'Bearer '+t},o.headers||{});return fetch(url,o)}
 async function isAdmin(){try{const r=await api(`${GB.url}/rest/v1/rpc/la_quan_tri`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});return r.ok&&(await r.json())===true}catch(_){return false}}
-const abtn=$('abtn');function abtnShow(){abtn.textContent=AU.s?'✎ Sửa thiệp':'Chủ thiệp';abtn.classList.toggle('show',QS.has('admin')||!!AU.s)}abtnShow();
+const abtn=$('abtn');function abtnShow(){abtn.textContent=AU.s?'✎ Sửa thiệp':'Chủ thiệp';abtn.classList.toggle('show',QS.has('admin'))}abtnShow();
+$('owner').addEventListener('click',()=>abtn.click());
 abtn.addEventListener('click',async()=>{if(AU.s){abtn.disabled=true;const ok=await isAdmin();abtn.disabled=false;if(ok)return enterEdit();if(!AU.s){abtnShow();sheetOpen('asheet',true);return}toast('Tài khoản '+(AU.s.e||'')+' chưa có quyền sửa thiệp.');sheetOpen('asheet',true);return}sheetOpen('asheet',true)});
 $('aclose').addEventListener('click',()=>sheetOpen('asheet',false));$('asheet').addEventListener('click',e=>{if(e.target.id==='asheet')sheetOpen('asheet',false)});
 $('af').addEventListener('submit',async e=>{e.preventDefault();const em=$('aem').value.trim(),pw=$('apw').value,m=$('amsg');if(!em||pw.length<6){m.textContent='Nhập email và mật khẩu ít nhất 6 ký tự.';return}
@@ -1452,7 +1484,7 @@ function initMap(){if(map){setTimeout(()=>map.invalidateSize(),60);return}if(!wi
   tip(L.marker(ll(D.corner),{icon:ic('lm',SV('<path d="M0 6V-5M-4 -1 0 -5 4 -1"/>'),26)}).addTo(map),'Đầu dưới Đường Nhà Thờ');tip(L.marker(ll(D.ngo6),{icon:ic('lm','6',26)}).addTo(map),'Ngõ 6');tip(L.marker(ll(D.gas),{icon:ic('lm',SV('<path d="M-5 6V-6H2V6M-5 -1H2M2 -2 5 1V4"/>'),26)}).addTo(map),'Cây xăng Pvoil','left');
   const zc=()=>map.getContainer().classList.toggle('lowz',map.getZoom()<15);map.on('zoomend',zc);zc();
   layer=L.layerGroup().addTo(map);showFix('r2',true);
-  if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(s=>{if(s.state==='granted')start()}).catch(()=>{})}
+  geoState().then(s=>{if(s==='granted')start()})}
 function showFix(k,quiet){fixMode=true;const f=FIX[k];layer.clearLayers();L.polyline(D[k].map(ll),{color:RC(),weight:6,opacity:.95}).addTo(layer);map.fitBounds(L.latLngBounds(D[k].map(ll)).pad(.15));
   $$('[data-fix]').forEach(b=>b.setAttribute('aria-pressed',String(!quiet&&b.dataset.fix===k)));
   if(!quiet)setRec('Cách đi bạn chọn',f.name,f.sum);setG(f.e==='G'?[D.gate,D.ngo6]:[D.corner,D.ngo6]);steps(f.steps.map(s=>({t:s[0],d:s[1],m:s[2]})).concat([HOME]))}
@@ -1479,9 +1511,28 @@ async function decide(p,acc){const dh=dist(p,H);
 function onPos(pos){const p=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;lastP=p;
   if(!me){me=L.marker(ll(p),{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1000}).addTo(map);meAcc=L.circle(ll(p),{radius:acc,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(map)}else{me.setLatLng(ll(p));meAcc.setLatLng(ll(p)).setRadius(acc)}
   $('locate').textContent='Đang theo dõi vị trí';if(!fixMode)decide(p,acc)}
-function onErr(e){$('mhint').textContent=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn một cách đi từ cây xăng bên dưới.':'Chưa lấy được vị trí. Thử lại sau ít giây.';chip(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí');$('locate').textContent='Thử lại'}
+
+// ---- hướng dẫn bật lại định vị (trang web không tự mở được Cài đặt của máy, nên hướng dẫn đúng theo máy và trình duyệt đang dùng)
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
+const INAPP=(UA.match(/Zalo|FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat/i)||[])[0];
+const APPN=INAPP?(/Zalo/i.test(INAPP)?'Zalo':/Messenger/i.test(INAPP)?'Messenger':/Instagram/i.test(INAPP)?'Instagram':/Line/i.test(INAPP)?'LINE':/TikTok|musical|Bytedance/i.test(INAPP)?'TikTok':/Snapchat/i.test(INAPP)?'Snapchat':'Facebook'):'';
+function locGuide(){const host=location.host;let dev,st,note='';
+  if(INAPP){dev='Đang mở trong ứng dụng '+APPN;st=[`Bấm nút <b>⋯</b> hoặc <b>↗</b> ở góc trên màn hình ${APPN}.`,`Chọn <b>Mở bằng trình duyệt</b> (Safari hoặc Chrome).`,`Trong trình duyệt, vào tab <b>Đường đi</b>, bấm <b>Dùng vị trí của tôi</b> rồi chọn <b>Cho phép</b>.`];note='Ứng dụng nhắn tin thường không cho trang web dùng vị trí. Bạn cũng có thể sao chép link rồi dán vào trình duyệt.';$('loccopy').hidden=false}
+  else if(IOS&&/CriOS/.test(UA)){dev='iPhone · Chrome';st=['Mở <b>Cài đặt</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>: bật lên.','Quay lại <b>Cài đặt</b>, kéo xuống chọn <b>Chrome</b> → <b>Vị trí</b> → <b>Khi dùng ứng dụng</b>.','Quay lại thiệp, bấm <b>Đã bật xong · tải lại trang</b> bên dưới, rồi chọn <b>Cho phép</b> khi được hỏi.']}
+  else if(IOS){dev='iPhone · Safari';st=['Mở <b>Cài đặt</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>: bật lên.','Trong mục đó, kéo xuống chọn <b>Trang web Safari</b> → <b>Khi dùng ứng dụng</b>.',`Quay lại Safari, bấm biểu tượng <b>aA</b> (hoặc biểu tượng trang) bên trái thanh địa chỉ → <b>Cài đặt trang web</b> → <b>Vị trí</b> → <b>Cho phép</b>.`,'Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.'];note='Nếu bạn mở thiệp từ một ứng dụng khác (Zalo, Messenger…), hãy chọn mở bằng Safari trước.'}
+  else if(AND){dev='Android · '+(/SamsungBrowser/.test(UA)?'Samsung Internet':'Chrome');st=['Kéo thanh thông báo xuống và bật <b>Vị trí</b> (GPS) của điện thoại.',`Bấm biểu tượng <b>ⓘ</b> hoặc <b>ổ khoá</b> bên trái địa chỉ <b>${host}</b> → <b>Quyền</b> → <b>Vị trí</b> → <b>Cho phép</b>.`,'Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.'];note=`Cách khác: trong Chrome bấm ⋮ → Cài đặt → Cài đặt trang web → Vị trí, mở mục Bị chặn và cho phép ${host}.`}
+  else{const mac=/Mac/.test(UA),saf=/Safari/.test(UA)&&!/Chrome|Edg|Firefox/.test(UA);dev=(mac?'Máy Mac':'Máy tính')+' · '+(saf?'Safari':/Edg\//.test(UA)?'Edge':/Firefox/.test(UA)?'Firefox':'Chrome');
+    st=saf?[`Trên thanh menu chọn <b>Safari</b> → <b>Cài đặt</b> → <b>Trang web</b> → <b>Vị trí</b>, đặt ${host} thành <b>Cho phép</b>.`,'Mở <b>Cài đặt hệ thống</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>: bật cho Safari.','Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.']
+      :[`Bấm biểu tượng <b>ổ khoá</b> (hoặc biểu tượng cài đặt) bên trái thanh địa chỉ → <b>Vị trí</b> → <b>Cho phép</b>.`,mac?'Nếu vẫn không được: <b>Cài đặt hệ thống</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>, bật cho trình duyệt.':'Nếu vẫn không được: <b>Cài đặt Windows</b> → <b>Quyền riêng tư và bảo mật</b> → <b>Vị trí</b>, bật Dịch vụ vị trí và cho phép ứng dụng máy tính dùng vị trí.','Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.'];
+    note='Máy tính bàn thường định vị kém chính xác hơn điện thoại; nếu đường vẽ lệch, bạn dùng nút Mở Google Maps.'}
+  $('locdev').textContent=dev;$('locsteps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('locnote').textContent=note;$('locgm').href=$('gmaps').href||gurl([D.corner,D.ngo6]);mdl('locm',true)}
+$('locreload').addEventListener('click',()=>{try{sessionStorage.setItem('thiep_map','1')}catch(_){}location.reload()});
+$('loccopy').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('loccopy').textContent='Đã sao chép link'}catch(_){$('loccopy').textContent=u}});
+let geoPerm=null;
+async function geoState(){try{if(!navigator.permissions||!navigator.permissions.query)return'unknown';if(!geoPerm){geoPerm=await navigator.permissions.query({name:'geolocation'});geoPerm.onchange=()=>{if(geoPerm.state==='granted'){if($('locm').classList.contains('open'))mdl('locm',false);start()}}}return geoPerm.state}catch(_){return'unknown'}}
+function onErr(e){$('mhint').textContent=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn một cách đi từ cây xăng bên dưới.':'Chưa lấy được vị trí. Thử lại sau ít giây.';chip(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí');$('locate').textContent=e.code===1?'Bật lại vị trí':'Thử lại';if(e.code===1&&cur==='map')locGuide()}
 function start(){if(!navigator.geolocation){$('mhint').textContent='Trình duyệt không hỗ trợ định vị.';return}fixMode=false;follow=true;lastRoute=null;$$('[data-fix]').forEach(b=>b.setAttribute('aria-pressed','false'));chip('Đang lấy vị trí…',true);if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
-$('locate').addEventListener('click',()=>{initMap();start()});
+$('locate').addEventListener('click',async()=>{initMap();if(INAPP&&!navigator.geolocation){locGuide();return}const st=await geoState();if(st==='denied'){locGuide();return}start()});
 }
 </script>
 </body>
