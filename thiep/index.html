@@ -326,15 +326,20 @@ ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .cbtn{margin-top:22px;min-height:50px;padding:0 36px;border-radius:999px;border:0;background:var(--cv-btn);color:var(--cv-btn-ink);font-weight:600;font-size:15px;letter-spacing:.08em;box-shadow:0 10px 26px color-mix(in srgb,var(--cv-btn) 45%,transparent);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .cover.opening .cbtn{animation:none;transform:scale(.94);transition:transform .2s}
-.cben{margin-top:18px;position:relative;z-index:5}.cben[hidden],.cbtn[hidden]{display:none}
-.cbq{margin:0 0 8px;font-size:12px;color:var(--cv-mute);letter-spacing:.2em;text-transform:uppercase}
-.cbr{display:flex;gap:10px;justify-content:center}
-.cbtn2{flex:1;max-width:150px;min-height:58px;padding:8px 10px;border-radius:18px;border:0;background:var(--cv-btn);color:var(--cv-btn-ink);box-shadow:0 10px 24px color-mix(in srgb,var(--cv-btn) 40%,transparent);display:grid;place-items:center;gap:1px;cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
-.cbtn2+.cbtn2{animation-delay:1.2s}
-.cbtn2 b{font-weight:700;font-size:15px;letter-spacing:.06em}.cbtn2 small{font-size:12px;opacity:.85}
+.cben{position:relative;z-index:5;margin-top:14px}.cben[hidden],.cbtn[hidden]{display:none}
+.cbq{margin:0 0 10px;font:600 12px var(--sans);color:var(--cv-mute);letter-spacing:.24em;text-transform:uppercase}
+.cbtn2{display:grid;gap:2px;width:100%;margin:0 0 10px;padding:12px 14px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--cv-btn) 55%,transparent);background:color-mix(in srgb,var(--cv-btn) 8%,var(--card-bg));color:var(--cv-ink);text-align:center;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 6px 16px color-mix(in srgb,var(--cv-btn) 18%,transparent)}
+.cbtn2 b{font:700 16px var(--sans);letter-spacing:.04em;color:var(--cv-btn)}.cbtn2 small{font-size:12.5px;color:var(--cv-mute)}.cbtn2 em{font:500 15px var(--f-head);font-style:normal;letter-spacing:.06em;margin-top:2px}
+.cbtn2:active,.cbtn2.pick{transform:scale(.97);background:var(--cv-btn);color:var(--cv-btn-ink)}.cbtn2.pick b,.cbtn2.pick small{color:inherit}
+.qrsw{display:block;margin:6px auto 2px;border:0;background:none;color:var(--mute);font:500 12.5px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cbtn2.last{outline:2px solid var(--gold);outline-offset:3px}
-.cover.opening .cbtn2{animation:none;transform:scale(.94);transition:transform .2s}
-.cover.opening .cbtn2.pick{transform:scale(1.04)}
+.cbtn2 .lastt{font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.04em}
+.cbh{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--cv-mute)}
+.cover.ask .cseal{animation:sbreak .75s cubic-bezier(.3,.7,.2,1) forwards}.cover.ask .sring{animation:sring .9s ease-out forwards}
+.cover.ask .sealw{animation:sealgo .5s ease .55s forwards}@keyframes sealgo{to{height:0;margin:0 auto}}
+.cover.ask .cdate,.cover.ask .cinv,.cover.ask .cgn,.cover.ask .cbtn{display:none}
+.cover.ask .cben{animation:benin .55s cubic-bezier(.2,.7,.2,1) both .25s}@keyframes benin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cover.ask .cbtn2:nth-of-type(2){animation:benin .55s cubic-bezier(.2,.7,.2,1) both .4s}
 /* chọn bên trong thiệp */
 .bseg{display:none;gap:4px;padding:4px;margin:10px auto 0;max-width:330px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent)}
 html.editing .bseg{display:flex}
@@ -441,9 +446,13 @@ html.editing .atools{display:flex}
 /* tấm thiệp tóm tắt hiện ngay sau khi mở bìa (đúng bên khách chọn) */
 .reveal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:var(--page-bg);opacity:0;pointer-events:none;transition:opacity .7s ease}
 .reveal.on{opacity:1;pointer-events:auto;cursor:pointer}
-.reveal.out{opacity:0;filter:blur(6px);transition:opacity .9s ease,filter .9s ease;pointer-events:none}
+.reveal.out{opacity:0;transition:opacity 1.3s ease .55s;pointer-events:none}
+@property --dr{syntax:'<percentage>';inherits:false;initial-value:0%}
+.reveal.out .rvc{animation:rvDis 1.7s cubic-bezier(.45,.05,.35,1) forwards;-webkit-mask-image:radial-gradient(circle at 50% 46%,transparent var(--dr),#000 calc(var(--dr) + 22%));mask-image:radial-gradient(circle at 50% 46%,transparent var(--dr),#000 calc(var(--dr) + 22%))}
+@keyframes rvDis{0%{--dr:0%;filter:blur(0)}100%{--dr:130%;filter:blur(3px);transform:scale(1.07)}}
+.rvfx{position:fixed;inset:0;z-index:125;pointer-events:none}.rvfx .burst{z-index:1}
 .rvc{position:relative;width:min(100%,400px);text-align:center;padding:42px 22px 30px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 22px 50px rgb(0 0 0/.13);overflow:hidden;transform:scale(.96);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.reveal.on .rvc{transform:none}.reveal.out .rvc{transform:scale(1.04)}
+.reveal.on .rvc{transform:none}
 .rvc .rfl{position:absolute;width:120px;height:120px;pointer-events:none}.rvc .rfl.tl{left:-14px;top:-14px}.rvc .rfl.br{right:-14px;bottom:-14px}.rvc .rfl.br svg{transform:scale(-1)}.rvc .rfl svg{width:100%;height:100%}
 .rvc>:not(.rfl){position:relative;opacity:0;transform:translateY(12px)}
 .reveal.on .rvc>:not(.rfl){animation:rvIn .75s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*.13s + .2s)}
@@ -747,7 +756,7 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 
   <!-- ============ LỊCH CƯỚI ============ -->
   <section class="view" id="v-events" hidden>
-    <div class="top"><span class="orn-slot"></span><h2 class="sh" data-e="t_lich">Lịch cưới</h2><p class="lead" data-e="lich_lead">Những ngày vui của hai gia đình</p><div class="bseg" role="group" aria-label="Xem lễ cưới bên nào"><button type="button" data-ben="trai" aria-pressed="true">Nhà trai<small>Móng Cái · 19–20/12</small></button><button type="button" data-ben="gai" aria-pressed="false">Nhà gái<small>Gia Lai · 13/12</small></button></div></div>
+    <div class="top"><span class="orn-slot"></span><h2 class="sh" data-e="t_lich">Lịch cưới nhà trai</h2><p class="lead" data-e="lich_lead">Móng Cái, Quảng Ninh · 19 – 20/12/2026</p><div class="bseg" role="group" aria-label="Xem lễ cưới bên nào"><button type="button" data-ben="trai" aria-pressed="true">Nhà trai<small>Móng Cái · 19–20/12</small></button><button type="button" data-ben="gai" aria-pressed="false">Nhà gái<small>Gia Lai · 13/12</small></button></div></div>
     <div class="tline" id="tl"></div>
   </section>
 
@@ -936,7 +945,10 @@ html.editing .fairy,html.editing .fairyfx{display:none}
     <div class="cdate" id="cdate">Chủ nhật, 20 tháng 12, 2026</div>
     <div class="cinv">Thân mời</div>
     <div class="cgn" id="gn">Quý khách</div>
-    <div class="cben" id="cben"><p class="cbq">Bạn là khách của</p><div class="cbr"><button class="cbtn2" type="button" data-ben="trai"><b>Nhà trai</b><small>Bạn chú rể</small></button><button class="cbtn2" type="button" data-ben="gai"><b>Nhà gái</b><small>Bạn cô dâu</small></button></div></div>
+    <div class="cben" id="cben" hidden><p class="cbq">Bạn nhận thiệp mời từ</p>
+      <button class="cbtn2" type="button" data-ben="trai"><b>Gia đình nhà trai</b><small>Chú rể Vương · Móng Cái, Quảng Ninh</small><em>Chủ nhật 20 · 12 · 2026</em></button>
+      <button class="cbtn2" type="button" data-ben="gai"><b>Gia đình nhà gái</b><small>Cô dâu Đan · Bàu Cạn, Gia Lai</small><em>Chủ nhật 13 · 12 · 2026</em></button>
+      <p class="cbh">Chọn theo thiệp bạn nhận được để xem đúng ngày giờ, địa điểm</p></div>
     <button class="cbtn" id="open" type="button">Mở thiệp</button>
   </div>
 </div>
@@ -960,7 +972,7 @@ const CFG={
       {d:'2026-12-13',wd:'Chủ nhật',lunar:'05/11 Bính Ngọ',title:'Tiệc cưới',time:'11:00',place:'Tư gia nhà gái · Thôn Tân Lạc, xã Bàu Cạn, tỉnh Gia Lai',map:true,main:true,start:'20261213T040000Z',end:'20261213T070000Z'}],
     text:{moi:'tới dự buổi tiệc chung vui mừng lễ vu quy của hai con chúng tôi',thu:'Chủ nhật',ngay:'13',thang:'Tháng 12',nam:'2026',am:'Tức ngày 05 tháng 11 năm Bính Ngọ',
       gio:'11 giờ 00',noi:'tư gia nhà gái',diachi:'Thôn Tân Lạc, xã Bàu Cạn, tỉnh Gia Lai',hdate:'13 · 12 · 2026',hsub:'Chủ nhật · 11:00 · Bàu Cạn, Gia Lai',
-      v_ten:'Tư gia nhà gái',v_dc:'Thôn Tân Lạc, xã Bàu Cạn, tỉnh Gia Lai',v_note:'Nhà ở ngay mặt đường Quốc lộ 19',cdate:'Chủ nhật, 13 tháng 12, 2026'}
+      v_ten:'Tư gia nhà gái',v_dc:'Thôn Tân Lạc, xã Bàu Cạn, tỉnh Gia Lai',v_note:'Nhà ở ngay mặt đường Quốc lộ 19',t_lich:'Lịch cưới nhà gái',lich_lead:'Bàu Cạn, Gia Lai · Chủ nhật 13/12/2026',cdate:'Chủ nhật, 13 tháng 12, 2026'}
   },
   trai:{short:'20/12', who:'chú rể', cdate:'Chủ nhật, 20 tháng 12, 2026'},
   // Ảnh: thư mục anh/ (ảnh lớn) và anh/nho/ (ảnh nhỏ). groomPic/bridePic = ảnh chân dung.
@@ -977,7 +989,8 @@ const CFG={
   theme:'random',                         // 'random' = mỗi lần mở thiệp chọn ngẫu nhiên 1 trong 20 mẫu; hoặc đặt tên một mẫu, ví dụ 'songhy' (xem các mẫu: thêm ?mau=1 vào link)
   // Hộp mừng cưới: bank = mã BIN ngân hàng VietQR (Techcombank 970407, Vietcombank 970436, MB 970422, BIDV 970418…), bankName = tên hiển thị, acc = số tài khoản, holder = tên chủ tài khoản (viết hoa không dấu).
   // Hoặc đặt ảnh QR tải từ app ngân hàng vào thư mục anh/ và ghi qr:'anh/qr-chu-re.png'.
-  gifts:[{who:'Chú rể',name:'Phạm Văn Vương',bank:'970407',bankName:'Techcombank',acc:'283833888888',holder:'',qr:''},{who:'Cô dâu',name:'Cao Thị Đan',bank:'970436',bankName:'Vietcombank',acc:'9388641758',holder:'',qr:''}],
+  // qrHy = mã QR chữ 囍 (cùng nội dung với mã VietQR thường bên dưới); khách bấm "Hiện mã thường" nếu app ngân hàng không quét được.
+  gifts:[{who:'Chú rể',name:'Phạm Văn Vương',bank:'970407',bankName:'Techcombank',acc:'283833888888',holder:'',qr:'',qrHy:'anh/qr-chu-re-hy.png'},{who:'Cô dâu',name:'Cao Thị Đan',bank:'970436',bankName:'Vietcombank',acc:'9388641758',holder:'',qr:'',qrHy:'anh/qr-co-dau-hy.png'}],
   giftNote:'Mung cuoi Vuong Dan',
   // Lời yêu thương trong hộp quà: mỗi lần mở chọn ngẫu nhiên một câu (ca dao, tục ngữ, câu nói xưa), bên dưới là lời cảm ơn của cô dâu chú rể (y) ký tên hai bạn.
   giftQuotes:[
@@ -1153,7 +1166,7 @@ $$('.orn-slot').forEach(s=>s.outerHTML=ORN.replace('class="orn"','class="orn'+(s
 document.documentElement.style.setProperty('--heart',svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='${DEC.HEART}'/></svg>`));
 // ---- fill text
 const CFG0=JSON.parse(JSON.stringify(CFG)),EV0=CFG0.events;
-const SIDEK=new Set(['moi','thu','ngay','thang','nam','am','gio','noi','diachi','hdate','hsub','v_ten','v_dc','v_note']);
+const SIDEK=new Set(['t_lich','lich_lead','moi','thu','ngay','thang','nam','am','gio','noi','diachi','hdate','hsub','v_ten','v_dc','v_note']);
 const SD=()=>side==='gai'?{ev:CFG.gai.events,e0:CFG0.gai.events,p:'evg',iso:CFG.gai.mainISO,home:CFG.gai.home}:{ev:CFG.events,e0:EV0,p:'ev',iso:CFG.mainISO,home:D.home};
 for(const el of $$('[data-k]')){const k=el.dataset.k;el.textContent=CFG[k]||'';if(!CFG[k]&&el.tagName==='P')el.hidden=true}
 $$('[data-e]').forEach(el=>{if(el.dataset.def==null)el.dataset.def=el.textContent});
@@ -1325,7 +1338,7 @@ function burst(cv,from,count){if(reduce)return;const t=THEMES[theme],r=(from||$(
   for(let i=0;i<(count||34);i++){const e=document.createElement('i'),s=12+Math.random()*18,a=Math.random()*Math.PI*2,d=110+Math.random()*240;e.className='burst';
     e.style.cssText=`width:${s}px;height:${s}px;font-size:${s}px;--x0:${cx-s/2}px;--y0:${cy-s/2}px;--x1:${cx-s/2+Math.cos(a)*d}px;--y1:${cy-s/2+Math.sin(a)*d-90}px;--r:${Math.random()*360-180}deg;animation-delay:${Math.random()*.14}s`;
     e.innerHTML=DEC.particle(t.part,t.partC[i%t.partC.length]);e.addEventListener('animationend',()=>e.remove());cv.appendChild(e)}}
-function openCard(){const cv=$('cover');if(!cv||cv.classList.contains('opening'))return;cv.classList.add('opening');if(!musicOn){musicOn=true;startMusic()}burst(cv);
+function openCard(from){const cv=$('cover');if(!cv||cv.classList.contains('opening'))return;cv.classList.add('opening');if(!musicOn){musicOn=true;startMusic()}burst(cv,from&&from.nodeType?from:undefined);
   const enter=()=>{heroGo();watchRv(views.home);hiI=-1;nextHero();railShow(cur==='home');navI=-1;navUpdate();flyStart();window.fairyStart&&fairyStart();let gm=null;try{gm=sessionStorage.getItem('thiep_map');sessionStorage.removeItem('thiep_map')}catch(_){}if(gm){show('map');setTimeout(()=>{initMap();start()},700)}};setTimeout(()=>{cv.classList.add('fade');showReveal(enter)},reduce?0:1100);setTimeout(()=>cv.remove(),reduce?60:2300)}
 // Tấm thiệp tóm tắt: tên lễ, ngày, giờ, địa điểm của đúng bên khách đã chọn, hiện vài giây rồi mờ dần vào thiệp.
 function showReveal(done){const R=$('reveal'),C=$('rvc'),g=side==='gai',S=SD(),t=THEMES[theme],tx=k=>{const e=document.querySelector(`#v-home [data-e="${k}"]`);return e?e.textContent.trim():''};
@@ -1337,12 +1350,15 @@ function showReveal(done){const R=$('reveal'),C=$('rvc'),g=side==='gai',S=SD(),t
     <div class="rvn"${I()}>${esc(g?CFG.bride+' & '+CFG.groom:CFG.groom+' & '+CFG.bride)}</div>
     <div class="rvd"${I()}>${d} · ${m} · ${y}</div><div class="rvw"${I()}>${esc(main.wd)} · nhằm ngày ${esc(main.lunar)}</div>
     <ul class="rve"${I()}>${ev}</ul><p class="rvp"${I()}>Tại <b>${esc(tx('noi'))}</b><br>${esc(tx('diachi'))}</p><div class="rvh"${I()}>Chạm để vào thiệp</div>`;
-  let fin=false;const out=()=>{if(fin)return;fin=true;R.classList.add('out');done();setTimeout(()=>{R.classList.remove('on','out');C.innerHTML=''},950)};
+  let fin=false;const out=()=>{if(fin)return;fin=true;let fx=$('rvfx');if(!fx){fx=document.createElement('div');fx.id='rvfx';fx.className='rvfx';document.body.appendChild(fx)}if(!reduce){burst(fx,C,30);setTimeout(()=>burst(fx,C,22),180)}R.classList.add('out');done();setTimeout(()=>{R.classList.remove('on','out');C.innerHTML=''},1900)};
   R.onclick=out;R.classList.remove('out');void R.offsetWidth;R.classList.add('on');setTimeout(out,reduce?2200:4300)}
-function bindCover(){const cb=$('cben');if(benFixed){cb.hidden=true}else{$('open').hidden=true;if(benLast)$$('.cbtn2',cb).forEach(b=>b.classList.toggle('last',b.dataset.ben===benLast))}
+function bindCover(){const cv=$('cover'),cb=$('cben');cb.hidden=true;$('open').hidden=false;
   $('cdate').textContent=(benFixed||benLast)?(side==='gai'?CFG.gai.text.cdate:CFG.trai.cdate):'Tháng 12 năm 2026';
-  $$('.cbtn2',cb).forEach(b=>b.addEventListener('click',()=>{b.classList.add('pick');setSide(b.dataset.ben);openCard()}));
-  $('open').addEventListener('click',openCard);$('seal').addEventListener('click',openCard)}
+  if(benLast)$$('.cbtn2',cb).forEach(b=>{const on=b.dataset.ben===benLast;b.classList.toggle('last',on);if(on&&!b.querySelector('.lastt'))b.insertAdjacentHTML('beforeend','<span class="lastt">Lần trước bạn đã chọn</span>')});
+  // Bước 1: "Mở thiệp" (ai cũng quen), nhạc bắt đầu. Bước 2: hỏi khách nhận thiệp từ nhà trai hay nhà gái (link có ?ben= thì bỏ qua bước này).
+  const ask=()=>{if(benFixed)return openCard();if(cv.classList.contains('ask')||cv.classList.contains('opening'))return;if(!musicOn){musicOn=true;startMusic()}cv.classList.add('ask');burst(cv,$('seal'),18);cb.hidden=false};
+  $$('.cbtn2',cb).forEach(b=>b.addEventListener('click',()=>{b.classList.add('pick');setSide(b.dataset.ben);openCard(b)}));
+  $('open').addEventListener('click',ask);$('seal').addEventListener('click',ask)}
 bindCover();
 $('treplay').addEventListener('click',()=>{sheetOpen('tsheet',false);if($('cover'))return;railShow(false);document.body.insertAdjacentHTML('beforeend',coverTpl);for(const el of $$('#cover [data-k]'))el.textContent=CFG[el.dataset.k]||'';if(to)$('gn').textContent=to;$('hero').classList.add('wait');setupCover(THEMES[theme]);bindCover();window.scrollTo(0,0);if(cur!=='home')show('home')});
 
@@ -1399,9 +1415,10 @@ $('gift').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linear
  <g class="body"><rect x="32" y="84" width="136" height="98" rx="8" style="fill:var(--red)"/><rect x="32" y="84" width="136" height="98" rx="8" fill="url(#gsh)"/><rect x="90" y="84" width="20" height="98" style="fill:var(--gold2)"/></g>
  <g class="lid"><rect x="24" y="62" width="152" height="30" rx="7" style="fill:var(--red)"/><rect x="24" y="62" width="152" height="30" rx="7" fill="url(#gsh)"/><rect x="24" y="84" width="152" height="8" fill="#0002"/><rect x="88" y="62" width="24" height="30" style="fill:var(--gold2)"/>
   <path d="M100 62C86 34 58 34 62 50C65 62 86 64 100 62Z" style="fill:var(--gold2)"/><path d="M100 62C114 34 142 34 138 50C135 62 114 64 100 62Z" style="fill:var(--gold2)"/><path d="M100 62C84 56 74 52 70 50M100 62C116 56 126 52 130 50" style="stroke:var(--gold);fill:none" stroke-width="1.5"/><circle cx="100" cy="61" r="7" style="fill:var(--gold)"/></g></svg>`;
-const giftCard=g=>{const has=!!(g.qr||(g.bank&&g.acc)),src=g.qr?U(g.qr):has?`https://img.vietqr.io/image/${encodeURIComponent(g.bank)}-${encodeURIComponent(g.acc)}-qr_only.png?addInfo=${encodeURIComponent(CFG.giftNote)}&accountName=${encodeURIComponent(g.holder||'')}`:'';
-  return`<div class="gcard"><h3>Gửi tới ${esc(g.who.toLowerCase())}</h3><div class="gn2">${esc(g.name)}</div><div class="gqr${has?'':' wait'}">${has?`<img alt="Mã QR gửi tới ${esc(g.who.toLowerCase())}" src="${src}">`:'Thông tin đang được cập nhật'}</div>${g.acc?`<div class="bk">${esc(g.bankName||g.bank)}${g.holder?' · '+esc(g.holder):''}</div><div class="ac">${esc(g.acc)}</div><button class="btn sm" type="button" data-copy="${esc(g.acc)}">Sao chép số tài khoản</button>`:''}</div>`};
+const giftCard=g=>{const has=!!(g.qr||(g.bank&&g.acc)),src=g.qr?U(g.qr):has?`https://img.vietqr.io/image/${encodeURIComponent(g.bank)}-${encodeURIComponent(g.acc)}-qr_only.png?addInfo=${encodeURIComponent(CFG.giftNote)}&accountName=${encodeURIComponent(g.holder||'')}`:'',hy=g.qrHy?U(g.qrHy):'';
+  return`<div class="gcard"><h3>Gửi tới ${esc(g.who.toLowerCase())}</h3><div class="gn2">${esc(g.name)}</div><div class="gqr${has?'':' wait'}">${has?`<img alt="Mã QR gửi tới ${esc(g.who.toLowerCase())}" src="${hy||src}" data-std="${src}" data-hy="${hy}" onerror="if(this.src!==this.dataset.std)this.src=this.dataset.std">`:'Thông tin đang được cập nhật'}</div>${has&&hy?'<button class="qrsw" type="button" data-qrsw>Không quét được? Hiện mã thường</button>':''}${g.acc?`<div class="bk">${esc(g.bankName||g.bank)}${g.holder?' · '+esc(g.holder):''}</div><div class="ac">${esc(g.acc)}</div><button class="btn sm" type="button" data-copy="${esc(g.acc)}">Sao chép số tài khoản</button>`:''}</div>`};
 $('gifts').innerHTML=CFG.gifts.map(giftCard).join('');
+$('gifts').addEventListener('click',e=>{const b=e.target.closest('[data-qrsw]');if(!b)return;const im=b.parentElement.querySelector('.gqr img');if(!im)return;const toStd=im.getAttribute('src')!==im.dataset.std;im.src=toStd?im.dataset.std:im.dataset.hy;b.textContent=toStd?'Hiện lại mã chữ 囍':'Không quét được? Hiện mã thường'});
 // hộp thoại dùng chung (nội dung cuộn bên trong, hoa văn cố định ở góc khung)
 $$('.mcard').forEach(c=>{const b=document.createElement('div');b.className='mbody';[...c.children].filter(x=>!x.matches('.mfl,.mx')).forEach(x=>b.appendChild(x));c.appendChild(b)});
 let mdlOpen=null;
