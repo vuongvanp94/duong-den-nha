@@ -206,12 +206,14 @@ img{display:block;max-width:100%}
 .ev p{margin:0;color:var(--mute);font-size:14.5px}.ev p b{color:var(--ink);font-weight:600}
 .ev .btns{justify-content:flex-start;margin-top:14px;gap:8px}
 /* album tab */
-.grid{padding:10px 10px 0}.cols{columns:2;column-gap:8px}
+.grid{padding:10px 12px 0}
+.cg{container-type:inline-size}
+.cgr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:calc((min(100vw,520px) - 64px)/6*1.5);grid-auto-rows:calc((100cqw - 40px)/6*1.5);gap:8px}
 .chap{font-family:var(--f-name);font-style:var(--f-style);font-weight:var(--f-w);font-size:calc(34px*var(--f-k));line-height:1.15;color:var(--head);text-align:center;margin:26px 0 12px}
 [data-caps] .chap{font-size:calc(22px*var(--f-k));text-transform:uppercase;letter-spacing:.06em}
 .chap::after{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:8px auto 0}
-.tile{break-inside:avoid;margin:0 0 8px;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:#d8cab8}
-.tile img{width:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.tile:hover img{transform:scale(1.06)}
+.tile{margin:0;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:#d8cab8;min-height:0}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.tile:hover img{transform:scale(1.06)}
 /* map tab */
 .mapbox{isolation:isolate;position:relative;height:50vh;min-height:330px;margin:16px 14px 0;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
 #mp{position:absolute;inset:0;background:#efe9e0}
@@ -368,8 +370,25 @@ ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .mos .mrow{grid-area:3/1/auto/3;display:grid;grid-template-columns:2fr 3fr;gap:8px;min-height:0}
 .mos .more{position:absolute;inset:0;display:grid;place-items:center;background:#0000008c;color:#fff;font-size:18px;font-weight:600}
 .tile.rv{transform:perspective(900px) rotateX(16deg) translateY(40px) scale(.96)}
-.cols .tile.rv:nth-child(3n+2){transition-delay:.08s}.cols .tile.rv:nth-child(3n){transition-delay:.16s}
+.tile.rv.in{transform:none}
+.cgr .tile.rv:nth-child(3n+2){transition-delay:.08s}.cgr .tile.rv:nth-child(3n){transition-delay:.16s}
 /* ---------- chế độ sửa (chủ thiệp) ---------- */
+.epill{display:none;margin:12px auto 0;border:2px dashed var(--gold);background:color-mix(in srgb,var(--gold2) 30%,var(--card));color:var(--head);border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+html.editing .epill{display:inline-flex}
+.pmh{font:600 14px var(--sans);margin:14px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pmh small{font-weight:400;color:var(--mute)}
+.pmg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pmi,.pmadd{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#d8cab8;border:0;padding:0;cursor:pointer}
+.pmi img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:opacity .2s,transform .2s}
+.pmi:not(.on) img{opacity:.55}
+.pmi.on{box-shadow:0 0 0 3px var(--head)}
+.pmi .no{position:absolute;left:6px;top:6px;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;padding:0 6px;background:var(--head);color:var(--paper);font-weight:700;font-size:13px}
+.pmi:not(.on) .no{background:#0008;color:#fff}
+.pmi .dl{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:14px;line-height:1}
+.pmi .tag{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#0000,#000a);color:#fff;font-size:11px;padding:14px 6px 5px;text-align:center}
+.pmadd{display:grid;place-content:center;gap:4px;border:2px dashed var(--gold);background:color-mix(in srgb,var(--gold2) 22%,var(--card));color:var(--head);font-weight:600;font-size:13px;text-align:center}
+.pmadd b{font-size:30px;line-height:1}
+.pmbar{position:sticky;bottom:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 0 2px;background:linear-gradient(#0000,var(--paper) 30%)}
 .ownr{text-align:center;margin:6px 0 0}
 .ownr button{border:0;background:none;color:var(--mute);opacity:.6;font-size:12px;padding:10px 14px;letter-spacing:.04em}
 html.editing .ownr{display:none}
@@ -586,6 +605,7 @@ html.editing .atools{display:flex}
       <p class="lead rv" data-e="album_lead">Vuốt để xem, chạm vào ảnh để phóng to</p>
       <div class="cfw rv" id="cfw"><div class="cf3" id="cf3"><button class="cfa l" type="button" id="cfp" aria-label="Ảnh trước">‹</button><button class="cfa r" type="button" id="cfn" aria-label="Ảnh sau">›</button><div class="cfs" id="cfs"></div></div><div class="dots" id="dots"></div></div>
       <div class="mos rv" id="mos" hidden></div>
+      <button class="epill" type="button" data-pm>✎ Chọn ảnh hiện ở đây</button>
       <div class="btns rv"><button class="btn" type="button" data-go="album">Xem cả album</button></div>
     </section>
 
@@ -667,7 +687,7 @@ html.editing .atools{display:flex}
   <section class="view" id="v-album" hidden>
     <div class="top"><span class="orn-slot"></span><h2 class="sh" data-e="t_alb">Album ảnh cưới</h2><p class="lead" data-e="alb_lead">Chạm vào ảnh để xem lớn, chụm hai ngón hoặc chạm đúp để phóng to</p>
       <div class="btns"><button class="btn red" type="button" id="slideshow">Trình chiếu ảnh</button></div>
-      <div class="atools" id="atools"><label class="btn red sm">＋ Thêm ảnh vào album<input type="file" id="aup" accept="image/*" multiple hidden></label><span class="hint" id="aupmsg">Chạm ★ để chọn ảnh tiêu biểu hiện ở trang thiệp, ✕ để ẩn/xoá ảnh</span></div></div>
+      <div class="atools" id="atools"><label class="btn red sm">＋ Thêm ảnh vào album<input type="file" id="aup" accept="image/*" multiple hidden></label><button class="btn sm" type="button" data-pm>✎ Chọn ảnh cho trang thiệp</button><span class="hint" id="aupmsg">Hoặc chạm ★ trên ảnh để hiện ở trang thiệp, ✕ để ẩn/xoá ảnh</span></div></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -700,7 +720,7 @@ html.editing .atools{display:flex}
 <button class="disc" id="disc" type="button" aria-label="Nhạc cưới"><span class="note">♪</span></button>
 <button class="tbtn" id="tbtn" type="button">Chọn mẫu</button>
 <button class="abtn" id="abtn" type="button">Chủ thiệp</button>
-<div class="ebar" id="ebar" hidden><span>✎ Chạm vào chữ để sửa</span><button type="button" id="eset">Cài đặt</button><button type="button" class="hl" id="esave">Lưu</button><button type="button" id="eexit">Xong</button></div>
+<div class="ebar" id="ebar" hidden><span>✎ Đang sửa</span><button type="button" data-pm>Ảnh</button><button type="button" id="eset">Cài đặt</button><button type="button" class="hl" id="esave">Lưu</button><button type="button" id="eexit">Xong</button></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="sheet" id="asheet" aria-hidden="true" style="z-index:97">
   <div class="pn" role="dialog" aria-label="Chủ thiệp đăng nhập">
@@ -714,13 +734,25 @@ html.editing .atools{display:flex}
     </form>
   </div>
 </div>
+<div class="sheet" id="psheet" aria-hidden="true" style="z-index:97">
+  <div class="pn" role="dialog" aria-label="Quản lý ảnh">
+    <div class="hd"><h3>Quản lý ảnh</h3><button class="x" type="button" id="pclose" aria-label="Đóng">×</button></div>
+    <p class="hint" style="margin:0">Chạm vào ảnh để chọn hiện ở <b>trang thiệp</b> (album tự chạy). Số trên ảnh là thứ tự hiện. Khách vẫn xem đủ mọi ảnh trong tab Album.</p>
+    <div class="pmh"><span id="pmcount">Ảnh trên trang thiệp</span><span><button class="btn sm" type="button" id="pmauto">Tự chọn theo mẫu</button></span></div>
+    <div class="pmh"><span>Tất cả ảnh trong album <small id="pmtotal"></small></span></div>
+    <div class="pmg" id="pmg"></div>
+    <p class="hint" id="pmmsg"></p>
+    <div id="pmhid"></div>
+    <div class="pmbar"><button class="btn red" type="button" id="pmsave">Lưu thay đổi</button><button class="btn" type="button" id="pmdone">Xong</button></div>
+  </div>
+</div>
 <div class="sheet" id="esheet" aria-hidden="true" style="z-index:97">
   <div class="pn" role="dialog" aria-label="Cài đặt thiệp">
     <div class="hd"><h3>Cài đặt thiệp</h3><button class="x" type="button" id="eclose" aria-label="Đóng">×</button></div>
     <div class="eset">
       <label>Mẫu thiệp khi khách mở<select id="etheme"></select></label>
       <label>Số ảnh tiêu biểu ở trang thiệp<input type="number" id="ecount" min="1" max="80" inputmode="numeric"></label>
-      <p class="hint">Muốn chọn đúng ảnh nào hiện ở trang thiệp, hoặc thêm ảnh mới: vào tab Album, chạm ★ trên ảnh hoặc nút "Thêm ảnh vào album". Khách vẫn xem toàn bộ ảnh trong tab Album.</p>
+      <div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn sm red" type="button" data-pm>✎ Chọn ảnh, thêm ảnh</button></div>
       <div id="ehid" class="hint"></div>
       <h4>Khách xác nhận tham dự</h4>
       <div id="exn" class="hint">Đang tải…</div>
@@ -1126,11 +1158,15 @@ function featured(){const all=lib(),by=Object.fromEntries(all.map(p=>[p.id,p]));
   const S=setOf(THEMES[theme]),pool=CFG.album.map(String).filter(id=>by[id]),mine=pool.filter(id=>S.all.includes(+id));return mine.concat(pool.filter(id=>!mine.includes(id))).slice(0,CFG.featuredCount||10).map(id=>by[id])}
 // ---- tab Album: toàn bộ ảnh theo chương
 let gridList=[];
+// bố cục tự động theo số ảnh: 1 ảnh to cả hàng, 2 ảnh chia đôi, 3 ảnh = 1 to + 2 nhỏ, 4 ảnh lưới 2×2, nhiều hơn thì ghép các khối xen kẽ trái/phải
+const BLK={full:[[1,6,0,6]],pair:[[1,3,0,3],[4,3,0,3]],quad:[[1,3,0,3],[4,3,0,3],[1,3,3,3],[4,3,3,3]],L:[[1,4,0,4],[5,2,0,2],[5,2,2,2]],R:[[3,4,0,4],[1,2,0,2],[1,2,2,2]]},BLH={full:6,pair:3,quad:6,L:4,R:4};
+function bento(n){let seq=[];if(n===1)seq=['full'];else if(n===2)seq=['pair'];else if(n===4)seq=['quad'];else if(n>0){let k=Math.floor(n/3);const r=n%3;if(r===1)k--;for(let j=0;j<k;j++)seq.push(j%2?'R':'L');if(r===1)seq.push('quad');if(r===2)seq.push('pair')}
+  const out=[];let row=1;for(const b of seq){for(const [c,w,r,h] of BLK[b])out.push({c,w,r:row+r,h});row+=BLH[b]}return out}
 function renderGrid(){const all=lib(),by=Object.fromEntries(all.map(p=>[p.id,p])),fs=new Set(featured().map(p=>p.id));gridList=[];let h='';
-  const tile=p=>{const i=gridList.push(p)-1;return`<figure class="tile rv" data-i="${i}" data-id="${p.id}"><img loading="lazy" decoding="async" alt="Ảnh cưới ${i+1}" src="${U(p.th)}"><span class="tb"><button type="button" class="tstar${fs.has(p.id)?' on':''}" data-star="${p.id}" aria-label="Ảnh tiêu biểu">★</button><button type="button" data-del="${p.id}" aria-label="${p.x?'Xoá ảnh':'Ẩn ảnh'}">✕</button></span></figure>`};
-  CFG.chapters.forEach((c,ci2)=>{const ps=[];for(let n=c.from;n<=c.to;n++)if(by[String(n)])ps.push(by[String(n)]);if(ps.length)h+=`<h3 class="chap rv" data-e="chap${ci2}" data-def="${esc(c.t)}">${esc(c.t)}</h3><div class="cols">${ps.map(tile).join('')}</div>`});
-  const xs=all.filter(p=>p.x);if(xs.length)h+=`<h3 class="chap rv" data-e="chapx" data-def="Thêm những khoảnh khắc">Thêm những khoảnh khắc</h3><div class="cols">${xs.map(tile).join('')}</div>`;
-  $('grid').innerHTML=h;applyText($('grid'));if(views)watchRv(views[cur])}
+  const block=ps=>{const L=bento(ps.length);return`<div class="cg"><div class="cgr">${ps.map((p,k)=>{const i=gridList.push(p)-1,g=L[k],big=g.w>=4;return`<figure class="tile rv" style="grid-area:${g.r}/${g.c}/span ${g.h}/span ${g.w}" data-i="${i}" data-id="${p.id}"><img loading="lazy" decoding="async" alt="Ảnh cưới ${i+1}" src="${U(big?p.src:p.th)}"><span class="tb"><button type="button" class="tstar${fs.has(p.id)?' on':''}" data-star="${p.id}" aria-label="Ảnh tiêu biểu">★</button><button type="button" data-del="${p.id}" aria-label="${p.x?'Xoá ảnh':'Ẩn ảnh'}">✕</button></span></figure>`}).join('')}</div></div>`};
+  CFG.chapters.forEach((c,ci2)=>{const ps=[];for(let n=c.from;n<=c.to;n++)if(by[String(n)])ps.push(by[String(n)]);if(ps.length)h+=`<h3 class="chap rv" data-e="chap${ci2}" data-def="${esc(c.t)}">${esc(c.t)}</h3>`+block(ps)});
+  const xs=all.filter(p=>p.x);if(xs.length)h+=`<h3 class="chap rv" data-e="chapx" data-def="Thêm những khoảnh khắc">Thêm những khoảnh khắc</h3>`+block(xs);
+  $('grid').innerHTML=h;applyText($('grid'));if(views)watchRv(views[cur]);if(typeof renderPM==='function'&&$('psheet').classList.contains('open'))renderPM()}
 // ---- trang thiệp: vòng xoay 3D kiểu chungdoi (hoặc lưới ảnh cho mẫu vườn), chỉ hiện ảnh tiêu biểu
 const ASPD=CFG.albumSpeed||1600;let ringList=[],figs=[],dots=[],ci=0,cfHold=0,cfVis=false;
 function cfRender(){const N=figs.length;figs.forEach((f,k)=>{let d=k-ci;if(d>N/2)d-=N;if(d<-N/2)d+=N;const a=Math.abs(d);
@@ -1321,18 +1357,34 @@ $('esave').addEventListener('click',async()=>{$('esave').disabled=true;try{await
 $('eexit').addEventListener('click',exitEdit);
 addEventListener('beforeunload',e=>{if(editing&&dirty){e.preventDefault();e.returnValue=''}});
 // ---- ảnh tiêu biểu, ẩn/xoá ảnh, thêm ảnh
-function setFeatured(list){const ids=lib().map(p=>p.id),order=CFG.album.map(String).concat((OV.extra||[]).map(x=>x.id)).filter(id=>ids.includes(id)).concat(ids);OV.featured=[...new Set(list)].filter(id=>order.includes(id)).sort((a,b)=>order.indexOf(a)-order.indexOf(b));dirty=true;buildAlbum(THEMES[theme]);renderGrid()}
+function setFeatured(list){const ids=lib().map(p=>p.id);OV.featured=list===null?null:[...new Set(list)].filter(id=>ids.includes(id));dirty=true;buildAlbum(THEMES[theme]);renderGrid();if($('psheet').classList.contains('open'))renderPM()}
 function toggleStar(id){const cur2=featured().map(p=>p.id),i=cur2.indexOf(id);if(i>=0){if(cur2.length<=1){toast('Cần ít nhất 1 ảnh tiêu biểu.');return}cur2.splice(i,1)}else cur2.push(id);setFeatured(cur2);toast('Trang thiệp hiện '+featured().length+' ảnh tiêu biểu. Bấm Lưu để giữ thay đổi.')}
 async function delPhoto(id){const p=lib().find(x=>x.id===id);if(!p)return;
   if(p.x){if(!confirm('Xoá hẳn ảnh này khỏi album? Ảnh đã xoá không khôi phục được.'))return;const e=OV.extra.find(x=>x.id===id);const r=await api(`${GB.url}/storage/v1/object/anh-cuoi`,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({prefixes:[e.path,e.tpath]})});if(!r.ok)throw new Error('Chưa xoá được ảnh.');OV.extra=OV.extra.filter(x=>x.id!==id)}
   else{if(!confirm('Ẩn ảnh này khỏi thiệp? Có thể hiện lại trong Cài đặt.'))return;OV.hidden=[...new Set([...(OV.hidden||[]),id])]}
   if(OV.featured)OV.featured=OV.featured.filter(x=>x!==id);await saveOV();buildAlbum(THEMES[theme]);renderGrid();toast(p.x?'Đã xoá ảnh.':'Đã ẩn ảnh.')}
 async function shrink(file,max,q){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('Không đọc được ảnh')),'image/jpeg',q))}finally{URL.revokeObjectURL(url)}}
-$('aup').addEventListener('change',async e=>{const files=[...e.target.files].filter(f=>/^image\//.test(f.type));e.target.value='';if(!files.length)return;let ok=0;const msg=$('aupmsg');
+$('aup').addEventListener('change',e=>{uploadFiles(e.target,$('aupmsg'))});
+async function uploadFiles(inp,msg){const files=[...inp.files].filter(f=>/^image\//.test(f.type));inp.value='';if(!files.length)return;let ok=0;const added=[];
   for(const [i,f] of files.entries()){msg.textContent=`Đang tải ảnh ${i+1}/${files.length}…`;try{const big=await shrink(f,1800,.86),sm=await shrink(f,640,.8),id='x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),path=`album/${id}.jpg`,tpath=`album/nho/${id}.jpg`;
     for(const [p,b] of [[path,big],[tpath,sm]]){const r=await api(`${GB.url}/storage/v1/object/anh-cuoi/${p}`,{method:'POST',headers:{'Content-Type':'image/jpeg','x-upsert':'false','cache-control':'31536000'},body:b});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||j.error||'Lỗi tải ảnh')}}
-    const pub=p=>`${GB.url}/storage/v1/object/public/anh-cuoi/${p}`;OV.extra=[...(OV.extra||[]),{id,path,tpath,src:pub(path),th:pub(tpath)}];ok++}catch(err){msg.textContent='Lỗi: '+err.message}}
-  if(ok){try{await saveOV();msg.textContent=`Đã thêm ${ok} ảnh vào album.`}catch(err){msg.textContent=err.message}renderGrid();buildAlbum(THEMES[theme])}});
+    const pub=p=>`${GB.url}/storage/v1/object/public/anh-cuoi/${p}`;OV.extra=[...(OV.extra||[]),{id,path,tpath,src:pub(path),th:pub(tpath)}];added.push(id);ok++}catch(err){msg.textContent='Lỗi: '+err.message}}
+  if(ok){try{await saveOV();msg.textContent=`Đã thêm ${ok} ảnh vào album.`}catch(err){msg.textContent=err.message}renderGrid();buildAlbum(THEMES[theme]);if($('psheet').classList.contains('open'))renderPM()}}
+
+// ---- quản lý ảnh: chọn ảnh hiện ở trang thiệp (theo thứ tự chạm), thêm, ẩn/xoá, hiện lại
+function renderPM(){const all=lib(),f=featured().map(p=>p.id),custom=!!(OV.featured&&OV.featured.length);
+  $('pmcount').innerHTML=`Trang thiệp đang hiện <b>${f.length}</b> ảnh <small>${custom?'(bạn tự chọn)':'(tự chọn theo mẫu)'}</small>`;$('pmtotal').textContent='('+all.length+' ảnh)';$('pmauto').hidden=!custom;
+  $('pmg').innerHTML=`<label class="pmadd"><b>＋</b>Thêm ảnh<br>từ máy<input type="file" id="pmup" accept="image/*" multiple hidden></label>`+all.map(p=>{const k=f.indexOf(p.id);return`<div class="pmi${k>=0?' on':''}" data-pid="${p.id}" role="button" tabindex="0" aria-pressed="${k>=0}"><img loading="lazy" alt="" src="${U(p.th)}"><span class="no">${k>=0?k+1:'+'}</span><button type="button" class="dl" data-pdel="${p.id}" aria-label="${p.x?'Xoá ảnh':'Ẩn ảnh'}">✕</button>${p.x?'<span class="tag">Ảnh bạn thêm</span>':''}</div>`}).join('');
+  const hd=(OV.hidden||[]);$('pmhid').innerHTML=hd.length?`<div class="pmh"><span>Ảnh đã ẩn <small>(${hd.length})</small></span><button class="btn sm" type="button" id="pmunhide">Hiện lại tất cả</button></div><div class="pmg">${hd.map(id=>`<div class="pmi"><img loading="lazy" alt="" src="${U(thumb(P(+id)))}"><button type="button" class="dl" data-punhide="${id}" aria-label="Hiện lại" style="background:var(--head)">↺</button></div>`).join('')}</div>`:''}
+function openPM(){if(!editing)return;renderPM();sheetOpen('psheet',true)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pm]')){e.preventDefault();openPM()}});
+$('pclose').addEventListener('click',()=>sheetOpen('psheet',false));$('pmdone').addEventListener('click',()=>sheetOpen('psheet',false));$('psheet').addEventListener('click',e=>{if(e.target.id==='psheet')sheetOpen('psheet',false)});
+$('psheet').addEventListener('change',e=>{if(e.target.id==='pmup')uploadFiles(e.target,$('pmmsg'))});
+$('pmg').addEventListener('click',e=>{const d=e.target.closest('[data-pdel]');if(d){e.stopPropagation();delPhoto(d.dataset.pdel).then(renderPM).catch(err=>toast(err.message));return}
+  const it=e.target.closest('.pmi[data-pid]');if(!it)return;const id=it.dataset.pid,list=featured().map(p=>p.id),k=list.indexOf(id);if(k>=0){if(list.length<=1){toast('Cần ít nhất 1 ảnh ở trang thiệp.');return}list.splice(k,1)}else list.push(id);setFeatured(list)});
+$('pmhid').addEventListener('click',e=>{const u=e.target.closest('[data-punhide]');if(e.target.id==='pmunhide'){OV.hidden=[]}else if(u){OV.hidden=(OV.hidden||[]).filter(x=>x!==u.dataset.punhide)}else return;dirty=true;buildAlbum(THEMES[theme]);renderGrid();renderPM()});
+$('pmauto').addEventListener('click',()=>{setFeatured(null);toast('Trang thiệp sẽ tự chọn ảnh theo mẫu. Bấm Lưu để giữ.')});
+$('pmsave').addEventListener('click',async()=>{$('pmsave').disabled=true;try{await saveOV();toast('Đã lưu ảnh cho trang thiệp.')}catch(err){toast(err.message)}finally{$('pmsave').disabled=false}});
 // ---- cài đặt: mẫu mặc định, số ảnh tiêu biểu, ảnh đã ẩn, danh sách khách
 let rsvp=[];
 function fillSettings(){let h='<option value="random">Ngẫu nhiên mỗi lần mở</option>',n=0;for(const g of GROUPS)for(const [k,t] of Object.entries(THEMES))if(t.g===g)h+=`<option value="${k}">${++n}. ${esc(t.n)}</option>`;$('etheme').innerHTML=h;$('etheme').value=THEMES[OV.theme]?OV.theme:'random';
