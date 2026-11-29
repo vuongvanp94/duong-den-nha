@@ -1362,7 +1362,8 @@ $('dots').addEventListener('click',e=>{const b=e.target.closest('button[data-k]'
 new IntersectionObserver(es=>cfVis=es[0].isIntersecting,{threshold:.3}).observe($('cf3'));
 if(!reduce)setInterval(()=>{if(cfVis&&cur==='home'&&!document.hidden&&!$('cover')&&!lb.classList.contains('open')&&Date.now()-cfHold>5000)cfGo(ci+1)},ASPD);
 let mosList=[];
-function buildAlbum(t){const mosaic=t.album==='mosaic';$('cfw').hidden=mosaic;$('mos').hidden=!mosaic;if(!mosaic){buildRing();return}
+// Album ở tab Thiệp mời: mọi mẫu dùng chung vòng xoay 3D (ảnh tiêu biểu chạy lần lượt theo thứ tự chủ thiệp chọn).
+function buildAlbum(t){const mosaic=false;$('cfw').hidden=mosaic;$('mos').hidden=!mosaic;if(!mosaic){buildRing();return}
   mosList=featured();const pick=mosList.slice(0,5),more=lib().length-pick.length;
   const T=(p,i,c,extra)=>p?`<div class="mt ${c}" data-i="${i}"><img loading="lazy" decoding="async" alt="Ảnh cưới ${i+1}" src="${U(c==='m1'?p.src:p.th)}">${extra||''}</div>`:`<div class="mt ${c}"></div>`;
   $('mos').innerHTML=T(pick[0],0,'m1')+T(pick[1],1,'m2')+T(pick[2],2,'m3')+`<div class="mrow">${T(pick[3],3,'m4')}${T(pick[4],4,'m5',more>0?`<span class="more" data-more>+${more}</span>`:'')}</div>`}
