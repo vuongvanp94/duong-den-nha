@@ -420,24 +420,24 @@ html.editing .tile .tb{display:flex}
 html.editing .atools{display:flex}
 .atools label{cursor:pointer}
 /* thư có cánh mời xác nhận */
-.fairy{position:fixed;left:0;top:0;z-index:46;width:88px;height:66px;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
+.fairy{position:fixed;left:0;top:0;z-index:46;width:88px;height:66px;pointer-events:none;opacity:0;transition:opacity .5s;transform-origin:0 0;will-change:transform}
 .fairy.on{opacity:1}.fairy[hidden]{display:none}
-.fbody{display:block;width:88px;height:66px;padding:0;border:0;background:none;cursor:pointer;pointer-events:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 9px rgb(40 10 10/.22));transition:scale .2s}
+.fbody{display:block;width:88px;height:66px;padding:0;border:0;background:none;cursor:pointer;pointer-events:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 5px 8px rgb(40 10 10/.2));transition:scale .2s}
 .fairy.on .fbody{pointer-events:auto}.fbody:active{scale:.9}
 .fbody svg{display:block;width:100%;height:100%;overflow:visible}
 .fbody .wl{transform-box:view-box;transform-origin:22px 29px;animation:flapL .3s ease-in-out infinite alternate}
 .fbody .wr{transform-box:view-box;transform-origin:58px 29px;animation:flapR .3s ease-in-out infinite alternate}
+.fairy.rest .fbody .wl,.fairy.rest .fbody .wr{animation-duration:.9s}
 .fbody .fstar{transform-box:fill-box;transform-origin:center;animation:twk 1.6s ease-in-out infinite}
 .fbody .fface{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center 30%}
 @keyframes flapL{from{transform:rotate(16deg)}to{transform:rotate(-30deg)}}
 @keyframes flapR{from{transform:rotate(-16deg)}to{transform:rotate(30deg)}}
 @keyframes twk{0%,100%{opacity:.3;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
-.fbub{position:absolute;left:0;bottom:calc(100% + 2px);width:max-content;max-width:min(230px,78vw);padding:8px 30px 8px 13px;border-radius:16px;background:var(--paper);color:var(--head);border:1.5px solid var(--gold2);box-shadow:0 8px 22px rgb(40 10 10/.18);font:600 13.5px/1.4 var(--sans);text-align:left;opacity:0;scale:.6;transform-origin:var(--tx,50%) 100%;transition:opacity .3s,scale .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;cursor:pointer}
+.fbub{position:absolute;left:0;bottom:calc(100% - 2px);white-space:nowrap;padding:4px 10px;border-radius:11px;background:var(--paper);color:var(--head);border:1px solid var(--gold2);box-shadow:0 4px 12px rgb(40 10 10/.16);font:600 12.5px/1.35 var(--sans);opacity:0;scale:.6;transform-origin:var(--tx,50%) 100%;transition:opacity .25s,scale .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;cursor:pointer}
 .fbub.show{opacity:1;scale:1;pointer-events:auto}
-.fbub::after{content:"";position:absolute;left:calc(var(--tx,50%) - 7px);top:100%;border:7px solid transparent;border-top-color:var(--gold2)}
-.fbub.below{bottom:auto;top:calc(100% + 2px);transform-origin:var(--tx,50%) 0}.fbub.below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--gold2)}
-.fbx{position:absolute;right:4px;top:50%;translate:0 -50%;width:24px;height:24px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:17px;line-height:1;padding:0;cursor:pointer}
+.fbub::after{content:"";position:absolute;left:calc(var(--tx,50%) - 5px);top:100%;border:5px solid transparent;border-top-color:var(--paper);filter:drop-shadow(0 1px 0 var(--gold2))}
+.fbub.below{bottom:auto;top:calc(100% - 4px);transform-origin:var(--tx,50%) 0}.fbub.below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--paper);filter:drop-shadow(0 -1px 0 var(--gold2))}
 .fairyfx{position:fixed;inset:0;z-index:46;pointer-events:none;overflow:hidden}
 .fsp{position:absolute;left:0;top:0;font-size:var(--s);line-height:1;color:var(--c);text-shadow:0 0 4px #fff,0 0 10px color-mix(in srgb,var(--c) 70%,#fff0);animation:fsp 1.2s ease-out forwards}
 @keyframes fsp{from{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(0)}to{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.2) rotate(160deg)}}
@@ -758,7 +758,7 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 <path d="M40 37.6c-.3-.3-4.6-3-4.6-5.8a2.4 2.4 0 0 1 4.6-1 2.4 2.4 0 0 1 4.6 1c0 2.8-4.3 5.5-4.6 5.8Z" fill="var(--red)"/>
 <g class="fface"><circle cx="31.5" cy="42" r="1.7" fill="#3b2b2b"/><circle cx="48.5" cy="42" r="1.7" fill="#3b2b2b"/><circle cx="32.1" cy="41.4" r=".55" fill="#fff"/><circle cx="49.1" cy="41.4" r=".55" fill="#fff"/>
 <path d="M37.6 44.6q2.4 2.2 4.8 0" fill="none" stroke="#3b2b2b" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="27.6" cy="45" rx="2.6" ry="1.5" fill="#f28a9a" opacity=".55"/><ellipse cx="52.4" cy="45" rx="2.6" ry="1.5" fill="#f28a9a" opacity=".55"/></g>
-<path class="fstar" d="M40 6l1.2 3 3 1.2-3 1.2L40 14.4l-1.2-3-3-1.2 3-1.2Z" fill="var(--gold)"/></svg></button><div class="fbub" id="fairyt"><span id="fairytx"></span><button type="button" class="fbx" id="fairyx" aria-label="Để sau">×</button></div></div>
+<path class="fstar" d="M40 6l1.2 3 3 1.2-3 1.2L40 14.4l-1.2-3-3-1.2 3-1.2Z" fill="var(--gold)"/></svg></button><div class="fbub" id="fairyt"><span id="fairytx"></span></div></div>
 <div class="sheet" id="asheet" aria-hidden="true" style="z-index:97">
   <div class="pn" role="dialog" aria-label="Chủ thiệp đăng nhập">
     <div class="hd"><h3>Chủ thiệp đăng nhập</h3><button class="x" type="button" id="aclose" aria-label="Đóng">×</button></div>
@@ -938,8 +938,8 @@ const CFG={
   // Trang tự đọc danh sách file trong thư mục (GitHub API), xếp theo tên file. Muốn tự đặt thứ tự/tên bài thì tạo
   // nhac/danh-sach.txt (mỗi dòng: tên-file.mp3 | Tên bài | Ca sĩ). Không đọc được thì tự tìm nhac/01.mp3 … nhac/12.mp3.
   mp3:[], mp3Auto:true,
-  // Thư có cánh bay quanh màn hình mời khách xác nhận tham dự; {g} = tên chú rể, {b} = tên cô dâu.
-  fairyTexts:['Xác nhận tham dự cho chú rể nhé! ♥','Bạn đến chung vui với {g} & {b} chứ?','Chạm vào mình để xác nhận nhé ✦','Chú rể đang chờ tin bạn đó!','Hẹn gặp bạn ngày 20/12 nha ♥','Mình mang thư mời đến bạn nè ✉']
+  // Thư có cánh mời xác nhận tham dự: câu ngắn (một dòng) hiện vài giây mỗi lần thư bay ra; {g} = chú rể, {b} = cô dâu.
+  fairyTexts:['Xác nhận tham dự nhé! ♥','Bạn đến chung vui chứ?','Chạm mình để xác nhận ✦','Chú rể chờ tin bạn đó!','Hẹn gặp ngày 20/12 ♥','Có thư mời cho bạn nè ✉']
 };
 const D={"home":[21.505967,107.955705],"gate":[21.506886,107.956148],"corner":[21.503596,107.95718],"ngo6":[21.50567,107.956341],"church":[21.5077921,107.9552156],"gas":[21.5077933,107.9600558],"tailG":[[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"tailC":[[21.503596,107.95718],[21.503932,107.956957],[21.50425,107.956735],[21.50452,107.956642],[21.504934,107.956481],[21.505256,107.956378],[21.50541,107.956333],[21.505641,107.956342],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"alley":[[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"street":[[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505641,107.956342],[21.50541,107.956333],[21.505256,107.956378],[21.504934,107.956481],[21.50452,107.956642],[21.50425,107.956735],[21.503932,107.956957],[21.503596,107.95718]],"r1":[[21.507752,107.960302],[21.506351,107.960031],[21.50535,107.9598],[21.504768,107.959646],[21.504641,107.959577],[21.504527,107.959503],[21.504318,107.959392],[21.504198,107.959321],[21.503955,107.959256],[21.504018,107.958973],[21.504036,107.958833],[21.504043,107.958719],[21.504036,107.958075],[21.504029,107.958031],[21.504023,107.958021],[21.503995,107.957977],[21.503979,107.95795],[21.504024,107.957926],[21.504479,107.957574],[21.504618,107.957438],[21.504919,107.957205],[21.505206,107.957008],[21.505358,107.956953],[21.505635,107.956837],[21.505891,107.956735],[21.506043,107.956683],[21.506242,107.956657],[21.506582,107.956598],[21.506805,107.956544],[21.506847,107.956396],[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"r2":[[21.507752,107.960302],[21.506351,107.960031],[21.50535,107.9598],[21.504768,107.959646],[21.504641,107.959577],[21.504527,107.959503],[21.504318,107.959392],[21.504198,107.959321],[21.503955,107.959256],[21.504018,107.958973],[21.504036,107.958833],[21.504043,107.958719],[21.504036,107.958075],[21.504029,107.958031],[21.504023,107.958021],[21.503995,107.957977],[21.503979,107.95795],[21.503894,107.957766],[21.503763,107.957553],[21.503596,107.95718],[21.503932,107.956957],[21.50425,107.956735],[21.50452,107.956642],[21.504934,107.956481],[21.505256,107.956378],[21.50541,107.956333],[21.505641,107.956342],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"arms":[[21.506858,107.95635],[21.506933,107.95595],[21.50706,107.956165],[21.503682,107.95737],[21.503527,107.957]],"samples":"00033334441111000033333333311000000333333300000003333333333000003333333333300000333333333330000333333333300000333333333333333033"};
 /* ========================================================================= */
@@ -1639,37 +1639,45 @@ function locGuide(){const host=location.host;let dev,st,note='';
     note='Máy tính bàn thường định vị kém chính xác hơn điện thoại; nếu đường vẽ lệch, bạn dùng nút Mở Google Maps.'}
   $('locdev').textContent=dev;$('locsteps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('locnote').textContent=note;{const g=$('gmaps').getAttribute('href');$('locgm').href=(g&&g!=='#')?g:gurl([D.corner,D.ngo6])}const am=$('locam');am.href=`https://maps.apple.com/?daddr=${H[0]},${H[1]}&dirflg=d`;am.hidden=!(IOS||/Macintosh/.test(UA))||!!INAPP;mdl('locm',true)}
 $('locreload').addEventListener('click',()=>{try{sessionStorage.setItem('thiep_map','1')}catch(_){}location.reload()});
-/* ======================= THƯ CÓ CÁNH bay lượn mời xác nhận tham dự ======================= */
-{const F=$('fairy'),FB=$('fairyb'),BUB=$('fairyt'),BT=$('fairytx'),FX=$('fairyfx'),W=88,H=66;
- let x=0,y=0,vx=0,vy=0,tx=0,ty=0,last=0,on=false,born=0,nextBub=0,bubUntil=0,bi=Math.floor(Math.random()*9),lastSp=0,ph=Math.random()*6,entered=false;
+/* ======================= THƯ CÓ CÁNH mời xác nhận tham dự =======================
+   Bình thường đậu nhỏ ở góc trên bên trái (đối xứng nút nhạc, xa vùng ngón tay vuốt). Cứ ~20–28 giây bay ra
+   phần trên-giữa màn hình, hiện một câu ngắn vài giây rồi bay về góc. Khách đang vuốt thì không bay ra, đang bay
+   mà khách vuốt thì về góc ngay. Chạm vào thư (lúc đậu hay lúc bay) để mở bảng xác nhận. */
+{const F=$('fairy'),FB=$('fairyb'),BUB=$('fairyt'),BT=$('fairytx'),FX=$('fairyfx'),W=88,H=66,REST=.62;
+ let x=-200,y=0,vx=0,vy=0,sc=REST,last=0,on=false,born=0,st='park',stT=0,nextOut=0,tx=0,ty=0,bi=Math.floor(Math.random()*9),lastSp=0,ph=Math.random()*6,touchT=0;
  const rsvped=()=>{try{return !!localStorage.getItem('thiep_rsvp')}catch(_){return false}};
- const snoozed=()=>{try{return +(sessionStorage.getItem('thiep_fairy_off')||0)>Date.now()}catch(_){return false}};
  const texts=()=>CFG.fairyTexts.map(t=>t.replace('{g}',CFG.groomShort).replace('{b}',CFG.brideShort));
- function bounds(){const a=$('app').getBoundingClientRect(),tab=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--tab'))||68;
-   const l=Math.max(0,a.left)+8,r=Math.min(innerWidth,a.right)-W-8;return{l,r,t:78,b:Math.max(140,innerHeight-tab-H-22),al:Math.max(0,a.left)+6,ar:Math.min(innerWidth,a.right)-6}}
- function pick(){const b=bounds();for(let k=0;k<8;k++){tx=b.l+Math.random()*(b.r-b.l);ty=b.t+Math.random()*(b.b-b.t);if(Math.hypot(tx-x,ty-y)>140)break}}
- function want(){const ae=document.activeElement;return !$('cover')&&born&&Date.now()>born&&(cur==='home'||cur==='events'||cur==='album')&&!editing&&!mdlOpen&&!document.querySelector('.sheet.open')&&!lb.classList.contains('open')&&!rsvped()&&!snoozed()&&!document.hidden&&!(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))}
- function showBub(){const T=texts();BT.textContent=T[bi++%T.length];BUB.classList.add('show');bubUntil=Date.now()+4300}
- function hideBub(){BUB.classList.remove('show');bubUntil=0}
- function placeBub(b){const bw=BUB.offsetWidth;let left=W/2-bw/2;const absL=Math.min(Math.max(x+left,b.al),b.ar-bw);left=absL-x;BUB.style.left=left+'px';BUB.style.setProperty('--tx',Math.min(bw-16,Math.max(16,W/2-left))+'px');BUB.classList.toggle('below',y<150)}
- const SPC=()=>{const cs=getComputedStyle(document.documentElement);return[cs.getPropertyValue('--gold').trim(),'#f4c25b','#f28aa0','#ffb3c4',cs.getPropertyValue('--gold').trim()]};let spc=null,spcK='';
- function sparkle(){if(FX.childElementCount>36)return;if(spcK!==theme){spc=SPC();spcK=theme}const e=document.createElement('i'),hrt=Math.random()<.22,sz=hrt?10+Math.random()*6:9+Math.random()*10,bx=x+W/2-vx*.12+(Math.random()-.5)*22,by=y+H*.62-vy*.12+(Math.random()-.5)*14;
-   e.className='fsp';e.textContent=hrt?'♥':['✦','✧','✦','•'][Math.floor(Math.random()*4)];e.style.cssText=`--s:${sz}px;--c:${hrt?'#e8607a':spc[Math.floor(Math.random()*spc.length)]};--x:${bx}px;--y:${by}px;--dx:${(Math.random()-.5)*36-vx*.25}px;--dy:${18+Math.random()*34}px`;
+ const busy=()=>{touchT=Date.now()};addEventListener('scroll',busy,{passive:true,capture:true});addEventListener('touchmove',busy,{passive:true});addEventListener('wheel',busy,{passive:true});
+ function geo(){const a=$('app').getBoundingClientRect(),al=Math.max(0,a.left),ar=Math.min(innerWidth,a.right),d=$('disc').getBoundingClientRect(),ab=$('abtn');
+   let hy=Math.max(6,d.top-4);if(ab.classList.contains('show'))hy=ab.getBoundingClientRect().bottom+6;return{al,ar,hx:al+8,hy}}
+ function want(){const ae=document.activeElement;return !$('cover')&&born&&Date.now()>born&&(cur==='home'||cur==='events'||cur==='album')&&!editing&&!mdlOpen&&!document.querySelector('.sheet.open')&&!lb.classList.contains('open')&&!rsvped()&&!document.hidden&&!(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))}
+ function setSt(n){st=n;stT=Date.now();F.classList.toggle('rest',n==='park')}
+ function showBub(){const T=texts();BT.textContent=T[bi++%T.length];BUB.classList.add('show')}
+ function hideBub(){BUB.classList.remove('show')}
+ function placeBub(g){const bw=BUB.offsetWidth;let left=W/2-bw/2;const absL=Math.min(Math.max(x+left,g.al+6),g.ar-6-bw);left=absL-x;BUB.style.left=left+'px';BUB.style.setProperty('--tx',Math.min(bw-12,Math.max(12,W/2-left))+'px');BUB.classList.toggle('below',y<130)}
+ let spc=null,spcK='';const SPC=()=>{const g=getComputedStyle(document.documentElement).getPropertyValue('--gold').trim();return[g,'#f4c25b','#f28aa0','#ffb3c4',g]};
+ function sparkle(){if(FX.childElementCount>24)return;if(spcK!==theme){spc=SPC();spcK=theme}const e=document.createElement('i'),hrt=Math.random()<.22,sz=(hrt?10+Math.random()*6:9+Math.random()*9)*sc,bx=x+W*sc/2-vx*.1+(Math.random()-.5)*18,by=y+H*sc*.62-vy*.1+(Math.random()-.5)*12;
+   e.className='fsp';e.textContent=hrt?'♥':['✦','✧','✦','•'][Math.floor(Math.random()*4)];e.style.cssText=`--s:${sz}px;--c:${hrt?'#e8607a':spc[Math.floor(Math.random()*spc.length)]};--x:${bx}px;--y:${by}px;--dx:${(Math.random()-.5)*30-vx*.2}px;--dy:${16+Math.random()*28}px`;
    e.addEventListener('animationend',()=>e.remove());FX.appendChild(e)}
- function poof(n){for(let k=0;k<n;k++)sparkle()}
- function tick(ts){requestAnimationFrame(tick);const dt=Math.min(.05,((ts-(last||ts))/1000));last=ts;const w=want();
-   if(w!==on){on=w;F.classList.toggle('on',on);if(on){F.hidden=false;if(!entered){entered=true;const b=bounds();x=b.ar+10;y=b.t+(b.b-b.t)*.35;vx=-60;vy=0;pick()}nextBub=Date.now()+(bubUntil?0:1600)}else hideBub()}
-   if(!on)return;const b=bounds(),now=Date.now();
-   if(reduce){x=b.r;y=b.b;vx=vy=0}else{const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy)||1;if(d<36)pick();const sp=bubUntil?26:72,k=1.5*dt;vx+=(dx/d*sp-vx)*k;vy+=(dy/d*sp-vy)*k;x+=vx*dt;y+=vy*dt;
-     if(ts-lastSp>(bubUntil?190:95)){lastSp=ts;sparkle()}}
-   ph+=dt*2.6;const bob=reduce?0:Math.sin(ph)*6,tilt=Math.max(-14,Math.min(14,vx*.2));
-   F.style.transform=`translate3d(${x.toFixed(1)}px,${(y+bob).toFixed(1)}px,0)`;FB.style.transform=`rotate(${tilt.toFixed(1)}deg)`;
-   if(!bubUntil&&now>nextBub)showBub();if(bubUntil&&now>bubUntil){hideBub();nextBub=now+8000+Math.random()*7000}
-   if(bubUntil)placeBub({al:b.al,ar:b.ar})}
- const go=e=>{if(e&&e.target.closest('.fbx'))return;poof(14);hideBub();setTimeout(()=>$('rsvpb').click(),120)};
+ function steer(px,py,max,dt){const dx=px-x,dy=py-y,d=Math.hypot(dx,dy)||1,sp=Math.min(max,d*2.4),k=Math.min(1,4*dt);vx+=(dx/d*sp-vx)*k;vy+=(dy/d*sp-vy)*k;x+=vx*dt;y+=vy*dt;return d}
+ function pickOut(g){const w=g.ar-g.al;tx=g.al+w*(.18+Math.random()*.44);ty=innerHeight*(.2+Math.random()*.2)}
+ function tick(ts){requestAnimationFrame(tick);const dt=Math.min(.05,((ts-(last||ts))/1000));last=ts;const w=want(),now=Date.now(),g=geo();
+   if(w!==on){on=w;F.classList.toggle('on',on);if(on){F.hidden=false;if(x<-100){x=g.hx-W;y=g.hy;setSt('park');nextOut=now+900}}else{hideBub();if(st!=='park'){setSt('park');x=g.hx;y=g.hy;vx=vy=0;sc=REST;nextOut=now+6000}}}
+   if(!on)return;
+   const userBusy=now-touchT<1200;
+   if(st==='park'){steer(g.hx,g.hy,240,dt);if(!reduce&&now>nextOut&&!userBusy){setSt('out');pickOut(g)}else if(reduce&&now>nextOut){showBub();setSt('talk')}}
+   else if(st==='out'){const d=steer(tx,ty,175,dt);if(userBusy&&now-stT>300){hideBub();setSt('home')}else if(d<24){setSt('talk');showBub()}}
+   else if(st==='talk'){if(!reduce){const t=(now-stT)/1000;steer(tx+Math.sin(t*1.7)*22,ty+Math.sin(t*3.4)*8,60,dt)}
+     if((userBusy&&now-stT>250)||now-stT>3600){hideBub();setSt(reduce?'park':'home');if(reduce)nextOut=now+20000+Math.random()*8000}}
+   else if(st==='home'){const d=steer(g.hx,g.hy,230,dt);if(d<6){setSt('park');vx=vy=0;nextOut=now+20000+Math.random()*8000}}
+   const big=st==='out'||st==='talk';sc+=((big?1:REST)-sc)*Math.min(1,5*dt);
+   if(!reduce&&(st==='out'||st==='home')&&ts-lastSp>110){lastSp=ts;sparkle()}
+   ph+=dt*(st==='park'?1.6:2.6);const bob=reduce?0:Math.sin(ph)*(st==='park'?2.5:5),tilt=Math.max(-14,Math.min(14,vx*.12));
+   F.style.transform=`translate3d(${x.toFixed(1)}px,${(y+bob).toFixed(1)}px,0) scale(${sc.toFixed(3)})`;FB.style.transform=`rotate(${tilt.toFixed(1)}deg)`;
+   if(BUB.classList.contains('show'))placeBub(g)}
+ const go=()=>{for(let k=0;k<12;k++)sparkle();hideBub();if(st!=='park'){setSt('home')}setTimeout(()=>$('rsvpb').click(),120)};
  FB.addEventListener('click',go);BUB.addEventListener('click',go);
- $('fairyx').addEventListener('click',e=>{e.stopPropagation();try{sessionStorage.setItem('thiep_fairy_off',String(Date.now()+15*60e3))}catch(_){}hideBub();poof(8);toast('Thư nhỏ xin phép bay đi, ít phút nữa quay lại nhé ♥')});
- window.fairyStart=()=>{if(!born){born=Date.now()+4500;requestAnimationFrame(tick)}}}
+ window.fairyStart=()=>{if(!born){born=Date.now()+3500;requestAnimationFrame(tick)}}}
 
 $('loccopy').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('loccopy').textContent='Đã sao chép link'}catch(_){$('loccopy').textContent=u}});
 let geoPerm=null;
