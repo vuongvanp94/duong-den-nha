@@ -550,24 +550,42 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 .fly .av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--on);font:600 13px var(--f-head)}
 .fly b{display:block;font-weight:600;font-size:12.5px}
 /* ---------- hộp mừng cưới ---------- */
-.giftw{position:relative;margin:20px auto 0;width:260px;height:230px}
-.giftbox{position:relative;display:block;width:260px;height:230px;border:0;background:none;padding:0;cursor:pointer;animation:evfloat 3.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
-@keyframes evfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.giftbox svg{width:100%;height:100%;overflow:visible;display:block}
-.giftbox .epeek{animation:evpeek 3.4s ease-in-out infinite}@keyframes evpeek{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.giftbox .ecard{transition:transform .7s ease}
-.giftbox .eflap{transform-box:view-box;transform-origin:130px 70px;transition:transform .35s ease .8s}
-.giftbox .eflapo{transform-box:view-box;transform-origin:130px 70px;transform:scaleY(0);transition:transform .35s ease .5s}
-.eseal{position:absolute;left:50%;top:162px;width:44px;height:44px;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--seal-bg) 55%,#fff),var(--seal-bg) 58%,color-mix(in srgb,var(--seal-bg) 65%,#000));color:var(--seal-ink);box-shadow:0 6px 14px #0004,inset 0 -3px 6px #0004;font:700 20px/1 serif;transition:transform .3s 1.05s,opacity .3s 1.05s}
-.eseal svg{width:20px;height:20px}.eseal .smono{font-family:var(--f-name);font-style:var(--f-style);font-weight:400;font-size:18px}
-.efl{position:absolute;width:64px;height:64px;pointer-events:none;opacity:.95}.efl svg{width:100%;height:100%}.efl.tl{left:14px;top:72px}.efl.br{right:14px;bottom:16px}.efl.br svg{transform:scale(-1)}
+.giftw{position:relative;margin:18px auto 0;width:220px;height:330px;perspective:1200px}
+.giftbox{position:relative;display:block;width:220px;height:330px;border:0;background:none;padding:0;cursor:pointer;animation:evfloat 3.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d}
+@keyframes evfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.tc{position:absolute;left:20px;right:20px;top:12px;bottom:18px;transform-style:preserve-3d}
+.tc::after{content:"";position:absolute;left:8%;right:8%;bottom:-14px;height:12px;border-radius:50%;background:#0003;filter:blur(4px)}
+.tci{position:absolute;inset:0;border-radius:14px;background:radial-gradient(90% 60% at 50% 40%,color-mix(in srgb,var(--gold2) 35%,var(--paper)),var(--paper));border:1.5px solid var(--gold);box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px color-mix(in srgb,var(--gold) 55%,transparent),0 14px 30px #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:scale(.97);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),box-shadow 1.2s}
+.tci-h{font:700 46px/1 serif;color:var(--gold);text-shadow:0 0 18px color-mix(in srgb,var(--gold2) 80%,transparent)}
+.tci-k{font:600 10px var(--sans);letter-spacing:.32em;color:var(--gold);margin-top:6px}
+.tci-t{font-family:var(--f-name);font-style:var(--f-style);font-weight:var(--f-w);font-size:calc(34px*var(--f-k));line-height:1.1;color:var(--head)}
+.tci-n{font:500 12.5px var(--f-head);color:var(--ink)}
+.tcd{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;transition:transform 1.7s cubic-bezier(.4,.1,.2,1) .25s}
+.tcd.l{left:0;transform-origin:0 50%}.tcd.r{right:0;transform-origin:100% 50%}
+.tcd>i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.tcd .fr{background:linear-gradient(160deg,color-mix(in srgb,var(--bbg) 86%,#fff),var(--bbg) 45%,color-mix(in srgb,var(--bbg) 78%,#000));box-shadow:inset 0 0 0 5px transparent}
+.tcd .fr::before{content:"";position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--gold) 80%,transparent);pointer-events:none}
+.tcd .fr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--gold) 9%,transparent) 9px 10px)}
+.tcd.l .fr{border-radius:14px 0 0 14px}.tcd.l .fr::before{border-right:0;border-radius:9px 0 0 9px}
+.tcd.r .fr{border-radius:0 14px 14px 0}.tcd.r .fr::before{border-left:0;border-radius:0 9px 9px 0}
+.tcd .bk{transform:rotateY(180deg);background:linear-gradient(160deg,color-mix(in srgb,var(--bbg) 70%,#000),color-mix(in srgb,var(--bbg) 55%,#000))}
+.tcd.l .bk{border-radius:14px 0 0 14px}.tcd.r .bk{border-radius:0 14px 14px 0}
+.tcd .sh{position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff3,transparent);transform:skewX(-14deg);animation:tcsh 4.2s ease-in-out infinite;z-index:2}
+.tcd.r .sh{animation-delay:.25s}@keyframes tcsh{0%,60%{left:-60%}100%{left:130%}}
+.tcw{position:absolute;top:22%;z-index:3;font-family:var(--f-name);font-style:var(--f-style);font-weight:var(--f-w);font-size:calc(32px*var(--f-k));line-height:1;color:var(--gold2);text-shadow:0 2px 3px #0004;white-space:nowrap}
+.tcd.l .tcw{right:7px}.tcd.r .tcw{left:7px}
+.tcx{position:absolute;bottom:13%;z-index:3;font:600 8.5px var(--sans);letter-spacing:.22em;color:color-mix(in srgb,var(--gold2) 85%,transparent);white-space:nowrap}
+.tcd.l .tcx{right:8px}.tcd.r .tcx{left:8px}
+.tcf{position:absolute;width:58px;height:58px;z-index:3;pointer-events:none}.tcf svg{width:100%;height:100%}
+.tcd.l .tcf{left:2px;top:2px}.tcd.r .tcf{right:2px;bottom:2px}.tcd.r .tcf svg{transform:scale(-1)}
+.tcs{position:absolute;left:50%;top:52%;width:50px;height:50px;translate:-50% -50%;transform:translateZ(3px);border-radius:50%;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--seal-bg) 55%,#fff),var(--seal-bg) 58%,color-mix(in srgb,var(--seal-bg) 65%,#000));color:var(--seal-ink);box-shadow:0 6px 14px #0005,inset 0 -3px 6px #0004,0 0 0 3px color-mix(in srgb,var(--gold) 60%,transparent);font:700 22px/1 serif;transition:transform .35s 1.6s,opacity .35s 1.6s}
+.tcs svg{width:22px;height:22px}.tcs .smono{font-family:var(--f-name);font-style:var(--f-style);font-weight:400;font-size:20px}
 .giftw.open .giftbox{animation:none}
-.giftw.open .eflap{transform:scaleY(0);transition:transform .45s cubic-bezier(.5,0,.7,.4)}
-.giftw.open .eflapo{transform:scaleY(1);transition:transform .45s cubic-bezier(.3,.6,.4,1) .4s}
-.giftw.open .ecard{transform:translateY(-104px);transition:transform 1s cubic-bezier(.2,.8,.2,1) .6s}
-.giftw.open .epeek{animation:none}
-.giftw.open .eseal{transform:scale(1.5);opacity:0;transition:transform .35s,opacity .35s}
-@media (prefers-reduced-motion:reduce){.giftbox,.giftbox .epeek{animation:none}}
+.giftw.open .tcd.l{transform:rotateY(-112deg)}.giftw.open .tcd.r{transform:rotateY(112deg)}
+.giftw.open .tcs{transform:translateZ(3px) scale(1.6);opacity:0;transition:transform .4s,opacity .4s}
+.giftw.open .tci{transform:scale(1.03);box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px color-mix(in srgb,var(--gold) 55%,transparent),0 0 46px color-mix(in srgb,var(--gold2) 85%,transparent);transition-delay:.9s}
+@media (prefers-reduced-motion:reduce){.giftbox,.tcd .sh{animation:none}.tcd{transition-duration:.01s}}
+.fwc{pointer-events:none}
 .giftw .glow{position:absolute;left:50%;top:44%;width:10px;height:10px;border-radius:50%;translate:-50% -50%;box-shadow:0 0 60px 40px color-mix(in srgb,var(--gold2) 70%,transparent);opacity:0;transition:opacity .6s}
 .giftw.open .glow{opacity:1;transition-delay:.2s}
 .gtap{margin-top:8px;font-size:13px;color:var(--mute);letter-spacing:.06em}
@@ -760,8 +778,8 @@ html.editing .fairy,html.editing .fairyfx{display:none}
       <span class="orn-slot rv"></span>
       <h2 class="sh rv" data-e="t_gift">Từ nơi xa nhớ gửi yêu thương</h2>
       <p class="lead rv" data-e="gift_lead">Dành cho những người thương ở xa, chưa thể về chung vui cùng chúng mình.</p>
-      <div class="giftw rv" id="giftw"><span class="glow"></span><button class="giftbox" type="button" id="gift" aria-label="Mở phong bì yêu thương"></button></div>
-      <p class="gtap rv" id="gtap" data-e="gift_tap">Chạm vào phong bì để mở</p>
+      <div class="giftw rv" id="giftw"><span class="glow"></span><button class="giftbox" type="button" id="gift" aria-label="Mở thiệp mừng"></button></div>
+      <p class="gtap rv" id="gtap" data-e="gift_tap">Chạm vào thiệp để mở</p>
       <div class="btns rv"><button class="btn red" type="button" id="togb">Gửi lời chúc</button></div>
     </section>
 
@@ -1440,22 +1458,26 @@ function flyStart(){if(flyT||reduce)return;flyT=setInterval(()=>{const f=$('fly'
 $('fly').addEventListener('click',()=>{$('fly').classList.remove('on');$('s-gb').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 /* ======================= HỘP MỪNG CƯỚI ======================= */
-// Phong bì mừng cưới: màu nền, dấu niêm và hoa văn góc lấy theo mẫu thiệp đang dùng.
-function buildEnvelope(t){const g=$('gift');if(!g||!t)return;const nm=side==='gai'?CFG.brideShort+' ♥ '+CFG.groomShort:CFG.groomShort+' ♥ '+CFG.brideShort,
-  F="M20 82Q20 70 32 70H228Q240 70 240 82L138 155Q130 161 122 155Z",P="M20 78L130 160L240 78V188Q240 200 228 200H32Q20 200 20 188Z";
-  g.innerHTML=`<svg viewBox="0 0 260 220" aria-hidden="true"><defs><linearGradient id="evsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
-   <ellipse cx="130" cy="210" rx="102" ry="8" fill="#0002"/>
-   <rect x="20" y="70" width="220" height="130" rx="12" style="fill:color-mix(in srgb,var(--bbg) 68%,#000)"/>
-   <path class="eflapo" d="M20 82Q20 70 32 70H228Q240 70 240 82L130 14Z" style="fill:color-mix(in srgb,var(--bbg) 80%,#000)"/>
-   <g class="ecard"><g class="epeek"><rect x="44" y="56" width="172" height="128" rx="8" style="fill:var(--paper);stroke:var(--gold)" stroke-width="1.5"/><rect x="52" y="64" width="156" height="112" rx="5" fill="none" style="stroke:var(--gold)" stroke-width=".8" opacity=".7"/>
-     <text x="130" y="86" text-anchor="middle" style="fill:var(--gold);font:600 9px var(--sans);letter-spacing:3px">THIỆP MỪNG</text>
-     <text x="130" y="122" text-anchor="middle" style="fill:var(--head);font-family:var(--f-name);font-style:var(--f-style);font-size:31px">Mừng cưới</text>
-     <text x="130" y="143" text-anchor="middle" style="fill:var(--ink);font:500 11.5px var(--f-head)">${esc(nm)}</text></g></g>
-   <path d="${P}" style="fill:var(--bbg)"/><path d="${P}" fill="url(#evsh)"/>
-   <path d="M22 80L130 161L238 80" fill="none" style="stroke:var(--gold)" stroke-width="1.4" opacity=".85"/>
-   <text x="130" y="189" text-anchor="middle" style="fill:var(--gold2);font:600 8.5px var(--sans);letter-spacing:2.4px">TỪ NƠI XA · GỬI YÊU THƯƠNG</text>
-   <g class="eflap"><path d="${F}" style="fill:color-mix(in srgb,var(--bbg) 86%,#000)"/><path d="${F}" fill="url(#evsh)"/><path d="M24 80L123 152Q130 157 137 152L236 80" fill="none" style="stroke:var(--gold)" stroke-width="1.3" opacity=".9"/></g>
-  </svg><span class="eseal">${sealGlyph(t)}</span><span class="efl tl">${DEC.corner(t.flora,t.flC,83)}</span><span class="efl br">${DEC.corner(t.flora,t.flC,89)}</span>`}
+// Thiệp mừng dài đứng hai cánh: màu, dấu niêm và hoa văn góc lấy theo mẫu thiệp đang dùng.
+function buildEnvelope(t){const g=$('gift');if(!g||!t)return;const nm=side==='gai'?CFG.brideShort+' ♥ '+CFG.groomShort:CFG.groomShort+' ♥ '+CFG.brideShort;
+  g.innerHTML=`<span class="tc"><span class="tci"><span class="tci-h">囍</span><span class="tci-k">THIỆP MỪNG</span><span class="tci-t">Mừng cưới</span><span class="tci-n">${esc(nm)}</span></span>
+   <span class="tcd l"><i class="fr"><span class="sh"></span><span class="tcf">${DEC.corner(t.flora,t.flC,83)}</span><b class="tcw">Mừng</b><span class="tcx">TỪ NƠI XA</span></i><i class="bk"></i></span>
+   <span class="tcd r"><i class="fr"><span class="sh"></span><span class="tcf">${DEC.corner(t.flora,t.flC,89)}</span><b class="tcw">cưới</b><span class="tcx">GỬI THƯƠNG</span></i><i class="bk"></i></span>
+   <span class="tcs">${sealGlyph(t)}</span></span>`}
+// Pháo bông nhỏ (canvas): host = phần tử chứa; area = vùng nổ (toạ độ màn hình).
+function fireworks(host,o){if(reduce)return;o=o||{};const c=document.createElement('canvas'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.className='fwc';c.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;z-index:${o.z||5}`;c.width=W*dpr;c.height=H*dpr;host.appendChild(c);
+  const cs=getComputedStyle(document.documentElement),cols=[cs.getPropertyValue('--gold').trim()||'#d8b46a',cs.getPropertyValue('--gold2').trim()||'#f3dca4','#ffd36b','#ff7d93','#ffffff','#ffb36b'],A=o.area||{x:W*.06,y:H*.05,w:W*.88,h:H*.35},N=o.n||6,dur=o.dur||2600,P=[],ctx=c.getContext('2d');
+  let t0=0,next=0,fired=0;
+  const boom=()=>{const x=(A.x+Math.random()*A.w)*dpr,y=(A.y+Math.random()*A.h)*dpr,c1=cols[Math.floor(Math.random()*cols.length)],c2=cols[Math.floor(Math.random()*cols.length)],n=24+Math.floor(Math.random()*14),sp=(1.5+Math.random()*1.5)*dpr;
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.random()*.25,v=sp*(.55+Math.random()*.55);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,L:46+Math.random()*28,c:Math.random()<.7?c1:c2,s:(1+Math.random()*1.3)*dpr})}};
+  const f=now=>{if(!t0)t0=now;const t=now-t0;while(fired<N&&t>=next){boom();fired++;next+=dur/N*(.55+Math.random()*.9)}
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.26)';ctx.fillRect(0,0,c.width,c.height);ctx.globalCompositeOperation='lighter';
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.l++;p.vx*=.972;p.vy=p.vy*.972+.05*dpr;p.x+=p.vx;p.y+=p.vy;const a=1-p.l/p.L;if(a<=0){P.splice(i,1);continue}
+      ctx.globalAlpha=a;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.s*(.55+a*.6),0,6.3);ctx.fill();if(Math.random()<.07){ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,p.s*.9,p.s*.9)}}
+    ctx.globalAlpha=1;if(fired<N||P.length)requestAnimationFrame(f);else c.remove()};
+  requestAnimationFrame(f)}
+// Nội dung trong hộp thoại hiện dần từ mờ sang rõ (lời yêu thương trước, mã QR sau).
+function blurIn(root){if(reduce)return;[...root.children].forEach((el,i)=>{if(el.hidden)return;const qr=el.classList.contains('gifts');el.animate([{opacity:0,filter:'blur(12px)',transform:'translateY(12px) scale(.98)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:qr?1700:1100,delay:380+i*190,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})}
 buildEnvelope(THEMES[theme]);
 const giftCard=g=>{const has=!!(g.qr||(g.bank&&g.acc)),src=g.qr?U(g.qr):has?`https://img.vietqr.io/image/${encodeURIComponent(g.bank)}-${encodeURIComponent(g.acc)}-qr_only.png?addInfo=${encodeURIComponent(CFG.giftNote)}&accountName=${encodeURIComponent(g.holder||'')}`:'',hy=g.qrHy?U(g.qrHy):'';
   return`<div class="gcard"><h3>Gửi tới ${esc(g.who.toLowerCase())}</h3><div class="gn2">${esc(g.name)}</div><div class="gqr${has?'':' wait'}">${has?`<img alt="Mã QR gửi tới ${esc(g.who.toLowerCase())}" src="${hy||src}" data-std="${src}" data-hy="${hy}" onerror="if(this.src!==this.dataset.std)this.src=this.dataset.std">`:'Thông tin đang được cập nhật'}</div>${has&&hy?'<button class="qrsw" type="button" data-qrsw>Không quét được? Hiện mã thường</button>':''}${g.acc?`<div class="bk">${esc(g.bankName||g.bank)}${g.holder?' · '+esc(g.holder):''}</div><div class="ac">${esc(g.acc)}</div><button class="btn sm" type="button" data-copy="${esc(g.acc)}">Sao chép số tài khoản</button>`:''}</div>`};
@@ -1474,8 +1496,10 @@ function showQuote(anim){const Q=CFG.giftQuotes||[];if(!Q.length){$('gq').hidden
   const put=()=>{$('gqq').textContent=x.q;$('gqs').textContent=x.s?'— '+x.s:'';$('gqy').textContent=x.y||''};
   if(anim&&!reduce){$('gq').classList.add('sw');$('gqy').classList.add('sw');setTimeout(()=>{put();$('gq').classList.remove('sw');$('gqy').classList.remove('sw')},420)}else put();$('gqn').hidden=Q.length<2}
 $('gqn').addEventListener('click',()=>showQuote(true));
-$('gift').addEventListener('click',()=>{const w=$('giftw');if(w.classList.contains('open'))return;w.classList.add('open');burst(document.body,$('gift'),30);$('gseal').innerHTML=sealGlyph(THEMES[theme]);showQuote(false);$('giftm').querySelector('.mbody').scrollTop=0;
-  setTimeout(()=>{mdl('giftm',true);setTimeout(()=>burst(document.body,$('gseal'),22),450)},reduce?0:1500)});
+$('gift').addEventListener('click',()=>{const w=$('giftw');if(w.classList.contains('open'))return;w.classList.add('open');$('gseal').innerHTML=sealGlyph(THEMES[theme]);showQuote(false);$('giftm').querySelector('.mbody').scrollTop=0;
+  setTimeout(()=>burst(document.body,$('gift'),24),300);
+  setTimeout(()=>{const r=$('gift').getBoundingClientRect();fireworks(document.body,{z:40,n:4,dur:1300,area:{x:r.left-40,y:r.top-50,w:r.width+80,h:r.height*.6}})},1100);
+  setTimeout(()=>{mdl('giftm',true);blurIn($('giftm').querySelector('.mbody'));fireworks($('giftm'),{z:6,n:7,dur:3000});setTimeout(()=>burst(document.body,$('gseal'),22),550)},reduce?0:2100)});
 $('gm2gb').addEventListener('click',()=>{mdl('giftm',false);setTimeout(()=>{$('s-gb').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('gbloi').focus({preventScroll:true}),700)},300)});
 $('gifts').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Đã sao chép'}catch(_){b.textContent=b.dataset.copy}setTimeout(()=>b.textContent='Sao chép số tài khoản',2200)});
 $('togb').addEventListener('click',()=>{$('s-gb').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('gbloi').focus({preventScroll:true}),700)});
@@ -1494,7 +1518,7 @@ $('rminus').addEventListener('click',()=>{rvN=Math.max(1,rvN-1);$('rn').textCont
 $('rsvpb').addEventListener('click',e=>{if(editing)return;$('rsvpm').querySelector('.mbody').scrollTop=0;renderRsvpOpts();if(!$('rten').value&&to)$('rten').value=to;$('rsvpf').hidden=false;$('rdone').hidden=true;$('rstat').textContent='';rvCheck();mdl('rsvpm',true);setTimeout(()=>{if(!$('rten').value)$('rten').focus({preventScroll:true})},500)});
 $('rform').addEventListener('submit',async e=>{e.preventDefault();const ten=$('rten').value.trim(),st=$('rstat'),btn=$('rsend');if(!ten){st.textContent='Bạn nhập tên giúp chúng mình nhé.';$('rten').focus();return}if(!rvDay){st.textContent='Bạn chọn ngày tham dự nhé.';return}
   const done=()=>{const no=rvDay==='khong',d=$('rdone'),D2=rvDays(),lbl=rvDay==='ca2'?'cả hai ngày '+D2.map(x=>dm(x.d)).join(' và '):'ngày '+dm((D2.find(x=>x.k===rvDay)||D2[0]).d);
-    d.innerHTML=`<div class="big">${no?'♡':'✓'}</div><h3 class="mt1"></h3><p></p><div class="btns" style="margin-top:14px">${no?'<button class="btn red" type="button" data-act="gift">Mở phong bì yêu thương</button>':''}<button class="btn${no?'':' red'}" type="button" data-act="gb">Gửi lời chúc</button></div>`;
+    d.innerHTML=`<div class="big">${no?'♡':'✓'}</div><h3 class="mt1"></h3><p></p><div class="btns" style="margin-top:14px">${no?'<button class="btn red" type="button" data-act="gift">Mở thiệp mừng yêu thương</button>':''}<button class="btn${no?'':' red'}" type="button" data-act="gb">Gửi lời chúc</button></div>`;
     d.querySelector('h3').textContent='Cảm ơn '+ten+'!';d.querySelector('p').textContent=no?'Cảm ơn bạn đã báo cho chúng mình. Dù ở xa, tấm lòng và lời chúc của bạn luôn được trân trọng.':`Chúng mình đã nhận được xác nhận ${lbl}, ${rvN} người. Hẹn gặp bạn trong ngày vui nhé!`;
     $('rsvpf').hidden=true;d.hidden=false;burst(document.body,d.querySelector('.big'),no?18:34);$('rsvpb').textContent='Đã xác nhận · gửi lại'};
   if($('rweb').value){done();return}
