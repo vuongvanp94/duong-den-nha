@@ -419,6 +419,30 @@ html.editing .tile .tb{display:flex}
 .atools{display:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:14px}
 html.editing .atools{display:flex}
 .atools label{cursor:pointer}
+/* thư có cánh mời xác nhận */
+.fairy{position:fixed;left:0;top:0;z-index:46;width:88px;height:66px;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform}
+.fairy.on{opacity:1}.fairy[hidden]{display:none}
+.fbody{display:block;width:88px;height:66px;padding:0;border:0;background:none;cursor:pointer;pointer-events:none;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 6px 9px rgb(40 10 10/.22));transition:scale .2s}
+.fairy.on .fbody{pointer-events:auto}.fbody:active{scale:.9}
+.fbody svg{display:block;width:100%;height:100%;overflow:visible}
+.fbody .wl{transform-box:view-box;transform-origin:22px 29px;animation:flapL .3s ease-in-out infinite alternate}
+.fbody .wr{transform-box:view-box;transform-origin:58px 29px;animation:flapR .3s ease-in-out infinite alternate}
+.fbody .fstar{transform-box:fill-box;transform-origin:center;animation:twk 1.6s ease-in-out infinite}
+.fbody .fface{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center 30%}
+@keyframes flapL{from{transform:rotate(16deg)}to{transform:rotate(-30deg)}}
+@keyframes flapR{from{transform:rotate(-16deg)}to{transform:rotate(30deg)}}
+@keyframes twk{0%,100%{opacity:.3;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}}
+.fbub{position:absolute;left:0;bottom:calc(100% + 2px);width:max-content;max-width:min(230px,78vw);padding:8px 30px 8px 13px;border-radius:16px;background:var(--paper);color:var(--head);border:1.5px solid var(--gold2);box-shadow:0 8px 22px rgb(40 10 10/.18);font:600 13.5px/1.4 var(--sans);text-align:left;opacity:0;scale:.6;transform-origin:var(--tx,50%) 100%;transition:opacity .3s,scale .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;cursor:pointer}
+.fbub.show{opacity:1;scale:1;pointer-events:auto}
+.fbub::after{content:"";position:absolute;left:calc(var(--tx,50%) - 7px);top:100%;border:7px solid transparent;border-top-color:var(--gold2)}
+.fbub.below{bottom:auto;top:calc(100% + 2px);transform-origin:var(--tx,50%) 0}.fbub.below::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--gold2)}
+.fbx{position:absolute;right:4px;top:50%;translate:0 -50%;width:24px;height:24px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:17px;line-height:1;padding:0;cursor:pointer}
+.fairyfx{position:fixed;inset:0;z-index:46;pointer-events:none;overflow:hidden}
+.fsp{position:absolute;left:0;top:0;font-size:var(--s);line-height:1;color:var(--c);text-shadow:0 0 4px #fff,0 0 10px color-mix(in srgb,var(--c) 70%,#fff0);animation:fsp 1.2s ease-out forwards}
+@keyframes fsp{from{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(0)}to{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.2) rotate(160deg)}}
+@media (prefers-reduced-motion:reduce){.fbody .wl,.fbody .wr,.fbody .fstar,.fbody .fface{animation:none}}
+html.editing .fairy,html.editing .fairyfx{display:none}
 .toast{position:fixed;z-index:130;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 64px));translate:-50% 0;background:#1b1214f2;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 .eset label{display:grid;gap:6px;font-size:14px;font-weight:600;margin:12px 0}
@@ -725,6 +749,16 @@ html.editing .atools{display:flex}
 <button class="abtn" id="abtn" type="button">Chủ thiệp</button>
 <div class="ebar" id="ebar" hidden><span>✎ Đang sửa</span><button type="button" data-pm>Ảnh</button><button type="button" id="eset">Cài đặt</button><button type="button" class="hl" id="esave">Lưu</button><button type="button" id="eexit">Xong</button></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="fairyfx" id="fairyfx" aria-hidden="true"></div>
+<div class="fairy" id="fairy" hidden><button type="button" class="fbody" id="fairyb" aria-label="Xác nhận tham dự"><svg viewBox="0 0 80 60" aria-hidden="true"><defs><linearGradient id="fwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="var(--gold2)"/></linearGradient></defs>
+<g class="wl"><path d="M23 26C18 15 10 8 3 10Q1 15 6 18Q3 22 9 24Q7 28 14 29Q18 31 23 31Z" fill="url(#fwg)" stroke="var(--gold)" stroke-width="1.2" stroke-linejoin="round"/><path d="M22 27Q12 20 6 18M22 29Q14 25 9 24M22 30Q17 29 14 29" stroke="var(--gold)" stroke-width=".8" fill="none" opacity=".65"/></g>
+<g class="wr"><path d="M57 26C62 15 70 8 77 10Q79 15 74 18Q77 22 71 24Q73 28 66 29Q62 31 57 31Z" fill="url(#fwg)" stroke="var(--gold)" stroke-width="1.2" stroke-linejoin="round"/><path d="M58 27Q68 20 74 18M58 29Q66 25 71 24M58 30Q63 29 66 29" stroke="var(--gold)" stroke-width=".8" fill="none" opacity=".65"/></g>
+<rect x="19" y="18" width="42" height="32" rx="5" fill="#fffdf8" stroke="var(--red)" stroke-width="1.6"/>
+<path d="M20.5 20.5 40 34l19.5-13.5" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M40 37.6c-.3-.3-4.6-3-4.6-5.8a2.4 2.4 0 0 1 4.6-1 2.4 2.4 0 0 1 4.6 1c0 2.8-4.3 5.5-4.6 5.8Z" fill="var(--red)"/>
+<g class="fface"><circle cx="31.5" cy="42" r="1.7" fill="#3b2b2b"/><circle cx="48.5" cy="42" r="1.7" fill="#3b2b2b"/><circle cx="32.1" cy="41.4" r=".55" fill="#fff"/><circle cx="49.1" cy="41.4" r=".55" fill="#fff"/>
+<path d="M37.6 44.6q2.4 2.2 4.8 0" fill="none" stroke="#3b2b2b" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="27.6" cy="45" rx="2.6" ry="1.5" fill="#f28a9a" opacity=".55"/><ellipse cx="52.4" cy="45" rx="2.6" ry="1.5" fill="#f28a9a" opacity=".55"/></g>
+<path class="fstar" d="M40 6l1.2 3 3 1.2-3 1.2L40 14.4l-1.2-3-3-1.2 3-1.2Z" fill="var(--gold)"/></svg></button><div class="fbub" id="fairyt"><span id="fairytx"></span><button type="button" class="fbx" id="fairyx" aria-label="Để sau">×</button></div></div>
 <div class="sheet" id="asheet" aria-hidden="true" style="z-index:97">
   <div class="pn" role="dialog" aria-label="Chủ thiệp đăng nhập">
     <div class="hd"><h3>Chủ thiệp đăng nhập</h3><button class="x" type="button" id="aclose" aria-label="Đóng">×</button></div>
@@ -900,9 +934,12 @@ const CFG={
     {q:'Xa mặt nhưng chẳng cách lòng.',s:'',y:'Dù chưa thể gặp nhau trong ngày vui, chúng mình biết bạn vẫn luôn ở rất gần.'}],
   // Sổ lưu bút: dự án Supabase "thiep-cuoi", bảng loi_chuc (khoá công khai, chỉ cho phép đọc lời chúc và gửi lời chúc mới).
   guestbook:{url:'https://booxwptbjwuzxmvwipmv.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJvb3h3cHRiand1enhtdndpcG12Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODYxODAsImV4cCI6MjExMTQ2MjE4MH0.PKsYiDKAH4aJKNRRysFBqbM0qxJVPIbdqA2d-O7vguQ'},
-  // Nhạc nền phát ẩn: đặt file MP3 vào thư mục nhac/ và liệt kê trong nhac/danh-sach.txt (mỗi dòng: tên-file.mp3 | Tên bài | Ca sĩ).
-  // Không có danh sách thì trang tự tìm nhac/01.mp3 … nhac/12.mp3.
-  mp3:[], mp3Auto:true
+  // Nhạc nền: chỉ cần tải file MP3 vào thư mục thiep/nhac/ trên GitHub, đặt tên file kiểu "Tên bài - Ca sĩ.mp3".
+  // Trang tự đọc danh sách file trong thư mục (GitHub API), xếp theo tên file. Muốn tự đặt thứ tự/tên bài thì tạo
+  // nhac/danh-sach.txt (mỗi dòng: tên-file.mp3 | Tên bài | Ca sĩ). Không đọc được thì tự tìm nhac/01.mp3 … nhac/12.mp3.
+  mp3:[], mp3Auto:true,
+  // Thư có cánh bay quanh màn hình mời khách xác nhận tham dự; {g} = tên chú rể, {b} = tên cô dâu.
+  fairyTexts:['Xác nhận tham dự cho chú rể nhé! ♥','Bạn đến chung vui với {g} & {b} chứ?','Chạm vào mình để xác nhận nhé ✦','Chú rể đang chờ tin bạn đó!','Hẹn gặp bạn ngày 20/12 nha ♥','Mình mang thư mời đến bạn nè ✉']
 };
 const D={"home":[21.505967,107.955705],"gate":[21.506886,107.956148],"corner":[21.503596,107.95718],"ngo6":[21.50567,107.956341],"church":[21.5077921,107.9552156],"gas":[21.5077933,107.9600558],"tailG":[[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"tailC":[[21.503596,107.95718],[21.503932,107.956957],[21.50425,107.956735],[21.50452,107.956642],[21.504934,107.956481],[21.505256,107.956378],[21.50541,107.956333],[21.505641,107.956342],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"alley":[[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"street":[[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505641,107.956342],[21.50541,107.956333],[21.505256,107.956378],[21.504934,107.956481],[21.50452,107.956642],[21.50425,107.956735],[21.503932,107.956957],[21.503596,107.95718]],"r1":[[21.507752,107.960302],[21.506351,107.960031],[21.50535,107.9598],[21.504768,107.959646],[21.504641,107.959577],[21.504527,107.959503],[21.504318,107.959392],[21.504198,107.959321],[21.503955,107.959256],[21.504018,107.958973],[21.504036,107.958833],[21.504043,107.958719],[21.504036,107.958075],[21.504029,107.958031],[21.504023,107.958021],[21.503995,107.957977],[21.503979,107.95795],[21.504024,107.957926],[21.504479,107.957574],[21.504618,107.957438],[21.504919,107.957205],[21.505206,107.957008],[21.505358,107.956953],[21.505635,107.956837],[21.505891,107.956735],[21.506043,107.956683],[21.506242,107.956657],[21.506582,107.956598],[21.506805,107.956544],[21.506847,107.956396],[21.506886,107.956148],[21.506617,107.956152],[21.506546,107.956169],[21.506526,107.956177],[21.506313,107.956262],[21.506164,107.956332],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"r2":[[21.507752,107.960302],[21.506351,107.960031],[21.50535,107.9598],[21.504768,107.959646],[21.504641,107.959577],[21.504527,107.959503],[21.504318,107.959392],[21.504198,107.959321],[21.503955,107.959256],[21.504018,107.958973],[21.504036,107.958833],[21.504043,107.958719],[21.504036,107.958075],[21.504029,107.958031],[21.504023,107.958021],[21.503995,107.957977],[21.503979,107.95795],[21.503894,107.957766],[21.503763,107.957553],[21.503596,107.95718],[21.503932,107.956957],[21.50425,107.956735],[21.50452,107.956642],[21.504934,107.956481],[21.505256,107.956378],[21.50541,107.956333],[21.505641,107.956342],[21.50567,107.956341],[21.505657,107.956011],[21.505721,107.955962],[21.505865,107.955891],[21.505983,107.955828],[21.506002,107.95575],[21.505967,107.955705]],"arms":[[21.506858,107.95635],[21.506933,107.95595],[21.50706,107.956165],[21.503682,107.95737],[21.503527,107.957]],"samples":"00033334441111000033333333311000000333333300000003333333333000003333333333300000333333333330000333333333300000333333333333333033"};
 /* ========================================================================= */
@@ -1209,7 +1246,7 @@ function burst(cv,from,count){if(reduce)return;const t=THEMES[theme],r=(from||$(
     e.style.cssText=`width:${s}px;height:${s}px;font-size:${s}px;--x0:${cx-s/2}px;--y0:${cy-s/2}px;--x1:${cx-s/2+Math.cos(a)*d}px;--y1:${cy-s/2+Math.sin(a)*d-90}px;--r:${Math.random()*360-180}deg;animation-delay:${Math.random()*.14}s`;
     e.innerHTML=DEC.particle(t.part,t.partC[i%t.partC.length]);e.addEventListener('animationend',()=>e.remove());cv.appendChild(e)}}
 function openCard(){const cv=$('cover');if(!cv||cv.classList.contains('opening'))return;cv.classList.add('opening');if(!musicOn){musicOn=true;startMusic()}burst(cv);
-  setTimeout(()=>{cv.classList.add('fade');heroGo();watchRv(views.home);hiI=-1;nextHero();railShow(cur==='home');navI=-1;navUpdate();flyStart();let gm=null;try{gm=sessionStorage.getItem('thiep_map');sessionStorage.removeItem('thiep_map')}catch(_){}if(gm){show('map');setTimeout(()=>{initMap();start()},700)}},reduce?0:1250);setTimeout(()=>cv.remove(),reduce?60:2300)}
+  setTimeout(()=>{cv.classList.add('fade');heroGo();watchRv(views.home);hiI=-1;nextHero();railShow(cur==='home');navI=-1;navUpdate();flyStart();window.fairyStart&&fairyStart();let gm=null;try{gm=sessionStorage.getItem('thiep_map');sessionStorage.removeItem('thiep_map')}catch(_){}if(gm){show('map');setTimeout(()=>{initMap();start()},700)}},reduce?0:1250);setTimeout(()=>cv.remove(),reduce?60:2300)}
 function bindCover(){$('open').addEventListener('click',openCard);$('seal').addEventListener('click',openCard)}
 bindCover();
 $('treplay').addEventListener('click',()=>{sheetOpen('tsheet',false);if($('cover'))return;railShow(false);document.body.insertAdjacentHTML('beforeend',coverTpl);for(const el of $$('#cover [data-k]'))el.textContent=CFG[el.dataset.k]||'';if(to)$('gn').textContent=to;$('hero').classList.add('wait');setupCover(THEMES[theme]);bindCover();window.scrollTo(0,0);if(cur!=='home')show('home')});
@@ -1449,10 +1486,22 @@ let dockPos=null;
 addEventListener('resize',place);$('sheet').querySelector('.pn').addEventListener('scroll',()=>mode==='sheet'&&place());
 function mp3Play(i){if(!mp3s.length)return;mi=(i+mp3s.length)%mp3s.length;src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
   const u=new URL(mp3s[mi].src,location.href).href;if(au.src!==u)au.src=u;au.play().catch(()=>spin());renderSongs()}
-au.addEventListener('ended',()=>mp3Play(mi+1));au.addEventListener('play',()=>{spin();renderSongs()});au.addEventListener('pause',()=>{spin();renderSongs()});
+au.addEventListener('ended',()=>{if(src==='mp3')mp3Play(mi+1)});au.addEventListener('play',()=>{spin();renderSongs()});au.addEventListener('pause',()=>{spin();renderSongs()});
 au.addEventListener('error',()=>{if(src==='mp3'&&mp3s.length>1&&au.src)setTimeout(()=>mp3Play(mi+1),400)});
+// Đọc danh sách file nhạc trong thư mục nhac/ của repo GitHub (link dạng <tài khoản>.github.io/<repo>/thiep/), nhớ 30 phút.
+function ghRepo(){const h=location.hostname.match(/^([\w-]+)\.github\.io$/i);if(!h)return null;const parts=location.pathname.replace(/[^/]*\.html?$/i,'').split('/').filter(Boolean);if(!parts.length)return null;return{o:h[1],r:parts[0],d:[...parts.slice(1),'nhac'].join('/')}}
+const songName=f=>{let b=f.replace(/\.[^.]+$/,'').replace(/^\d{1,3}\s*[-_.]\s*/,'').replace(/_/g,' ').trim();const k=b.lastIndexOf(' - ');return k>0?{t:b.slice(0,k).trim(),a:b.slice(k+3).trim()}:{t:b,a:''}};
+async function ghMusic(){const g=ghRepo();if(!g)return[];let names=null;
+  try{const c=JSON.parse(localStorage.getItem('thiep_nhac')||'null');if(c&&c.k===g.o+'/'+g.r+'/'+g.d&&Date.now()-c.t<18e5)names=c.n}catch(_){}
+  if(!names){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),4000);
+    const r=await fetch(`https://api.github.com/repos/${g.o}/${g.r}/contents/${g.d}`,{headers:{Accept:'application/vnd.github+json'},signal:ctl.signal});clearTimeout(tm);
+    if(r.status===404){names=[]}else if(!r.ok)return[];else{const j=await r.json();names=(Array.isArray(j)?j:[]).filter(x=>x.type==='file'&&/\.(mp3|m4a|aac|ogg)$/i.test(x.name)).map(x=>x.name)}
+    try{localStorage.setItem('thiep_nhac',JSON.stringify({k:g.o+'/'+g.r+'/'+g.d,t:Date.now(),n:names}))}catch(_){}}
+  return names.slice().sort((a,b)=>a.localeCompare(b,'vi',{numeric:true})).map(n=>Object.assign({src:'nhac/'+encodeURIComponent(n)},songName(n)))}
 const detect=(async()=>{try{const r=await fetch('nhac/danh-sach.txt',{cache:'no-cache'});if(r.ok){const txt=await r.text();txt.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')).forEach(l=>{const [f,t,a]=l.split('|').map(x=>(x||'').trim());if(/\.(mp3|m4a|ogg)$/i.test(f))mp3s.push({src:'nhac/'+f.replace(/^nhac\//,''),t:t||f.replace(/\.[^.]+$/,''),a:a||''})});renderSongs();if(mp3s.length)return}}catch(_){}
-  if(!CFG.mp3Auto||mp3s.length)return;const found=[];
+  if(!CFG.mp3Auto||mp3s.length)return;
+  try{const gh=await ghMusic();if(gh.length){gh.forEach(f=>mp3s.push(f));renderSongs();return}}catch(_){}
+  const found=[];
   await Promise.all(Array.from({length:12},(_,k)=>new Promise(res=>{const n=String(k+1).padStart(2,'0'),a=new Audio();let done=false;const fin=ok=>{if(done)return;done=true;if(ok)found.push({k,src:'nhac/'+n+'.mp3',t:'Bài nhạc '+(k+1),a:''});a.removeAttribute('src');res()};a.preload='metadata';a.onloadedmetadata=()=>fin(true);a.onerror=()=>fin(false);setTimeout(()=>fin(false),5000);a.src='nhac/'+n+'.mp3'})));
   found.sort((x,y)=>x.k-y.k).forEach(f=>mp3s.push(f));renderSongs()})();
 let pReady=false,pending=false,ytFail=false;
@@ -1465,7 +1514,11 @@ function playAt(i){idx=i;src='yt';if(!au.paused)au.pause();const s=ytList()[i];$
   if(pReady){const c=(player.getVideoData&&player.getVideoData().video_id)||'';if(c===s.id)player.playVideo();else player.loadVideoById(s.id)}else pending=true}
 makePlayer();
 function step(d){if(src==='mp3')return mp3Play(mi+d);const n=ytList().length;playAt((idx+d+n)%n)}
-async function startMusic(){await Promise.race([detect,new Promise(r=>setTimeout(r,1200))]);if(mp3s.length)return mp3Play(0);
+// Gọi ngay trong lúc khách chạm mở thiệp: nếu đã biết danh sách MP3 thì phát luôn; chưa biết thì phát một đoạn im lặng
+// để "mở khoá" âm thanh (iPhone chỉ cho phát tiếng sau một lần chạm), rồi phát bài đầu khi tìm xong danh sách.
+const SILENT='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+function startMusic(){if(mp3s.length)return mp3Play(0);try{au.src=SILENT;au.play().catch(()=>{})}catch(_){}startMusic2()}
+async function startMusic2(){await Promise.race([detect,new Promise(r=>setTimeout(r,3000))]);if(mp3s.length)return mp3Play(0);
   mode='dock';playAt(idx);setTimeout(()=>{if(!playing&&mode==='dock')$('dockt').textContent='Chạm ▶ trong khung để nghe nhạc'},3500)}
 function openSheet(){sheetOpen('sheet',true);renderSongs();if(src==='yt'&&pReady){mode='sheet';setTimeout(place,460);place()}}
 function closeSheet(){sheetOpen('sheet',false);mode=(src==='yt'&&playing)?'dock':'off';place()}
@@ -1586,6 +1639,38 @@ function locGuide(){const host=location.host;let dev,st,note='';
     note='Máy tính bàn thường định vị kém chính xác hơn điện thoại; nếu đường vẽ lệch, bạn dùng nút Mở Google Maps.'}
   $('locdev').textContent=dev;$('locsteps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('locnote').textContent=note;{const g=$('gmaps').getAttribute('href');$('locgm').href=(g&&g!=='#')?g:gurl([D.corner,D.ngo6])}const am=$('locam');am.href=`https://maps.apple.com/?daddr=${H[0]},${H[1]}&dirflg=d`;am.hidden=!(IOS||/Macintosh/.test(UA))||!!INAPP;mdl('locm',true)}
 $('locreload').addEventListener('click',()=>{try{sessionStorage.setItem('thiep_map','1')}catch(_){}location.reload()});
+/* ======================= THƯ CÓ CÁNH bay lượn mời xác nhận tham dự ======================= */
+{const F=$('fairy'),FB=$('fairyb'),BUB=$('fairyt'),BT=$('fairytx'),FX=$('fairyfx'),W=88,H=66;
+ let x=0,y=0,vx=0,vy=0,tx=0,ty=0,last=0,on=false,born=0,nextBub=0,bubUntil=0,bi=Math.floor(Math.random()*9),lastSp=0,ph=Math.random()*6,entered=false;
+ const rsvped=()=>{try{return !!localStorage.getItem('thiep_rsvp')}catch(_){return false}};
+ const snoozed=()=>{try{return +(sessionStorage.getItem('thiep_fairy_off')||0)>Date.now()}catch(_){return false}};
+ const texts=()=>CFG.fairyTexts.map(t=>t.replace('{g}',CFG.groomShort).replace('{b}',CFG.brideShort));
+ function bounds(){const a=$('app').getBoundingClientRect(),tab=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--tab'))||68;
+   const l=Math.max(0,a.left)+8,r=Math.min(innerWidth,a.right)-W-8;return{l,r,t:78,b:Math.max(140,innerHeight-tab-H-22),al:Math.max(0,a.left)+6,ar:Math.min(innerWidth,a.right)-6}}
+ function pick(){const b=bounds();for(let k=0;k<8;k++){tx=b.l+Math.random()*(b.r-b.l);ty=b.t+Math.random()*(b.b-b.t);if(Math.hypot(tx-x,ty-y)>140)break}}
+ function want(){const ae=document.activeElement;return !$('cover')&&born&&Date.now()>born&&(cur==='home'||cur==='events'||cur==='album')&&!editing&&!mdlOpen&&!document.querySelector('.sheet.open')&&!lb.classList.contains('open')&&!rsvped()&&!snoozed()&&!document.hidden&&!(ae&&(/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)||ae.isContentEditable))}
+ function showBub(){const T=texts();BT.textContent=T[bi++%T.length];BUB.classList.add('show');bubUntil=Date.now()+4300}
+ function hideBub(){BUB.classList.remove('show');bubUntil=0}
+ function placeBub(b){const bw=BUB.offsetWidth;let left=W/2-bw/2;const absL=Math.min(Math.max(x+left,b.al),b.ar-bw);left=absL-x;BUB.style.left=left+'px';BUB.style.setProperty('--tx',Math.min(bw-16,Math.max(16,W/2-left))+'px');BUB.classList.toggle('below',y<150)}
+ const SPC=()=>{const cs=getComputedStyle(document.documentElement);return[cs.getPropertyValue('--gold').trim(),'#f4c25b','#f28aa0','#ffb3c4',cs.getPropertyValue('--gold').trim()]};let spc=null,spcK='';
+ function sparkle(){if(FX.childElementCount>36)return;if(spcK!==theme){spc=SPC();spcK=theme}const e=document.createElement('i'),hrt=Math.random()<.22,sz=hrt?10+Math.random()*6:9+Math.random()*10,bx=x+W/2-vx*.12+(Math.random()-.5)*22,by=y+H*.62-vy*.12+(Math.random()-.5)*14;
+   e.className='fsp';e.textContent=hrt?'♥':['✦','✧','✦','•'][Math.floor(Math.random()*4)];e.style.cssText=`--s:${sz}px;--c:${hrt?'#e8607a':spc[Math.floor(Math.random()*spc.length)]};--x:${bx}px;--y:${by}px;--dx:${(Math.random()-.5)*36-vx*.25}px;--dy:${18+Math.random()*34}px`;
+   e.addEventListener('animationend',()=>e.remove());FX.appendChild(e)}
+ function poof(n){for(let k=0;k<n;k++)sparkle()}
+ function tick(ts){requestAnimationFrame(tick);const dt=Math.min(.05,((ts-(last||ts))/1000));last=ts;const w=want();
+   if(w!==on){on=w;F.classList.toggle('on',on);if(on){F.hidden=false;if(!entered){entered=true;const b=bounds();x=b.ar+10;y=b.t+(b.b-b.t)*.35;vx=-60;vy=0;pick()}nextBub=Date.now()+(bubUntil?0:1600)}else hideBub()}
+   if(!on)return;const b=bounds(),now=Date.now();
+   if(reduce){x=b.r;y=b.b;vx=vy=0}else{const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy)||1;if(d<36)pick();const sp=bubUntil?26:72,k=1.5*dt;vx+=(dx/d*sp-vx)*k;vy+=(dy/d*sp-vy)*k;x+=vx*dt;y+=vy*dt;
+     if(ts-lastSp>(bubUntil?190:95)){lastSp=ts;sparkle()}}
+   ph+=dt*2.6;const bob=reduce?0:Math.sin(ph)*6,tilt=Math.max(-14,Math.min(14,vx*.2));
+   F.style.transform=`translate3d(${x.toFixed(1)}px,${(y+bob).toFixed(1)}px,0)`;FB.style.transform=`rotate(${tilt.toFixed(1)}deg)`;
+   if(!bubUntil&&now>nextBub)showBub();if(bubUntil&&now>bubUntil){hideBub();nextBub=now+8000+Math.random()*7000}
+   if(bubUntil)placeBub({al:b.al,ar:b.ar})}
+ const go=e=>{if(e&&e.target.closest('.fbx'))return;poof(14);hideBub();setTimeout(()=>$('rsvpb').click(),120)};
+ FB.addEventListener('click',go);BUB.addEventListener('click',go);
+ $('fairyx').addEventListener('click',e=>{e.stopPropagation();try{sessionStorage.setItem('thiep_fairy_off',String(Date.now()+15*60e3))}catch(_){}hideBub();poof(8);toast('Thư nhỏ xin phép bay đi, ít phút nữa quay lại nhé ♥')});
+ window.fairyStart=()=>{if(!born){born=Date.now()+4500;requestAnimationFrame(tick)}}}
+
 $('loccopy').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('loccopy').textContent='Đã sao chép link'}catch(_){$('loccopy').textContent=u}});
 let geoPerm=null;
 async function geoState(){try{if(!navigator.permissions||!navigator.permissions.query)return'unknown';if(!geoPerm){geoPerm=await navigator.permissions.query({name:'geolocation'});geoPerm.onchange=()=>{if(geoPerm.state==='granted'){if($('locm').classList.contains('open'))mdl('locm',false);start()}}}return geoPerm.state}catch(_){return'unknown'}}
