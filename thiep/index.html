@@ -193,12 +193,12 @@ img{display:block;max-width:100%}
 .venue .pin2{width:44px;height:44px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:var(--bbg);color:var(--bink)}
 .venue h3{font:500 24px/1.2 var(--f-head);color:var(--head);margin:0}
 .venue p{margin:6px auto 0;max-width:30ch}.venue small{color:var(--mute)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-.pcard{border-radius:200px 200px 18px 18px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:8px 8px 14px}
-.pcard .ph{aspect-ratio:2/3;border-radius:190px 190px 12px 12px}
-.pcard .ph img{object-position:50% 20%}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:24px;align-items:stretch}
+.pcard{display:flex;flex-direction:column;align-items:center;min-width:0;border-radius:200px 200px 18px 18px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:8px 8px 14px}
+.pcard .ph{width:100%;flex:none;aspect-ratio:2/3!important;border-radius:190px 190px 12px 12px}
+.pcard .ph img{object-position:50% 22%}
 .pcard .ph img{transition:transform 1.2s}.pcard:hover .ph img{transform:scale(1.06)}
-.pcard b{display:block;text-wrap:balance;font-family:var(--f-name);font-style:var(--f-style);font-weight:var(--f-w);font-size:calc(clamp(18px,5vw,24px)*var(--f-k));line-height:1.2;padding:0 2px;color:var(--head);margin-top:8px}
+.pcard b{display:block;max-width:100%;white-space:nowrap;overflow:hidden;font-family:var(--f-name);font-style:var(--f-style);font-weight:var(--f-w);font-size:calc(clamp(18px,5vw,24px)*var(--f-k));line-height:1.2;padding:0 2px;color:var(--head);margin-top:8px}
 [data-caps] .pcard b{font-size:calc(clamp(14px,3.9vw,18px)*var(--f-k));letter-spacing:.03em;text-transform:uppercase}
 .pcard small{color:var(--mute);font-size:13px}
 .tyimg{width:min(62vw,250px);aspect-ratio:3/4;margin:0 auto;border-radius:999px 999px 18px 18px;border:5px solid var(--card);box-shadow:0 16px 40px #0003}
@@ -338,7 +338,9 @@ ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .cdiv{display:block;width:150px;height:16px;color:var(--gold);margin:6px auto 8px}
 .cdate{font:500 17px var(--f-head);letter-spacing:.03em}
 .cinv{margin-top:16px;font-size:12px;color:var(--cv-mute);letter-spacing:.24em;text-transform:uppercase}
-.cgn{font:500 22px var(--f-head);margin:2px 0 0}
+.cgn{font:500 22px var(--f-head);margin:2px 0 0;overflow-wrap:anywhere}
+.cfrom{display:table;white-space:nowrap;margin:9px auto 0;padding:5px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 65%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent);font:500 12.5px/1.4 var(--sans);color:var(--cv-mute);letter-spacing:.02em}
+.cfrom b{font-weight:700;color:var(--cv-ink)}.cfrom[hidden]{display:none}
 .cbtn{margin-top:22px;min-height:50px;padding:0 36px;border-radius:999px;border:0;background:var(--cv-btn);color:var(--cv-btn-ink);font-weight:600;font-size:15px;letter-spacing:.08em;box-shadow:0 10px 26px color-mix(in srgb,var(--cv-btn) 45%,transparent);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .cover.opening .cbtn{animation:none;transform:scale(.94);transition:transform .2s}
@@ -353,7 +355,7 @@ ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .cbh{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--cv-mute)}
 .cover.ask .cseal{animation:sbreak .75s cubic-bezier(.3,.7,.2,1) forwards}.cover.ask .sring{animation:sring .9s ease-out forwards}
 .cover.ask .sealw{animation:sealgo .5s ease .55s forwards}@keyframes sealgo{to{height:0;margin:0 auto}}
-.cover.ask .cinv,.cover.ask .cgn,.cover.ask .cbtn{display:none}
+.cover.ask .cinv,.cover.ask .cgn,.cover.ask .cfrom,.cover.ask .cbtn{display:none}
 .cover.ask .cben{animation:benin .55s cubic-bezier(.2,.7,.2,1) both .25s}@keyframes benin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .cover.ask .cbtn2:nth-of-type(2){animation:benin .55s cubic-bezier(.2,.7,.2,1) both .4s}
 /* chọn bên trong thiệp */
@@ -473,6 +475,11 @@ html.editing .atools{display:flex}
 .rvc>:not(.rfl){position:relative;opacity:0;transform:translateY(12px)}
 .reveal.on .rvc>:not(.rfl){animation:rvIn .75s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*.13s + .2s)}
 @keyframes rvIn{to{opacity:1;transform:none}}
+.rvg{margin:-8px auto 18px;padding-bottom:16px;border-bottom:1px dashed var(--line);max-width:300px}
+.rvg span{display:block;font:600 11.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.rvg b{display:block;font:500 27px/1.25 var(--f-head);color:var(--head);margin-top:6px;overflow-wrap:anywhere}
+.rvg i{display:block;font:italic 400 14px var(--f-head);color:var(--gold);margin-top:4px}
+.reveal.on .rvg{animation-duration:1s!important}
 .rvk{font:600 12px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
 .rvt{font-family:var(--f-name);font-style:var(--f-style);font-weight:var(--f-w);font-size:calc(44px*var(--f-k));line-height:1.1;color:var(--head);margin:10px 0 2px}
 [data-caps] .rvt{text-transform:uppercase;font-size:calc(32px*var(--f-k));letter-spacing:.06em}
@@ -636,6 +643,17 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 .ropt button i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute);transition:background .25s,color .25s,transform .25s}
 .ropt button[aria-pressed=true]{border-color:var(--head);background:color-mix(in srgb,var(--head) 7%,var(--card));box-shadow:0 0 0 2px color-mix(in srgb,var(--head) 22%,transparent)}
 .ropt button[aria-pressed=true] i{background:var(--head);color:var(--paper);transform:scale(1.08)}
+.shf{margin-top:2px}
+.shh{margin:-2px 0 4px;font-size:12.5px;color:var(--mute)}
+.shopt{display:grid;gap:9px}
+.shopt button{display:flex;align-items:center;gap:10px;width:100%;padding:12px 12px 12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .15s}
+.shopt button span{flex:1;min-width:0}.shopt button b{display:block;font-size:16px;color:var(--head)}.shopt button small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.shopt button i{flex:none;font-style:normal;font-weight:600;font-size:13.5px;padding:9px 13px;border-radius:999px;background:var(--red);color:var(--on);white-space:nowrap}
+.shopt button:hover{border-color:var(--head);box-shadow:0 0 0 2px color-mix(in srgb,var(--head) 18%,transparent)}.shopt button:active{transform:scale(.98)}
+.shopt button.done{border-color:var(--head)}
+.shl{display:flex;gap:8px;align-items:center;margin-top:4px}.shl[hidden]{display:none}
+.shl .btn{flex:none;width:auto!important;margin:0!important;min-height:42px;padding:0 16px}
+.shl input{flex:1 1 auto;width:auto!important;min-width:0;font-size:13px!important;padding:10px 12px!important;color:var(--mute)!important}
 .rnum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
 .rnum[hidden]{display:none}
 .step{display:flex;align-items:center;gap:6px}
@@ -977,6 +995,26 @@ html.editing .fairy,html.editing .fairyfx{display:none}
     <div class="btns" style="margin-top:14px"><button class="btn red" type="button" id="locreload">Đã bật xong · tải lại trang</button><button class="btn" type="button" id="loccopy" hidden>Sao chép link thiệp</button></div>
   </div>
 </div>
+<div class="mdl" id="sharem" aria-hidden="true">
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="sht">
+    <div class="mfl tl"></div><div class="mfl br"></div><button class="mx" type="button" data-close aria-label="Đóng">×</button>
+    <h3 class="mt1" id="sht">Gửi thiệp mời</h3>
+    <svg class="mdiv" viewBox="0 0 150 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 8h56M94 8h56"/><path d="M75 2c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6Z"/><circle cx="75" cy="8" r="1.8" fill="currentColor"/></svg>
+    <p class="msub">Người nhận mở link sẽ được chào đúng tên, và vào thẳng thiệp của bên bạn chọn.</p>
+    <div class="rform shf">
+      <label class="flab" for="shten">Tên người nhận</label>
+      <input id="shten" maxlength="60" placeholder="Ví dụ: Anh Tuấn và gia đình" autocomplete="off" enterkeyhint="done">
+      <p class="shh">Để trống nếu gửi vào nhóm, thiệp sẽ ghi “Quý khách”.</p>
+      <div class="flab">Gửi thiệp với tư cách</div>
+      <div class="shopt" id="shopt">
+        <button type="button" data-shben="trai"><span><b>Nhà trai</b><small>Lễ thành hôn · CN 20/12/2026 · Móng Cái</small></span><i>Gửi ➜</i></button>
+        <button type="button" data-shben="gai"><span><b>Nhà gái</b><small>Lễ vu quy · CN 13/12/2026 · Bàu Cạn, Gia Lai</small></span><i>Gửi ➜</i></button>
+      </div>
+      <div class="shl" id="shl" hidden><input id="shurl" readonly aria-label="Link thiệp vừa tạo"><button class="btn sm" type="button" id="shcp">Sao chép</button></div>
+      <p class="gbmsg" id="shst" role="status"></p>
+    </div>
+  </div>
+</div>
 <div class="lb" id="lb" aria-hidden="true">
   <div class="stage" id="stage"><img id="lbimg" alt=""></div>
   <div class="bar"><span id="lbc">1 / 1</span><div><button type="button" id="lbplay" aria-label="Trình chiếu">▶</button> <button type="button" id="lbx" aria-label="Đóng">×</button></div></div>
@@ -994,6 +1032,7 @@ html.editing .fairy,html.editing .fairyfx{display:none}
     <svg class="cdiv" viewBox="0 0 150 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 8h56M94 8h56"/><path d="M75 2c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6Z"/><circle cx="75" cy="8" r="1.8" fill="currentColor"/><circle cx="60" cy="8" r="1.2" fill="currentColor"/><circle cx="90" cy="8" r="1.2" fill="currentColor"/></svg>
     <div class="cinv">Thân mời</div>
     <div class="cgn" id="gn">Quý khách</div>
+    <div class="cfrom" id="cfrom" hidden></div>
     <div class="cben" id="cben" hidden><p class="cbq">Bạn nhận thiệp mời từ</p>
       <button class="cbtn2" type="button" data-ben="trai"><b>Gia đình nhà trai</b><small>Chú rể Vương · Móng Cái, Quảng Ninh</small><em>Chủ nhật 20 · 12 · 2026</em></button>
       <button class="cbtn2" type="button" data-ben="gai"><b>Gia đình nhà gái</b><small>Cô dâu Đan · Bàu Cạn, Gia Lai</small><em>Chủ nhật 13 · 12 · 2026</em></button>
@@ -1229,7 +1268,8 @@ const QS=new URLSearchParams(location.search);
 // Bên khách: 'trai' (bạn chú rể) hoặc 'gai' (bạn cô dâu). Link ?ben=gai / ?ben=trai chọn sẵn; không thì khách chọn trên bìa thiệp, máy nhớ lần sau.
 const BENQ=(QS.get('ben')||'').toLowerCase(),benFixed=BENQ==='gai'||BENQ==='trai';let benLast=null;try{const v=localStorage.getItem('thiep_ben');if(v==='gai'||v==='trai')benLast=v}catch(_){}
 let side=benFixed?BENQ:(benLast||'trai');document.documentElement.dataset.ben=side;
-const to=QS.get('to');if(to){$('guest').textContent=to;$('gn').textContent=to}
+// Tên người nhận (?to=): thiệp chào đúng tên ở bìa, ở tấm thiệp tóm tắt khi mở và ở lời mời.
+const to=(QS.get('to')||'').replace(/\s+/g,' ').trim().slice(0,60)||null;if(to)$('guest').textContent=to;
 
 
 /* ======================= BỘ ẢNH THEO CHỦ ĐỀ ======================= */
@@ -1242,7 +1282,7 @@ const setOf=t=>{const n=t.photos[0];return n<=7?SETS.trang:n<=15?SETS.hong:SETS.
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function pickPhotos(t){const S=setOf(t),ALLG=[...SETS.trang.g,...SETS.hong.g],ALLB=[...SETS.trang.b,...SETS.hong.b];
-  const por=(box,n,alt)=>{const src=typeof n==='string'?'anh/'+n+'.jpg':P(n),i=new Image();i.alt=alt;i.decoding='async';i.onload=()=>{if(i.naturalWidth)box.style.aspectRatio=i.naturalWidth+'/'+i.naturalHeight};i.src=src;box.innerHTML='';box.appendChild(i)};
+  const por=(box,n,alt)=>{const src=typeof n==='string'?'anh/'+n+'.jpg':P(n),i=new Image();i.alt=alt;i.decoding='async';i.src=src;box.innerHTML='';box.appendChild(i)};
   por($('pg'),rnd(S.g.length?S.g:ALLG),CFG.groom);por($('pb'),rnd(S.b.length?S.b:ALLB),CFG.bride);
   const T=S.ty||S.couple,pool=T.filter(n=>n!==t.photos[0]&&n!==t.photos[1]);$('tyimg').innerHTML=`<img alt="${CFG.groomShort} và ${CFG.brideShort}" src="${U(P(rnd(pool.length?pool:T)))}">`}
 /* ======================= MẪU THIỆP ======================= */
@@ -1289,7 +1329,7 @@ function applyTheme(k){const t=THEMES[k];theme=k;const R=document.documentElemen
   for(const n in V)S(n,V[n]);
   R.dataset.theme=k;R.toggleAttribute('data-dark',!!t.dark);R.toggleAttribute('data-caps',!!t.caps);R.toggleAttribute('data-cardhy',!!t.cardHy);
   document.querySelector('meta[name=theme-color]').content=t.dark?t.ivory:t.red;
-  buildHero(t);orderNames();decorate(t);setupCover(t);if(typeof buildEnvelope==='function')buildEnvelope(t);pickPhotos(t);if(albumReady)buildAlbum(t);RED=t.red}
+  buildHero(t);orderNames();decorate(t);setupCover(t);if(typeof buildEnvelope==='function')buildEnvelope(t);pickPhotos(t);if(albumReady)buildAlbum(t);RED=t.red;if(typeof fitDuo==='function')fitDuo()}
 let RED='#8e1830',albumReady=false;
 applyTheme(theme);
 function renderThemes(){let h='',n=0;for(const g of GROUPS){h+=`<div class="tg">${g}</div>`;for(const [k,t] of Object.entries(THEMES)){if(t.g!==g)continue;n++;
@@ -1308,6 +1348,13 @@ let target=new Date(SD().iso).getTime();
 function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];$$('#cd b').forEach((b,i)=>b.textContent=String(v[i]).padStart(i?2:1,'0'))}
 tick();setInterval(tick,1000);
 // ---- portraits & thank-you photo
+// Tên chú rể / cô dâu luôn nằm trên 1 dòng; tên dài thì thu nhỏ, và hai tên dùng chung một cỡ chữ cho cân.
+function fitDuo(){const bs=$$('.duo .pcard b');if(!bs.length)return;bs.forEach(b=>b.style.fontSize='');let k=1;
+  for(const b of bs){const w=b.clientWidth,sw=b.scrollWidth;if(!w)return;if(sw>w+1)k=Math.min(k,w/sw)}
+  if(k<1){const f=parseFloat(getComputedStyle(bs[0]).fontSize),n=Math.max(11,Math.floor(f*k*.96*10)/10);bs.forEach(b=>b.style.fontSize=n+'px')}}
+if(window.ResizeObserver)new ResizeObserver(()=>fitDuo()).observe(document.querySelector('#v-home .duo'));
+if(document.fonts){document.fonts.ready.then(fitDuo);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>fitDuo())}
+$('v-home').addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.duo'))fitDuo()});
 
 // ---- reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
@@ -1381,7 +1428,18 @@ function show(v){if(v===cur||!views[v])return;const run=()=>{for(const k in view
   if(document.startViewTransition&&!reduce)document.startViewTransition(run);else{run();views[v].classList.remove('enter');void views[v].offsetWidth;views[v].classList.add('enter')}}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(g.dataset.go)});
 // ---- share
-$('share').addEventListener('click',async()=>{const u=new URL(location.href);u.searchParams.delete('mau');u.searchParams.delete('theme');const url=u.href;try{if(navigator.share){await navigator.share({title:'Thiệp cưới '+CFG.groom+' & '+CFG.bride,text:'Trân trọng kính mời bạn tới dự lễ cưới của chúng mình',url});return}await navigator.clipboard.writeText(url);$('share').textContent='Đã sao chép link'}catch(_){}});
+// Gửi thiệp: nhập tên người nhận + chọn nhà trai / nhà gái → link ?ben=…&to=… (người nhận vào thẳng đúng bên, được chào tên).
+$('share').addEventListener('click',()=>{$('shl').hidden=true;$('shst').textContent='';$$('#shopt button').forEach(b=>b.classList.remove('done'));mdl('sharem',true);setTimeout(()=>{try{$('shten').focus({preventScroll:true})}catch(_){}},450)});
+$('shten').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+const shareLink=(ben,nm)=>location.origin+location.pathname.replace(/index\.html$/,'')+'?ben='+ben+(nm?'&to='+encodeURIComponent(nm):'');
+async function shareCopy(url){try{await navigator.clipboard.writeText(url);return true}catch(_){const i=$('shurl');i.select();try{return document.execCommand('copy')}catch(__){return false}}}
+$('shopt').addEventListener('click',async e=>{const b=e.target.closest('[data-shben]');if(!b)return;const ben=b.dataset.shben,g=ben==='gai',nm=$('shten').value.replace(/\s+/g,' ').trim().slice(0,60),url=shareLink(ben,nm);
+  const names=g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort,S=g?CFG.gai:CFG.trai;
+  const text=`Trân trọng kính mời ${nm||'bạn'} tới dự ${g?'lễ vu quy':'lễ thành hôn'} của ${names} vào ${S.cdate} ♥`;
+  $$('#shopt button').forEach(x=>x.classList.toggle('done',x===b));$('shurl').value=url;$('shl').hidden=false;const st=$('shst');st.textContent='';
+  if(navigator.share){try{await navigator.share({title:'Thiệp cưới '+names,text,url});st.textContent='Đã gửi thiệp'+(nm?' cho '+nm:'')+' ♥';return}catch(err){if(err&&err.name==='AbortError'){st.textContent='Link đã sẵn sàng, bấm Sao chép nếu muốn dán vào tin nhắn.';return}}}
+  st.textContent=(await shareCopy(url))?'Đã sao chép link. Dán vào Zalo / Messenger để gửi nhé.':'Bạn giữ vào ô link để sao chép nhé.'});
+$('shcp').addEventListener('click',async()=>{$('shst').textContent=(await shareCopy($('shurl').value))?'Đã sao chép link ♥':'Bạn giữ vào ô link để sao chép nhé.'});
 
 /* ======================= BÌA THIỆP + HIỆU ỨNG MỞ ======================= */
 const coverTpl=$('cover').outerHTML;let musicOn=false;
@@ -1395,22 +1453,24 @@ function openCard(from){const cv=$('cover');if(!cv||cv.classList.contains('openi
 function showReveal(done){const R=$('reveal'),C=$('rvc'),g=side==='gai',S=SD(),t=THEMES[theme],tx=k=>{const e=document.querySelector(`#v-home [data-e="${k}"]`);return e?e.textContent.trim():''};
   const main=S.ev.find(e=>e.main)||S.ev[S.ev.length-1],[y,m,d]=main.d.split('-'),multi=new Set(S.ev.map(e=>e.d)).size>1;
   const ev=S.ev.slice().sort((a,b)=>(a.d+a.time<b.d+b.time?-1:1)).map(e=>`<li>${multi?esc(e.wd+' '+e.d.slice(8)+'/'+e.d.slice(5,7))+' · ':''}${esc(e.title)} <b>${esc(e.time)}</b></li>`).join('');
-  let k=0;const I=()=>` style="--i:${k++}"`;
-  C.innerHTML=`<div class="rfl tl">${DEC.corner(t.flora,t.flC,71)}</div><div class="rfl br">${DEC.corner(t.flora,t.flC,73)}</div>
+  let k=0;const I=()=>` style="--i:${k++}"`,G=to?`<div class="rvg"${I()}><span>Chào mừng</span><b>${esc(to)}</b><i>${esc(g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort)} rất vui được đón bạn ♥</i></div>`:'';if(to)k+=4;
+  C.innerHTML=`<div class="rfl tl">${DEC.corner(t.flora,t.flC,71)}</div><div class="rfl br">${DEC.corner(t.flora,t.flC,73)}</div>${G}
     <div class="rvk"${I()}>Thiệp mời · ${g?'Nhà gái':'Nhà trai'}</div><div class="rvt"${I()}>${g?'Lễ Vu Quy':'Lễ Thành Hôn'}</div>
     <div class="rvn"${I()}>${esc(g?CFG.bride+' & '+CFG.groom:CFG.groom+' & '+CFG.bride)}</div>
     <div class="rvd"${I()}>${d} · ${m} · ${y}</div><div class="rvw"${I()}>${esc(main.wd)} · nhằm ngày ${esc(main.lunar)}</div>
     <ul class="rve"${I()}>${ev}</ul><p class="rvp"${I()}>Tại <b>${esc(tx('noi'))}</b><br>${esc(tx('diachi'))}</p><div class="rvh"${I()}>Chạm để vào thiệp</div>`;
   let fin=false;const out=()=>{if(fin)return;fin=true;let fx=$('rvfx');if(!fx){fx=document.createElement('div');fx.id='rvfx';fx.className='rvfx';document.body.appendChild(fx)}if(!reduce){burst(fx,C,30);setTimeout(()=>burst(fx,C,22),180)}R.classList.add('out');done();setTimeout(()=>{R.classList.remove('on','out');C.innerHTML=''},1900)};
-  R.onclick=out;R.classList.remove('out');void R.offsetWidth;R.classList.add('on');setTimeout(out,reduce?2200:4300)}
-function bindCover(){const cv=$('cover'),cb=$('cben');cb.hidden=true;$('open').hidden=false;
+  R.onclick=out;R.classList.remove('out');void R.offsetWidth;R.classList.add('on');setTimeout(out,reduce?2600:(to?5600:4300))}
+function coverInfo(){if(to)$('gn').textContent=to;const f=$('cfrom');if(!f)return;f.hidden=!benFixed;if(!benFixed)return;
+  const S=SD(),m=S.ev.find(e=>e.main)||S.ev[S.ev.length-1],[y,mo,d]=m.d.split('-');f.innerHTML=`Thiệp <b>${side==='gai'?'nhà gái':'nhà trai'}</b> · ${esc(m.wd)} ${d}.${mo}.${y}`}
+function bindCover(){const cv=$('cover'),cb=$('cben');cb.hidden=true;$('open').hidden=false;coverInfo();
   if(benLast)$$('.cbtn2',cb).forEach(b=>{const on=b.dataset.ben===benLast;b.classList.toggle('last',on);if(on&&!b.querySelector('.lastt'))b.insertAdjacentHTML('beforeend','<span class="lastt">Lần trước bạn đã chọn</span>')});
   // Bước 1: "Mở thiệp" (ai cũng quen), nhạc bắt đầu. Bước 2: hỏi khách nhận thiệp từ nhà trai hay nhà gái (link có ?ben= thì bỏ qua bước này).
   const ask=()=>{if(benFixed)return openCard();if(cv.classList.contains('ask')||cv.classList.contains('opening'))return;if(!musicOn){musicOn=true;startMusic()}cv.classList.add('ask');burst(cv,$('seal'),18);cb.hidden=false};
   $$('.cbtn2',cb).forEach(b=>b.addEventListener('click',()=>{b.classList.add('pick');setSide(b.dataset.ben);openCard(b)}));
   $('open').addEventListener('click',ask);$('seal').addEventListener('click',ask)}
 bindCover();
-$('treplay').addEventListener('click',()=>{sheetOpen('tsheet',false);if($('cover'))return;railShow(false);document.body.insertAdjacentHTML('beforeend',coverTpl);for(const el of $$('#cover [data-k]'))el.textContent=CFG[el.dataset.k]||'';if(to)$('gn').textContent=to;$('hero').classList.add('wait');setupCover(THEMES[theme]);bindCover();window.scrollTo(0,0);if(cur!=='home')show('home')});
+$('treplay').addEventListener('click',()=>{sheetOpen('tsheet',false);if($('cover'))return;railShow(false);document.body.insertAdjacentHTML('beforeend',coverTpl);for(const el of $$('#cover [data-k]'))el.textContent=CFG[el.dataset.k]||'';$('hero').classList.add('wait');setupCover(THEMES[theme]);bindCover();window.scrollTo(0,0);if(cur!=='home')show('home')});
 
 /* ======================= THANH MỤC LỤC ======================= */
 const navSecs=$$('#v-home [data-nav]');let navI=-1,flashT=null;
@@ -1568,7 +1628,7 @@ function applyText(root){root=root||document;const T=OV.text||{};
   for(const el of $$('[data-e],[data-k]',root)){if(el.dataset.e!=null&&el.dataset.def==null)el.dataset.def=el.textContent;if(document.activeElement===el)continue;const v=T[textKey(el)];
     if(el.dataset.e!=null){const val=v!=null?v:defOf(el);if(el.textContent!==val)el.textContent=val}
     else{const k=el.dataset.k;if(k==='groom'||k==='bride'||k==='groomShort'||k==='brideShort'||/Father|Mother/.test(k)){const val=v!=null?v:(CFG0[k]||'');CFG[k]=val;if(el.textContent!==val)el.textContent=val;if(el.tagName==='P')el.hidden=!val&&!editing}}}
-  if(editing)refreshEditable()}
+  if(editing)refreshEditable();fitDuo()}
 function editables(){return $$('[data-e],[data-k]').filter(el=>!el.closest('#cover,.sheet,.lb,.rail'))}
 function refreshEditable(){for(const el of editables()){if(el.isContentEditable)continue;try{el.contentEditable='plaintext-only'}catch(_){}if(el.contentEditable!=='plaintext-only')el.contentEditable='true';el.spellcheck=false}}
 let toastT=null;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3200)}
