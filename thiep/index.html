@@ -594,6 +594,34 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 .giftw.peek .crumbs i,.giftw.open .crumbs i{animation:crumb .75s ease-out forwards}
 @keyframes crumb{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.5)}}
 @media (prefers-reduced-motion:reduce){.evw{animation:none}.giftw.shake .giftbox{animation:none}}
+/* Lướt tới phần quà mừng: phong bì rung rinh + sáng viền theo nhịp, dấu sáp sáng nhấp nháy mời bấm */
+.evsh{position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none;z-index:2}
+.evsh::before{content:'';position:absolute;top:-25%;bottom:-25%;left:-70%;width:30%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.34) 50%,transparent);transform:skewX(-14deg);opacity:0}
+.twk{position:absolute;left:50%;top:40.2%;width:0;height:0;z-index:4;pointer-events:none}
+.twk i{position:absolute;font-style:normal;line-height:1;color:color-mix(in srgb,var(--gold2) 55%,#fff);text-shadow:0 0 6px color-mix(in srgb,var(--gold2) 80%,#fff);opacity:0;scale:0}
+.twk i:nth-child(1){left:22px;top:-40px;font-size:15px}.twk i:nth-child(2){left:-44px;top:-14px;font-size:11px}.twk i:nth-child(3){left:26px;top:18px;font-size:9px}
+.evb .wseal::before,.evb .wseal::after{content:'';position:absolute;inset:-2px;border-radius:50%;border:2px solid color-mix(in srgb,var(--gold2) 70%,#fff);opacity:0;pointer-events:none}
+.giftw.attn:not(.open,.peek,.shake) .evb{animation:evwig 4s ease-in-out .35s infinite,evglow 4s ease-in-out .35s infinite}
+.giftw.attn:not(.open,.peek,.shake) .evs{animation:evwig 4s ease-in-out .5s infinite,evglow 4s ease-in-out .5s infinite}
+.giftw.attn:not(.open,.peek,.shake) .efr{animation:efr 4s ease-in-out .35s infinite}
+.giftw.attn:not(.open,.peek,.shake) .evsh::before{animation:evshine 4s ease-in-out .35s infinite}
+.giftw.attn:not(.open,.peek,.shake) .wseal{animation:sealpulse 1.5s ease-in-out infinite}
+.giftw.attn:not(.open,.peek,.shake) .evs .wseal{animation-delay:.45s}
+.giftw.attn:not(.open,.peek,.shake) .evb .wseal::before{animation:sealping 1.5s ease-out infinite}
+.giftw.attn:not(.open,.peek,.shake) .evb .wseal::after{animation:sealping 1.5s ease-out .75s infinite}
+.giftw.attn:not(.open,.peek,.shake) .twk i{animation:twk 2.4s ease-in-out infinite}
+.giftw.attn:not(.open,.peek,.shake) .twk i:nth-child(2){animation-delay:.8s}.giftw.attn:not(.open,.peek,.shake) .twk i:nth-child(3){animation-delay:1.6s}
+@keyframes evwig{0%,30%,100%{rotate:0deg}4%{rotate:-4deg}8%{rotate:3.5deg}12%{rotate:-3deg}16%{rotate:2.2deg}20%{rotate:-1.2deg}25%{rotate:.5deg}}
+@keyframes evglow{0%,48%,100%{filter:drop-shadow(0 18px 16px rgb(0 0 0/.2)) drop-shadow(0 3px 3px rgb(0 0 0/.12)) drop-shadow(0 0 0 rgb(255 238 196/0))}
+  12%{filter:drop-shadow(0 18px 16px rgb(0 0 0/.2)) drop-shadow(0 3px 3px rgb(0 0 0/.12)) drop-shadow(0 0 9px rgb(255 236 186/.95))}}
+@keyframes efr{0%,50%,100%{opacity:.55;stroke-width:1}12%{opacity:1;stroke-width:1.8}}
+@keyframes evshine{0%{left:-70%;opacity:0}3%{opacity:1}30%{left:125%;opacity:1}31%,100%{left:125%;opacity:0}}
+@keyframes sealpulse{0%,100%{scale:1;filter:brightness(1) drop-shadow(0 0 0 rgb(255 238 196/0))}50%{scale:1.08;filter:brightness(1.22) drop-shadow(0 0 9px rgb(255 238 196/.95))}}
+@keyframes sealping{0%{opacity:.85;scale:1}100%{opacity:0;scale:2.1}}
+@keyframes twk{0%,100%{opacity:0;scale:0;rotate:0deg}40%{opacity:1;scale:1;rotate:45deg}70%{opacity:0;scale:.3;rotate:90deg}}
+.giftw.open .evsh,.giftw.open .twk,.giftw.peek .twk{display:none}
+@media (prefers-reduced-motion:reduce){.giftw.attn .evb,.giftw.attn .evs,.giftw.attn .efr,.giftw.attn .evsh::before,.giftw.attn .twk i,.giftw.attn .evb .wseal::before,.giftw.attn .evb .wseal::after{animation:none!important}
+  .giftw.attn:not(.open) .wseal{animation:none;filter:brightness(1.15) drop-shadow(0 0 7px color-mix(in srgb,var(--gold2) 80%,#fff))}}
 .evf{position:absolute;width:58px;height:58px;pointer-events:none;z-index:2}.evf svg{width:100%;height:100%}.evb .evf{left:-4px;bottom:-4px}.evb .evf svg{transform:scaleY(-1)}.evs .evf{right:-4px;bottom:-4px;width:40px;height:40px}.evs .evf svg{transform:scale(-1)}
 .fwc{pointer-events:none}
 .giftw .glow{position:absolute;left:50%;top:44%;width:10px;height:10px;border-radius:50%;translate:-50% -50%;box-shadow:0 0 60px 40px color-mix(in srgb,var(--gold2) 70%,transparent);opacity:0;transition:opacity .6s}
@@ -1535,7 +1563,7 @@ function envSVG(big,nm,motif){const D=c=>`color-mix(in srgb,var(--bbg) ${c}%,#00
     <text x="90" y="129" text-anchor="middle" style="fill:var(--ink);font:500 10px var(--f-head)">${esc(nm.replace(' & ',' ♥ '))}</text>
     <path d="M62 146H82M98 146H118" style="stroke:var(--gold)" stroke-width=".8"/><path d="M90 142l4 4-4 4-4-4z" style="fill:var(--gold)"/></g>`:''}
    <rect width="180" height="320" rx="11" style="fill:var(--bbg)"/><rect width="180" height="320" rx="11" fill="url(#${id})"/>
-   <rect x="7" y="7" width="166" height="306" rx="7" fill="none" style="stroke:var(--gold)" stroke-width="1" opacity=".55"/>
+   <rect x="7" y="7" width="166" height="306" rx="7" fill="none" class="efr" style="stroke:var(--gold)" stroke-width="1" opacity=".55"/>
    <path d="M3 317L90 202L177 317" fill="none" style="stroke:${D(78)}" stroke-width="1" opacity=".3"/>
    ${big?`<path d="M64 276H82M98 276H116" style="stroke:var(--gold)" stroke-width=".8" opacity=".85"/><g transform="translate(83 269) scale(.56)" style="color:var(--gold)" opacity=".95">${motif}</g>
    <text x="90" y="295" text-anchor="middle" style="fill:var(--gold2);font:600 8px var(--sans);letter-spacing:2.8px">${esc(up)}</text>`:''}
@@ -1545,7 +1573,7 @@ function buildEnvelope(t){const g=$('gift');if(!g||!t)return;const nm=side==='ga
   // biểu tượng nhỏ ở chân phong bì lấy theo hoạ tiết của mẫu (tim, hoa, sao, lá, 囍…)
   const motif=t.part==='hy'?'<text x="12" y="20" text-anchor="middle" style="fill:var(--gold);font:700 21px serif">囍</text>':DEC.particle(t.part,'var(--gold)').replace('<svg ','<svg width="24" height="24" ');
   const cr=Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2+.3,d=28+(i%3)*12;return`<i style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px"></i>`}).join('');
-  g.innerHTML=`<span class="evw"><span class="evs">${envSVG(false,nm2,'')}<span class="evf">${DEC.corner(t.flora,t.flC,97)}</span><span class="wseal"><i>${gl}</i></span></span><span class="evb">${envSVG(true,nm2,motif)}<span class="evf">${DEC.corner(t.flora,t.flC,91)}</span><span class="wseal"><i class="wl">${gl}</i><i class="wr">${gl}</i></span><span class="crumbs">${cr}</span></span></span>`}
+  g.innerHTML=`<span class="evw"><span class="evs">${envSVG(false,nm2,'')}<span class="evf">${DEC.corner(t.flora,t.flC,97)}</span><span class="wseal"><i>${gl}</i></span></span><span class="evb">${envSVG(true,nm2,motif)}<span class="evsh"></span><span class="twk"><i>✦</i><i>✦</i><i>✦</i></span><span class="evf">${DEC.corner(t.flora,t.flC,91)}</span><span class="wseal"><i class="wl">${gl}</i><i class="wr">${gl}</i></span><span class="crumbs">${cr}</span></span></span>`}
 // Pháo bông nhỏ (canvas): host = phần tử chứa; area = vùng nổ (toạ độ màn hình).
 function fireworks(host,o){if(reduce)return;o=o||{};const c=document.createElement('canvas'),dpr=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.className='fwc';c.style.cssText=`position:fixed;left:0;top:0;width:${W}px;height:${H}px;z-index:${o.z||5}`;c.width=W*dpr;c.height=H*dpr;host.appendChild(c);
   const cs=getComputedStyle(document.documentElement),cols=[cs.getPropertyValue('--gold').trim()||'#d8b46a',cs.getPropertyValue('--gold2').trim()||'#f3dca4','#ffd36b','#ff7d93','#ffffff','#ffb36b'],A=o.area||{x:W*.06,y:H*.05,w:W*.88,h:H*.35},N=o.n||6,dur=o.dur||2600,P=[],ctx=c.getContext('2d');
@@ -1581,6 +1609,7 @@ $('gqn').addEventListener('click',()=>showQuote(true));
 // Máy tính: rê chuột vào phong bì thì dấu sáp vỡ, nắp hé mở (bấm để mở hẳn).
 // Điện thoại: chạm giữ thì phong bì lắc lắc, thả tay (hoặc chạm nhanh) thì mở.
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){$('gift').addEventListener('mouseenter',()=>{const w=$('giftw');if(!w.classList.contains('open'))w.classList.add('peek')});$('gift').addEventListener('mouseleave',()=>$('giftw').classList.remove('peek'))}
+if(window.IntersectionObserver)new IntersectionObserver(es=>es.forEach(e=>$('giftw').classList.toggle('attn',e.isIntersecting)),{threshold:.55}).observe($('giftw'));
 function openGift(){const w=$('giftw');if(w.classList.contains('open'))return;const was=w.classList.contains('peek');w.classList.remove('shake','peek');w.classList.add('open');$('gseal').innerHTML=sealGlyph(THEMES[theme]);showQuote(false);$('giftm').querySelector('.mbody').scrollTop=0;
   setTimeout(()=>burst(document.body,$('gift').querySelector('.evb .wseal'),18),was?0:160);
   setTimeout(()=>{const r=$('gift').getBoundingClientRect();fireworks(document.body,{z:40,n:4,dur:1300,area:{x:r.left-30,y:r.top-20,w:r.width+60,h:r.height*.45}})},was?600:1300);
@@ -2000,7 +2029,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261129155528';
+const BUILD='20261129182749';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
