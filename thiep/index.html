@@ -550,15 +550,24 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 .fly .av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--on);font:600 13px var(--f-head)}
 .fly b{display:block;font-weight:600;font-size:12.5px}
 /* ---------- hộp mừng cưới ---------- */
-.giftw{position:relative;margin:26px auto 0;width:200px;height:200px}
-.giftbox{position:relative;width:200px;height:200px;border:0;background:none;padding:0;animation:wig 3.6s ease-in-out infinite}
-@keyframes wig{0%,80%,100%{rotate:0}84%{rotate:-5deg}88%{rotate:5deg}92%{rotate:-3deg}96%{rotate:2deg}}
-.giftbox svg{width:100%;height:100%;overflow:visible}
-.giftbox .lid{transform-origin:100px 70px;transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .9s}
-.giftbox .body{transform-origin:100px 180px;transition:transform .8s .5s,opacity .8s .5s}
+.giftw{position:relative;margin:20px auto 0;width:260px;height:230px}
+.giftbox{position:relative;display:block;width:260px;height:230px;border:0;background:none;padding:0;cursor:pointer;animation:evfloat 3.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes evfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.giftbox svg{width:100%;height:100%;overflow:visible;display:block}
+.giftbox .epeek{animation:evpeek 3.4s ease-in-out infinite}@keyframes evpeek{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.giftbox .ecard{transition:transform .7s ease}
+.giftbox .eflap{transform-box:view-box;transform-origin:130px 70px;transition:transform .35s ease .8s}
+.giftbox .eflapo{transform-box:view-box;transform-origin:130px 70px;transform:scaleY(0);transition:transform .35s ease .5s}
+.eseal{position:absolute;left:50%;top:162px;width:44px;height:44px;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--seal-bg) 55%,#fff),var(--seal-bg) 58%,color-mix(in srgb,var(--seal-bg) 65%,#000));color:var(--seal-ink);box-shadow:0 6px 14px #0004,inset 0 -3px 6px #0004;font:700 20px/1 serif;transition:transform .3s 1.05s,opacity .3s 1.05s}
+.eseal svg{width:20px;height:20px}.eseal .smono{font-family:var(--f-name);font-style:var(--f-style);font-weight:400;font-size:18px}
+.efl{position:absolute;width:64px;height:64px;pointer-events:none;opacity:.95}.efl svg{width:100%;height:100%}.efl.tl{left:14px;top:72px}.efl.br{right:14px;bottom:16px}.efl.br svg{transform:scale(-1)}
 .giftw.open .giftbox{animation:none}
-.giftw.open .lid{transform:translate(30px,-150px) rotate(28deg);opacity:0}
-.giftw.open .body{transform:scale(.6);opacity:0}
+.giftw.open .eflap{transform:scaleY(0);transition:transform .45s cubic-bezier(.5,0,.7,.4)}
+.giftw.open .eflapo{transform:scaleY(1);transition:transform .45s cubic-bezier(.3,.6,.4,1) .4s}
+.giftw.open .ecard{transform:translateY(-104px);transition:transform 1s cubic-bezier(.2,.8,.2,1) .6s}
+.giftw.open .epeek{animation:none}
+.giftw.open .eseal{transform:scale(1.5);opacity:0;transition:transform .35s,opacity .35s}
+@media (prefers-reduced-motion:reduce){.giftbox,.giftbox .epeek{animation:none}}
 .giftw .glow{position:absolute;left:50%;top:44%;width:10px;height:10px;border-radius:50%;translate:-50% -50%;box-shadow:0 0 60px 40px color-mix(in srgb,var(--gold2) 70%,transparent);opacity:0;transition:opacity .6s}
 .giftw.open .glow{opacity:1;transition-delay:.2s}
 .gtap{margin-top:8px;font-size:13px;color:var(--mute);letter-spacing:.06em}
@@ -644,7 +653,7 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 .gseal svg{width:26px;height:26px}.gseal .smono{font-family:var(--f-name);font-style:var(--f-style);font-weight:400;font-size:24px}
 .gpo{font:italic 400 16.5px/1.6 var(--f-head);color:var(--ink);margin:4px auto;max-width:30ch}
 .gend{font-size:13.5px;color:var(--mute);margin:16px auto 4px;max-width:32ch;line-height:1.55}
-.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.gifts.one{grid-template-columns:minmax(0,250px);justify-content:center}
 .gcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 10px 12px;opacity:0;transform:translateY(18px);transition:opacity .7s .35s,transform .8s .35s cubic-bezier(.2,.8,.2,1)}
 .gcard:nth-child(2){transition-delay:.5s}
 .mdl.open .gcard{opacity:1;transform:none}
@@ -749,10 +758,10 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 
     <section class="sec" data-fl="tl br" data-nav="Mừng cưới" id="s-gift">
       <span class="orn-slot rv"></span>
-      <h2 class="sh rv" data-e="t_gift">Hộp quà yêu thương</h2>
+      <h2 class="sh rv" data-e="t_gift">Từ nơi xa nhớ gửi yêu thương</h2>
       <p class="lead rv" data-e="gift_lead">Dành cho những người thương ở xa, chưa thể về chung vui cùng chúng mình.</p>
-      <div class="giftw rv" id="giftw"><span class="glow"></span><button class="giftbox" type="button" id="gift" aria-label="Mở hộp quà yêu thương"></button></div>
-      <p class="gtap rv" id="gtap" data-e="gift_tap">Chạm vào hộp quà để mở</p>
+      <div class="giftw rv" id="giftw"><span class="glow"></span><button class="giftbox" type="button" id="gift" aria-label="Mở phong bì yêu thương"></button></div>
+      <p class="gtap rv" id="gtap" data-e="gift_tap">Chạm vào phong bì để mở</p>
       <div class="btns rv"><button class="btn red" type="button" id="togb">Gửi lời chúc</button></div>
     </section>
 
@@ -803,10 +812,16 @@ html.editing .fairy,html.editing .fairyfx{display:none}
     </div>
     <div id="mapG" hidden>
       <div class="top"><span class="orn-slot"></span><h2 class="sh" data-e="t_mapg">Đường đến nhà gái</h2><p class="lead" data-e="mapg_lead">Thôn Tân Lạc, xã Bàu Cạn, tỉnh Gia Lai. Nhà ở ngay mặt đường Quốc lộ 19.</p></div>
-      <div class="mapbox"><div id="mpg"></div></div>
-      <div class="rec"><small>Chỉ đường</small><h3>Mở ứng dụng bản đồ để được dẫn đường từ chỗ bạn</h3><p>Ứng dụng tự dùng vị trí của bạn, không cần bật gì thêm trên thiệp.</p>
-        <div class="btns"><a class="btn red" id="gmapg" href="#" target="_blank" rel="noopener">Chỉ đường bằng Google Maps</a><a class="btn" id="amapg" href="#" target="_blank" rel="noopener" hidden>Mở bằng Bản đồ Apple</a></div></div>
-      <p class="hint" style="text-align:center;margin:16px 14px 0">Bản đồ © OpenStreetMap</p>
+      <div class="mapbox"><div id="mpg"></div><div class="mchip"><i id="mdotG"></i><span id="mchipG">Chưa bật vị trí</span></div></div>
+      <div class="rec">
+        <small id="rkG">Gợi ý cho bạn</small>
+        <h3 id="rtG">Bật vị trí để vẽ đường từ chỗ bạn tới nhà gái</h3>
+        <p id="rsG">Vị trí chỉ dùng trên máy bạn để vẽ đường, không lưu lại.</p>
+        <div class="btns"><button class="btn blue" type="button" id="locateG">Dùng vị trí của tôi</button><a class="btn red" id="gmapg" href="#" target="_blank" rel="noopener">Mở Google Maps</a><a class="btn" id="amapg" href="#" target="_blank" rel="noopener" hidden>Bản đồ Apple</a></div>
+        <p class="hint" id="mhintG"></p>
+      </div>
+      <ol class="st" id="stepsG"></ol>
+      <p class="hint" style="text-align:center;margin:16px 14px 0">Bản đồ © OpenStreetMap · tính đường OSRM</p>
     </div>
   </section>
 
@@ -1004,8 +1019,9 @@ const CFG={
   theme:'random',                         // 'random' = mỗi lần mở thiệp chọn ngẫu nhiên 1 trong 20 mẫu; hoặc đặt tên một mẫu, ví dụ 'songhy' (xem các mẫu: thêm ?mau=1 vào link)
   // Hộp mừng cưới: bank = mã BIN ngân hàng VietQR (Techcombank 970407, Vietcombank 970436, MB 970422, BIDV 970418…), bankName = tên hiển thị, acc = số tài khoản, holder = tên chủ tài khoản (viết hoa không dấu).
   // Hoặc đặt ảnh QR tải từ app ngân hàng vào thư mục anh/ và ghi qr:'anh/qr-chu-re.png'.
+  // ben = bên hiển thị: khách nhà trai chỉ thấy mã của chú rể, khách nhà gái chỉ thấy mã của cô dâu.
   // qrHy = mã QR chữ 囍 (cùng nội dung với mã VietQR thường bên dưới); khách bấm "Hiện mã thường" nếu app ngân hàng không quét được.
-  gifts:[{who:'Chú rể',name:'Phạm Văn Vương',bank:'970407',bankName:'Techcombank',acc:'283833888888',holder:'',qr:'',qrHy:'anh/qr-chu-re-hy.png'},{who:'Cô dâu',name:'Cao Thị Đan',bank:'970436',bankName:'Vietcombank',acc:'9388641758',holder:'',qr:'',qrHy:'anh/qr-co-dau-hy.png'}],
+  gifts:[{ben:'trai',who:'Chú rể',name:'Phạm Văn Vương',bank:'970407',bankName:'Techcombank',acc:'283833888888',holder:'',qr:'',qrHy:'anh/qr-chu-re-hy.png'},{ben:'gai',who:'Cô dâu',name:'Cao Thị Đan',bank:'970436',bankName:'Vietcombank',acc:'9388641758',holder:'',qr:'',qrHy:'anh/qr-co-dau-hy.png'}],
   giftNote:'Mung cuoi Vuong Dan',
   // Lời yêu thương trong hộp quà: mỗi lần mở chọn ngẫu nhiên một câu (ca dao, tục ngữ, câu nói xưa), bên dưới là lời cảm ơn của cô dâu chú rể (y) ký tên hai bạn.
   giftQuotes:[
@@ -1254,7 +1270,7 @@ function applyTheme(k){const t=THEMES[k];theme=k;const R=document.documentElemen
   for(const n in V)S(n,V[n]);
   R.dataset.theme=k;R.toggleAttribute('data-dark',!!t.dark);R.toggleAttribute('data-caps',!!t.caps);R.toggleAttribute('data-cardhy',!!t.cardHy);
   document.querySelector('meta[name=theme-color]').content=t.dark?t.ivory:t.red;
-  buildHero(t);orderNames();decorate(t);setupCover(t);pickPhotos(t);if(albumReady)buildAlbum(t);RED=t.red}
+  buildHero(t);orderNames();decorate(t);setupCover(t);if(typeof buildEnvelope==='function')buildEnvelope(t);pickPhotos(t);if(albumReady)buildAlbum(t);RED=t.red}
 let RED='#8e1830',albumReady=false;
 applyTheme(theme);
 function renderThemes(){let h='',n=0;for(const g of GROUPS){h+=`<div class="tg">${g}</div>`;for(const [k,t] of Object.entries(THEMES)){if(t.g!==g)continue;n++;
@@ -1286,10 +1302,10 @@ function renderEvents(){const S=SD(),E=(e,i,f)=>`data-e="${S.p}${i}_${f}" data-d
 function syncEvents(){const T=OV.text||{};[[CFG.events,EV0,'ev'],[CFG.gai.events,CFG0.gai.events,'evg']].forEach(([A,A0,P])=>A.forEach((e,i)=>{for(const f of ['title','time','place']){const v=T['e:'+P+i+'_'+f];e[f]=v!=null?v:A0[i][f]}}))}
 syncEvents();renderEvents();renderCal();
 // ---- đổi bên nhà trai / nhà gái
-function orderNames(){for(const [a,b] of [['groomShort','brideShort'],['groom','bride']])for(const g of $$(`[data-k="${a}"]`)){const p=g.parentElement;if(!p||p.closest('.duo,.gsig,.hhead'))continue;const br=[...p.children].find(c=>c.dataset&&c.dataset.k===b);if(!br)continue;
+function orderNames(){for(const [a,b] of [['groomShort','brideShort'],['groom','bride']])for(const g of $$(`[data-k="${a}"]`)){const p=g.parentElement;if(!p||p.closest('.duo,.hhead'))continue;const br=[...p.children].find(c=>c.dataset&&c.dataset.k===b);if(!br)continue;
   const gFirst=!!(g.compareDocumentPosition(br)&Node.DOCUMENT_POSITION_FOLLOWING);if(gFirst!==(side!=='gai')){const t=document.createElement('i');p.replaceChild(t,g);p.replaceChild(g,br);p.replaceChild(br,t)}}}
 function setSide(v,o){o=o||{};if(editing&&dirty&&v!==side){toast('Bấm Lưu trước khi đổi sang bên kia nhé.');return}side=v==='gai'?'gai':'trai';document.documentElement.dataset.ben=side;if(o.save!==false){try{localStorage.setItem('thiep_ben',side)}catch(_){}}
-  orderNames();applyText();renderEvents();renderCal();target=new Date(SD().iso).getTime();tick();
+  orderNames();applyText();renderEvents();renderCal();buildEnvelope(THEMES[theme]);renderGifts();target=new Date(SD().iso).getTime();tick();
   $$('.bseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ben===side)));
   const H2=SD().home;$('gm2').href=`https://www.google.com/maps/dir/?api=1&destination=${H2[0]},${H2[1]}&travelmode=driving`;
   // Tiêu đề trang chỉ ghi ngày khi đã biết bên (khách đã chọn, hoặc link ?ben=), vì hai bên khác ngày.
@@ -1354,7 +1370,7 @@ function burst(cv,from,count){if(reduce)return;const t=THEMES[theme],r=(from||$(
     e.style.cssText=`width:${s}px;height:${s}px;font-size:${s}px;--x0:${cx-s/2}px;--y0:${cy-s/2}px;--x1:${cx-s/2+Math.cos(a)*d}px;--y1:${cy-s/2+Math.sin(a)*d-90}px;--r:${Math.random()*360-180}deg;animation-delay:${Math.random()*.14}s`;
     e.innerHTML=DEC.particle(t.part,t.partC[i%t.partC.length]);e.addEventListener('animationend',()=>e.remove());cv.appendChild(e)}}
 function openCard(from){const cv=$('cover');if(!cv||cv.classList.contains('opening'))return;cv.classList.add('opening');if(!musicOn){musicOn=true;startMusic()}burst(cv,from&&from.nodeType?from:undefined);
-  const enter=()=>{heroGo();watchRv(views.home);hiI=-1;nextHero();railShow(cur==='home');navI=-1;navUpdate();flyStart();window.fairyStart&&fairyStart();let gm=null;try{gm=sessionStorage.getItem('thiep_map');sessionStorage.removeItem('thiep_map')}catch(_){}if(gm){show('map');setTimeout(()=>{initMap();start()},700)}};setTimeout(()=>{cv.classList.add('fade');showReveal(enter)},reduce?0:1100);setTimeout(()=>cv.remove(),reduce?60:2300)}
+  const enter=()=>{heroGo();watchRv(views.home);hiI=-1;nextHero();railShow(cur==='home');navI=-1;navUpdate();flyStart();window.fairyStart&&fairyStart();let gm=null;try{gm=sessionStorage.getItem('thiep_map');sessionStorage.removeItem('thiep_map')}catch(_){}if(gm){show('map');setTimeout(()=>{if(side==='gai'){initMapG();startG()}else{initMap();start()}},700)}};setTimeout(()=>{cv.classList.add('fade');showReveal(enter)},reduce?0:1100);setTimeout(()=>cv.remove(),reduce?60:2300)}
 // Tấm thiệp tóm tắt: tên lễ, ngày, giờ, địa điểm của đúng bên khách đã chọn, hiện vài giây rồi mờ dần vào thiệp.
 function showReveal(done){const R=$('reveal'),C=$('rvc'),g=side==='gai',S=SD(),t=THEMES[theme],tx=k=>{const e=document.querySelector(`#v-home [data-e="${k}"]`);return e?e.textContent.trim():''};
   const main=S.ev.find(e=>e.main)||S.ev[S.ev.length-1],[y,m,d]=main.d.split('-'),multi=new Set(S.ev.map(e=>e.d)).size>1;
@@ -1424,14 +1440,27 @@ function flyStart(){if(flyT||reduce)return;flyT=setInterval(()=>{const f=$('fly'
 $('fly').addEventListener('click',()=>{$('fly').classList.remove('on');$('s-gb').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 /* ======================= HỘP MỪNG CƯỚI ======================= */
-$('gift').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
- <ellipse cx="100" cy="186" rx="74" ry="8" fill="#0002"/>
- <g class="body"><rect x="32" y="84" width="136" height="98" rx="8" style="fill:var(--red)"/><rect x="32" y="84" width="136" height="98" rx="8" fill="url(#gsh)"/><rect x="90" y="84" width="20" height="98" style="fill:var(--gold2)"/></g>
- <g class="lid"><rect x="24" y="62" width="152" height="30" rx="7" style="fill:var(--red)"/><rect x="24" y="62" width="152" height="30" rx="7" fill="url(#gsh)"/><rect x="24" y="84" width="152" height="8" fill="#0002"/><rect x="88" y="62" width="24" height="30" style="fill:var(--gold2)"/>
-  <path d="M100 62C86 34 58 34 62 50C65 62 86 64 100 62Z" style="fill:var(--gold2)"/><path d="M100 62C114 34 142 34 138 50C135 62 114 64 100 62Z" style="fill:var(--gold2)"/><path d="M100 62C84 56 74 52 70 50M100 62C116 56 126 52 130 50" style="stroke:var(--gold);fill:none" stroke-width="1.5"/><circle cx="100" cy="61" r="7" style="fill:var(--gold)"/></g></svg>`;
+// Phong bì mừng cưới: màu nền, dấu niêm và hoa văn góc lấy theo mẫu thiệp đang dùng.
+function buildEnvelope(t){const g=$('gift');if(!g||!t)return;const nm=side==='gai'?CFG.brideShort+' ♥ '+CFG.groomShort:CFG.groomShort+' ♥ '+CFG.brideShort,
+  F="M20 82Q20 70 32 70H228Q240 70 240 82L138 155Q130 161 122 155Z",P="M20 78L130 160L240 78V188Q240 200 228 200H32Q20 200 20 188Z";
+  g.innerHTML=`<svg viewBox="0 0 260 220" aria-hidden="true"><defs><linearGradient id="evsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+   <ellipse cx="130" cy="210" rx="102" ry="8" fill="#0002"/>
+   <rect x="20" y="70" width="220" height="130" rx="12" style="fill:color-mix(in srgb,var(--bbg) 68%,#000)"/>
+   <path class="eflapo" d="M20 82Q20 70 32 70H228Q240 70 240 82L130 14Z" style="fill:color-mix(in srgb,var(--bbg) 80%,#000)"/>
+   <g class="ecard"><g class="epeek"><rect x="44" y="56" width="172" height="128" rx="8" style="fill:var(--paper);stroke:var(--gold)" stroke-width="1.5"/><rect x="52" y="64" width="156" height="112" rx="5" fill="none" style="stroke:var(--gold)" stroke-width=".8" opacity=".7"/>
+     <text x="130" y="86" text-anchor="middle" style="fill:var(--gold);font:600 9px var(--sans);letter-spacing:3px">THIỆP MỪNG</text>
+     <text x="130" y="122" text-anchor="middle" style="fill:var(--head);font-family:var(--f-name);font-style:var(--f-style);font-size:31px">Mừng cưới</text>
+     <text x="130" y="143" text-anchor="middle" style="fill:var(--ink);font:500 11.5px var(--f-head)">${esc(nm)}</text></g></g>
+   <path d="${P}" style="fill:var(--bbg)"/><path d="${P}" fill="url(#evsh)"/>
+   <path d="M22 80L130 161L238 80" fill="none" style="stroke:var(--gold)" stroke-width="1.4" opacity=".85"/>
+   <text x="130" y="189" text-anchor="middle" style="fill:var(--gold2);font:600 8.5px var(--sans);letter-spacing:2.4px">TỪ NƠI XA · GỬI YÊU THƯƠNG</text>
+   <g class="eflap"><path d="${F}" style="fill:color-mix(in srgb,var(--bbg) 86%,#000)"/><path d="${F}" fill="url(#evsh)"/><path d="M24 80L123 152Q130 157 137 152L236 80" fill="none" style="stroke:var(--gold)" stroke-width="1.3" opacity=".9"/></g>
+  </svg><span class="eseal">${sealGlyph(t)}</span><span class="efl tl">${DEC.corner(t.flora,t.flC,83)}</span><span class="efl br">${DEC.corner(t.flora,t.flC,89)}</span>`}
+buildEnvelope(THEMES[theme]);
 const giftCard=g=>{const has=!!(g.qr||(g.bank&&g.acc)),src=g.qr?U(g.qr):has?`https://img.vietqr.io/image/${encodeURIComponent(g.bank)}-${encodeURIComponent(g.acc)}-qr_only.png?addInfo=${encodeURIComponent(CFG.giftNote)}&accountName=${encodeURIComponent(g.holder||'')}`:'',hy=g.qrHy?U(g.qrHy):'';
   return`<div class="gcard"><h3>Gửi tới ${esc(g.who.toLowerCase())}</h3><div class="gn2">${esc(g.name)}</div><div class="gqr${has?'':' wait'}">${has?`<img alt="Mã QR gửi tới ${esc(g.who.toLowerCase())}" src="${hy||src}" data-std="${src}" data-hy="${hy}" onerror="if(this.src!==this.dataset.std)this.src=this.dataset.std">`:'Thông tin đang được cập nhật'}</div>${has&&hy?'<button class="qrsw" type="button" data-qrsw>Không quét được? Hiện mã thường</button>':''}${g.acc?`<div class="bk">${esc(g.bankName||g.bank)}${g.holder?' · '+esc(g.holder):''}</div><div class="ac">${esc(g.acc)}</div><button class="btn sm" type="button" data-copy="${esc(g.acc)}">Sao chép số tài khoản</button>`:''}</div>`};
-$('gifts').innerHTML=CFG.gifts.map(giftCard).join('');
+function renderGifts(){const G=CFG.gifts.filter(g=>!g.ben||g.ben===side);$('gifts').innerHTML=(G.length?G:CFG.gifts).map(giftCard).join('');$('gifts').classList.toggle('one',G.length===1)}
+renderGifts();
 $('gifts').addEventListener('click',e=>{const b=e.target.closest('[data-qrsw]');if(!b)return;const im=b.parentElement.querySelector('.gqr img');if(!im)return;const toStd=im.getAttribute('src')!==im.dataset.std;im.src=toStd?im.dataset.std:im.dataset.hy;b.textContent=toStd?'Hiện lại mã chữ 囍':'Không quét được? Hiện mã thường'});
 // hộp thoại dùng chung (nội dung cuộn bên trong, hoa văn cố định ở góc khung)
 $$('.mcard').forEach(c=>{const b=document.createElement('div');b.className='mbody';[...c.children].filter(x=>!x.matches('.mfl,.mx')).forEach(x=>b.appendChild(x));c.appendChild(b)});
@@ -1446,7 +1475,7 @@ function showQuote(anim){const Q=CFG.giftQuotes||[];if(!Q.length){$('gq').hidden
   if(anim&&!reduce){$('gq').classList.add('sw');$('gqy').classList.add('sw');setTimeout(()=>{put();$('gq').classList.remove('sw');$('gqy').classList.remove('sw')},420)}else put();$('gqn').hidden=Q.length<2}
 $('gqn').addEventListener('click',()=>showQuote(true));
 $('gift').addEventListener('click',()=>{const w=$('giftw');if(w.classList.contains('open'))return;w.classList.add('open');burst(document.body,$('gift'),30);$('gseal').innerHTML=sealGlyph(THEMES[theme]);showQuote(false);$('giftm').querySelector('.mbody').scrollTop=0;
-  setTimeout(()=>{mdl('giftm',true);setTimeout(()=>burst(document.body,$('gseal'),22),450)},reduce?0:800)});
+  setTimeout(()=>{mdl('giftm',true);setTimeout(()=>burst(document.body,$('gseal'),22),450)},reduce?0:1500)});
 $('gm2gb').addEventListener('click',()=>{mdl('giftm',false);setTimeout(()=>{$('s-gb').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('gbloi').focus({preventScroll:true}),700)},300)});
 $('gifts').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Đã sao chép'}catch(_){b.textContent=b.dataset.copy}setTimeout(()=>b.textContent='Sao chép số tài khoản',2200)});
 $('togb').addEventListener('click',()=>{$('s-gb').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('gbloi').focus({preventScroll:true}),700)});
@@ -1465,7 +1494,7 @@ $('rminus').addEventListener('click',()=>{rvN=Math.max(1,rvN-1);$('rn').textCont
 $('rsvpb').addEventListener('click',e=>{if(editing)return;$('rsvpm').querySelector('.mbody').scrollTop=0;renderRsvpOpts();if(!$('rten').value&&to)$('rten').value=to;$('rsvpf').hidden=false;$('rdone').hidden=true;$('rstat').textContent='';rvCheck();mdl('rsvpm',true);setTimeout(()=>{if(!$('rten').value)$('rten').focus({preventScroll:true})},500)});
 $('rform').addEventListener('submit',async e=>{e.preventDefault();const ten=$('rten').value.trim(),st=$('rstat'),btn=$('rsend');if(!ten){st.textContent='Bạn nhập tên giúp chúng mình nhé.';$('rten').focus();return}if(!rvDay){st.textContent='Bạn chọn ngày tham dự nhé.';return}
   const done=()=>{const no=rvDay==='khong',d=$('rdone'),D2=rvDays(),lbl=rvDay==='ca2'?'cả hai ngày '+D2.map(x=>dm(x.d)).join(' và '):'ngày '+dm((D2.find(x=>x.k===rvDay)||D2[0]).d);
-    d.innerHTML=`<div class="big">${no?'♡':'✓'}</div><h3 class="mt1"></h3><p></p><div class="btns" style="margin-top:14px">${no?'<button class="btn red" type="button" data-act="gift">Mở hộp quà yêu thương</button>':''}<button class="btn${no?'':' red'}" type="button" data-act="gb">Gửi lời chúc</button></div>`;
+    d.innerHTML=`<div class="big">${no?'♡':'✓'}</div><h3 class="mt1"></h3><p></p><div class="btns" style="margin-top:14px">${no?'<button class="btn red" type="button" data-act="gift">Mở phong bì yêu thương</button>':''}<button class="btn${no?'':' red'}" type="button" data-act="gb">Gửi lời chúc</button></div>`;
     d.querySelector('h3').textContent='Cảm ơn '+ten+'!';d.querySelector('p').textContent=no?'Cảm ơn bạn đã báo cho chúng mình. Dù ở xa, tấm lòng và lời chúc của bạn luôn được trân trọng.':`Chúng mình đã nhận được xác nhận ${lbl}, ${rvN} người. Hẹn gặp bạn trong ngày vui nhé!`;
     $('rsvpf').hidden=true;d.hidden=false;burst(document.body,d.querySelector('.big'),no?18:34);$('rsvpb').textContent='Đã xác nhận · gửi lại'};
   if($('rweb').value){done();return}
@@ -1711,7 +1740,7 @@ const RC=()=>THEMES[theme].dark?'#c0392b':RED;
 function setRec(k,t,s){$('rk').textContent=k;$('rt').textContent=t;$('rs').textContent=s}
 function chip(t,live){$('mchip').textContent=t;$('mdot').classList.toggle('live',!!live)}
 const HOME={t:'Đến nhà trai',c:'home',d:'Gọi cho gia đình nếu cần người ra đón ở đầu ngõ.'};
-function steps(arr){$('steps').innerHTML=arr.map((s,i)=>`<li class="${s.c||''}"><div class="n">${s.c==='home'?'★':i+1}</div><div><b></b><span></span></div><em></em></li>`).join('');$$('#steps li').forEach((li,i)=>{li.querySelector('b').textContent=arr[i].t;li.querySelector('span').textContent=arr[i].d||'';li.querySelector('em').textContent=arr[i].m||''})}
+function steps(arr,id){const el=$(id||'steps');el.innerHTML=arr.map((s,i)=>`<li class="${s.c||''}"><div class="n">${s.c==='home'?'★':i+1}</div><div><b></b><span></span></div><em></em></li>`).join('');$$('li',el).forEach((li,i)=>{li.querySelector('b').textContent=arr[i].t;li.querySelector('span').textContent=arr[i].d||'';li.querySelector('em').textContent=arr[i].m||''})}
 const gurl=via=>`https://www.google.com/maps/dir/?api=1&destination=${H[0]},${H[1]}${via.length?'&waypoints='+via.map(p=>p[0]+','+p[1]).join('%7C'):''}&travelmode=driving`;
 const setG=via=>$('gmaps').href=gurl(via);
 function armSteps(a,m){return[{t:a.s1,d:a.d1+' Google Maps sẽ dẫn bạn tới đây.',m,c:'go'},{t:a.s2,d:a.e==='G'?'Vào ngõ 7, Đường Nhà Thờ, đi thẳng đến đầu ngõ 6.':'Đi thẳng lên đến đầu ngõ 6.',m:a.e==='G'?'140 m':'250 m'},{t:a.e==='G'?'Rẽ phải vào ngõ 6':'Rẽ trái vào ngõ 6',d:'Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.',m:'80 m'},HOME]}
@@ -1767,15 +1796,51 @@ function locGuide(){const host=location.host;let dev,st,note='';
     st=saf?[`Trên thanh menu chọn <b>Safari</b> → <b>Cài đặt</b> → <b>Trang web</b> → <b>Vị trí</b>, đặt ${host} thành <b>Cho phép</b>.`,'Mở <b>Cài đặt hệ thống</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>: bật cho Safari.','Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.']
       :[`Bấm biểu tượng <b>ổ khoá</b> (hoặc biểu tượng cài đặt) bên trái thanh địa chỉ → <b>Vị trí</b> → <b>Cho phép</b>.`,mac?'Nếu vẫn không được: <b>Cài đặt hệ thống</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>, bật cho trình duyệt.':'Nếu vẫn không được: <b>Cài đặt Windows</b> → <b>Quyền riêng tư và bảo mật</b> → <b>Vị trí</b>, bật Dịch vụ vị trí và cho phép ứng dụng máy tính dùng vị trí.','Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.'];
     note='Máy tính bàn thường định vị kém chính xác hơn điện thoại; nếu đường vẽ lệch, bạn dùng nút Mở Google Maps.'}
-  $('locdev').textContent=dev;$('locsteps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('locnote').textContent=note;{const g=$('gmaps').getAttribute('href');$('locgm').href=(g&&g!=='#')?g:gurl([D.corner,D.ngo6])}const am=$('locam');am.href=`https://maps.apple.com/?daddr=${H[0]},${H[1]}&dirflg=d`;am.hidden=!(IOS||/Macintosh/.test(UA))||!!INAPP;mdl('locm',true)}
+  $('locdev').textContent=dev;$('locsteps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('locnote').textContent=note;{const g=$('gmaps').getAttribute('href');$('locgm').href=side==='gai'?`https://www.google.com/maps/dir/?api=1&destination=${CFG.gai.home[0]},${CFG.gai.home[1]}&travelmode=driving`:(g&&g!=='#')?g:gurl([D.corner,D.ngo6])}const am=$('locam'),HH=side==='gai'?CFG.gai.home:H;am.href=`https://maps.apple.com/?daddr=${HH[0]},${HH[1]}&dirflg=d`;am.hidden=!(IOS||/Macintosh/.test(UA))||!!INAPP;mdl('locm',true)}
 $('locreload').addEventListener('click',()=>{try{sessionStorage.setItem('thiep_map','1')}catch(_){}location.reload()});
 // ---- bản đồ nhà gái (đơn giản: ghim vị trí + mở ứng dụng bản đồ)
 let mapGo=null;
 function initMapG(){const H2=CFG.gai.home;$('gmapg').href=`https://www.google.com/maps/dir/?api=1&destination=${H2[0]},${H2[1]}&travelmode=driving`;const am=$('amapg');am.href=`https://maps.apple.com/?daddr=${H2[0]},${H2[1]}&dirflg=d`;am.hidden=!(IOS||/Macintosh/.test(UA))||!!INAPP;
   if(mapGo){setTimeout(()=>mapGo.invalidateSize(),60);return}if(!window.L)return;
   mapGo=L.map('mpg',{zoomControl:false}).setView([H2[0],H2[1]],16);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapGo);L.control.zoom({position:'bottomright'}).addTo(mapGo);
-  L.marker([H2[0],H2[1]],{icon:L.divIcon({className:'',html:'<div class="pin home">囍</div>',iconSize:[36,36],iconAnchor:[18,18]}),zIndexOffset:900}).addTo(mapGo).bindTooltip('<b>Nhà gái</b>',{permanent:true,direction:'left',offset:[-16,0],className:'lbl keep'})}
+  L.marker([H2[0],H2[1]],{icon:L.divIcon({className:'',html:'<div class="pin home">囍</div>',iconSize:[36,36],iconAnchor:[18,18]}),zIndexOffset:900}).addTo(mapGo).bindTooltip('<b>Nhà gái</b>',{permanent:true,direction:'left',offset:[-16,0],className:'lbl keep'});
+  layerG=L.layerGroup().addTo(mapGo);stepsG0();geoState().then(s=>{if(s==='granted')startG()})}
 function mapSync(){const g=side==='gai';$('mapT').hidden=g;$('mapG').hidden=!g;if(cur==='map'){if(g)initMapG();else initMap()}}
+// ---- dẫn đường tới nhà gái từ vị trí hiện tại (OSRM, các bước rẽ bằng tiếng Việt)
+let layerG=null,meG=null,meAccG=null,watchG=null,lastRG=null,lastTG=0,busyG=false,followG=true;
+const HOMEG={t:'Đến nhà gái',c:'home',d:'Nhà ở ngay mặt đường Quốc lộ 19, thôn Tân Lạc. Gọi cho gia đình nếu cần người ra đón.'};
+function chipG(t,live){$('mchipG').textContent=t;$('mdotG').classList.toggle('live',!!live)}
+function setRecG(k,t,s){$('rkG').textContent=k;$('rtG').textContent=t;$('rsG').textContent=s}
+function stepsG0(){steps([{t:'Bật vị trí để xem từng bước rẽ',d:'Hoặc bấm Mở Google Maps để ứng dụng dẫn đường.',c:'go'},HOMEG],'stepsG')}
+const MOD={left:'Rẽ trái','right':'Rẽ phải','slight left':'Chếch sang trái','slight right':'Chếch sang phải','sharp left':'Rẽ gắt sang trái','sharp right':'Rẽ gắt sang phải',straight:'Đi thẳng',uturn:'Quay đầu'};
+function viStep(st){const m=st.maneuver||{},road=st.name||st.ref||'',on=road?' vào '+road:'',ty=m.type,md=m.modifier;
+  if(ty==='depart')return'Xuất phát'+(road?' theo '+road:'');
+  if(ty==='roundabout'||ty==='rotary'||ty==='roundabout turn')return'Vào vòng xuyến, ra ở lối thứ '+(m.exit||1)+(road?' về '+road:'');
+  if(ty==='fork')return(md&&md.includes('left')?'Đi theo nhánh trái':'Đi theo nhánh phải')+on;
+  if(ty==='merge')return'Nhập làn'+on;
+  if(ty==='on ramp')return'Lên đường dẫn'+on;if(ty==='off ramp')return'Ra khỏi đường'+(road?' về '+road:'');
+  if(ty==='new name'||ty==='continue'||(ty==='turn'&&md==='straight'))return'Đi tiếp'+(road?' theo '+road:'');
+  return(MOD[md]||'Đi tiếp')+on}
+async function decideG(p,acc){const H2=CFG.gai.home,dh=dist(p,H2);
+  if(dh<40){layerG.clearLayers();setRecG('Bạn đã tới nơi','Bạn đang ở ngay nhà gái','Chào mừng bạn!');chipG('Đã tới nhà gái',true);steps([HOMEG],'stepsG');return}
+  if(busyG||(lastRG&&dist(lastRG,p)<150&&Date.now()-lastTG<120000))return;busyG=true;lastRG=p;lastTG=Date.now();chipG('Đang tính đường…',true);
+  let r=null;try{r=(await getJSON(`${OSRM}/route/v1/driving/${p[1]},${p[0]};${H2[1]},${H2[0]}?overview=full&geometries=geojson&steps=true`)).routes[0]}catch(_){}
+  busyG=false;layerG.clearLayers();const dir=DIRS[Math.round(bearing(H2,p)/45)%8];
+  if(!r){L.polyline([ll(p),ll(H2)],{color:'#1a73e8',weight:4,opacity:.7,dashArray:'2 8'}).addTo(layerG);setRecG('Gợi ý từ chỗ bạn','Chưa tính được đường lúc này',`Bạn ở phía ${dir}, cách nhà gái khoảng ${km(dh)} đường chim bay. Bấm Mở Google Maps để được dẫn đường.`);chipG(`Cách nhà ~${km(dh)}`,true);$('mhintG').textContent='Mạng chập chờn nên chưa tính được đường, trang sẽ thử lại khi bạn di chuyển.';lastRG=null;return}
+  L.polyline(r.geometry.coordinates.map(c=>L.latLng(c[1],c[0])),{color:'#1a73e8',weight:6,opacity:.9}).addTo(layerG);
+  const ss=r.legs[0].steps.filter(x=>x.maneuver.type!=='arrive'),items=ss.map(x=>({t:viStep(x),d:'',m:x.distance>=20?km(x.distance):''}));items[0].c='go';
+  let list=items;if(items.length>9)list=items.slice(0,3).concat([{t:'Đi tiếp theo đường chính',d:`Khoảng ${km(ss.slice(3,-5).reduce((a,x)=>a+x.distance,0))}. Mở Google Maps để được nhắc từng ngã rẽ.`,m:''}],items.slice(-5));
+  steps(list.concat([HOMEG]),'stepsG');
+  const main=ss.slice().sort((a,b)=>b.distance-a.distance).find(x=>x.name||x.ref);
+  setRecG('Gợi ý từ chỗ bạn',main?'Đi theo '+(main.name||main.ref)+' tới nhà gái':'Đường từ chỗ bạn tới nhà gái',`Còn khoảng ${km(r.distance)} · ${mins(r.duration)} đi xe`);chipG(`Cách nhà ${km(r.distance)} · ${mins(r.duration)}`,true);
+  $('mhintG').textContent='Bạn ở phía '+dir+' của nhà gái. Đường được tính lại khi bạn đi thêm khoảng 150 m.';
+  if(followG){const b=L.latLngBounds([ll(p),ll(H2)]);r.geometry.coordinates.forEach(c=>b.extend([c[1],c[0]]));mapGo.fitBounds(b.pad(.12),{maxZoom:17});followG=false}}
+function onPosG(pos){const p=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;
+  if(!meG){meG=L.marker(ll(p),{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1000}).addTo(mapGo);meAccG=L.circle(ll(p),{radius:acc,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(mapGo)}else{meG.setLatLng(ll(p));meAccG.setLatLng(ll(p)).setRadius(acc)}
+  $('locateG').textContent='Đang theo dõi vị trí';decideG(p,acc)}
+function onErrG(e){$('mhintG').textContent=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép lại, hoặc bấm Mở Google Maps.':'Chưa lấy được vị trí. Thử lại sau ít giây.';chipG(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí');$('locateG').textContent=e.code===1?'Bật lại vị trí':'Thử lại';if(e.code===1&&cur==='map')locGuide()}
+function startG(){if(!navigator.geolocation){$('mhintG').textContent='Trình duyệt không hỗ trợ định vị.';return}if(!mapGo)initMapG();followG=true;lastRG=null;chipG('Đang lấy vị trí…',true);if(watchG!=null)navigator.geolocation.clearWatch(watchG);watchG=navigator.geolocation.watchPosition(onPosG,onErrG,{enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
+$('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.geolocation){locGuide();return}const st=await geoState();if(st==='denied'){locGuide();return}startG()});
 /* ======================= THƯ CÓ CÁNH mời xác nhận tham dự =======================
    Bình thường đậu nhỏ ở góc trên bên trái (đối xứng nút nhạc, xa vùng ngón tay vuốt). Cứ ~20–28 giây bay ra
    phần trên-giữa màn hình, hiện một câu ngắn vài giây rồi bay về góc. Khách đang vuốt thì không bay ra, đang bay
@@ -1819,7 +1884,7 @@ setSide(side,{save:false,init:true});
 
 $('loccopy').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('loccopy').textContent='Đã sao chép link'}catch(_){$('loccopy').textContent=u}});
 let geoPerm=null;
-async function geoState(){try{if(!navigator.permissions||!navigator.permissions.query)return'unknown';if(!geoPerm){geoPerm=await navigator.permissions.query({name:'geolocation'});geoPerm.onchange=()=>{if(geoPerm.state==='granted'){if($('locm').classList.contains('open'))mdl('locm',false);start()}}}return geoPerm.state}catch(_){return'unknown'}}
+async function geoState(){try{if(!navigator.permissions||!navigator.permissions.query)return'unknown';if(!geoPerm){geoPerm=await navigator.permissions.query({name:'geolocation'});geoPerm.onchange=()=>{if(geoPerm.state==='granted'){if($('locm').classList.contains('open'))mdl('locm',false);side==='gai'?startG():start()}}}return geoPerm.state}catch(_){return'unknown'}}
 function onErr(e){$('mhint').textContent=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn một cách đi từ cây xăng bên dưới.':'Chưa lấy được vị trí. Thử lại sau ít giây.';chip(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí');$('locate').textContent=e.code===1?'Bật lại vị trí':'Thử lại';if(e.code===1&&cur==='map')locGuide()}
 function start(){if(!navigator.geolocation){$('mhint').textContent='Trình duyệt không hỗ trợ định vị.';return}fixMode=false;follow=true;lastRoute=null;$$('[data-fix]').forEach(b=>b.setAttribute('aria-pressed','false'));chip('Đang lấy vị trí…',true);if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
 $('locate').addEventListener('click',async()=>{initMap();if(INAPP&&!navigator.geolocation){locGuide();return}const st=await geoState();if(st==='denied'){locGuide();return}start()});
