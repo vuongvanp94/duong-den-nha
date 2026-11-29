@@ -498,6 +498,22 @@ html.editing .atools{display:flex}
 .rsvpb::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,#fff0,#fff6,#fff0);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite;pointer-events:none}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
 .rhint{font-size:13px;color:var(--mute);margin:10px auto 0;max-width:30ch}
+.gq{margin:8px auto 6px;max-width:32ch;padding:18px 16px 12px;position:relative;transition:opacity .45s ease,filter .45s ease,transform .45s ease}
+.gq.sw{opacity:0;filter:blur(6px);transform:translateY(8px)}
+.gq::before,.gq::after{position:absolute;font:700 64px/1 Georgia,serif;color:color-mix(in srgb,var(--gold) 55%,transparent);pointer-events:none}
+.gq::before{content:"\201C";left:-6px;top:-6px}.gq::after{content:"\201D";right:-6px;bottom:-30px}
+.gq blockquote{margin:0;font:italic 500 19px/1.55 var(--f-head);color:var(--head);text-wrap:balance}
+.gq figcaption{margin-top:8px;font:600 11.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.gq figcaption:empty{display:none}
+.gorn{color:color-mix(in srgb,var(--gold) 70%,transparent);font-size:10px;letter-spacing:.6em;margin:2px 0 6px;padding-left:.6em}
+.gme{margin:0 auto;max-width:31ch;padding:12px 16px 4px;border-radius:16px;background:color-mix(in srgb,var(--gold2) 16%,transparent)}
+.gqy{margin:0;font:italic 400 15.5px/1.65 var(--f-head);color:var(--ink);transition:opacity .45s ease}
+.gqy::before{content:"\201C"}.gqy::after{content:"\201D"}
+.gqy.sw{opacity:0}
+.gsig{margin:6px 0 4px;font-family:var(--f-name);font-style:var(--f-style);font-weight:var(--f-w);font-size:calc(24px*var(--f-k));line-height:1.2;color:var(--head)}
+[data-caps] .gsig{font-size:calc(15px*var(--f-k));text-transform:uppercase;letter-spacing:.06em}
+.gqn{border:0;background:none;color:var(--mute);font-size:12.5px;padding:6px 10px;border-radius:999px;margin:2px auto 6px;display:block}
+.gqn:hover{color:var(--head)}
 /* hộp quà yêu thương */
 .gm{background:radial-gradient(120% 60% at 50% 0,color-mix(in srgb,var(--gold2) 30%,transparent),transparent 70%),var(--page-bg)}
 .gseal{width:62px;height:62px;margin:0 auto 4px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,var(--seal-bg) 55%,#fff),var(--seal-bg) 58%,color-mix(in srgb,var(--seal-bg) 65%,#000));color:var(--seal-ink);box-shadow:0 8px 18px #0004,inset 0 -3px 7px #0004;font:700 26px/1 serif}
@@ -751,11 +767,12 @@ html.editing .atools{display:flex}
     <div class="gseal" id="gseal"></div>
     <h3 class="mt1" id="gmt" data-e="gm_t">Gửi trao yêu thương</h3>
     <svg class="mdiv" viewBox="0 0 150 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 8h56M94 8h56"/><path d="M75 2c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6Z"/><circle cx="75" cy="8" r="1.8" fill="currentColor"/></svg>
-    <p class="gpo" data-e="gm_1">Dẫu cách xa muôn dặm, tấm lòng vẫn luôn gần bên.</p>
-    <p class="gpo" data-e="gm_2">Cảm ơn bạn đã dõi theo và dành cho chúng mình những lời chúc phúc tốt đẹp nhất.</p>
-    <p class="gpo" data-e="gm_3">Nếu chưa thể về chung vui, xin được đón nhận tấm lòng của bạn qua chiếc hộp nhỏ này.</p>
+    <figure class="gq" id="gq" aria-live="polite"><blockquote id="gqq"></blockquote><figcaption id="gqs"></figcaption></figure>
+    <div class="gorn" aria-hidden="true">✦ ✦ ✦</div>
+    <figure class="gme"><blockquote class="gqy" id="gqy"></blockquote><figcaption class="gsig">— <span data-k="groomShort"></span> &amp; <span data-k="brideShort"></span></figcaption></figure>
+    <button class="gqn" type="button" id="gqn">↻ Một lời yêu thương khác</button>
     <div class="gifts" id="gifts"></div>
-    <p class="gend" data-e="gm_end">Mỗi tấm lòng gửi về đều là một phần hạnh phúc của chúng mình. Trân trọng cảm ơn bạn!</p>
+    <p class="gend" data-e="gm_end">Trân trọng cảm ơn tấm lòng của bạn ♥</p>
     <div class="btns" style="margin-top:12px"><button class="btn red" type="button" id="gm2gb">Gửi lời chúc</button></div>
   </div>
 </div>
@@ -808,6 +825,23 @@ const CFG={
   // Hoặc đặt ảnh QR tải từ app ngân hàng vào thư mục anh/ và ghi qr:'anh/qr-chu-re.png'.
   gifts:[{who:'Chú rể',name:'Phạm Văn Vương',bank:'970407',bankName:'Techcombank',acc:'283833888888',holder:'',qr:''},{who:'Cô dâu',name:'Cao Thị Đan',bank:'970436',bankName:'Vietcombank',acc:'9388641758',holder:'',qr:''}],
   giftNote:'Mung cuoi Vuong Dan',
+  // Lời yêu thương trong hộp quà: mỗi lần mở chọn ngẫu nhiên một câu (ca dao, tục ngữ, câu nói xưa), bên dưới là lời cảm ơn của cô dâu chú rể (y) ký tên hai bạn.
+  giftQuotes:[
+    {q:'Thương nhau mấy núi cũng trèo, mấy sông cũng lội, mấy đèo cũng qua.',s:'Ca dao',y:'Đường xa mấy cũng chẳng ngăn được tấm lòng bạn gửi về. Chúng mình trân trọng biết bao.'},
+    {q:'Của cho không bằng cách cho.',s:'Tục ngữ',y:'Điều làm chúng mình xúc động nhất chẳng phải món quà, mà là tấm lòng bạn dành cho chúng mình. Cảm ơn bạn thật nhiều.'},
+    {q:'Lời chào cao hơn mâm cỗ.',s:'Tục ngữ',y:'Một lời chúc từ phương xa của bạn đã quý hơn mọi điều. Cảm ơn bạn đã nhớ đến ngày vui này.'},
+    {q:'Hữu duyên thiên lý năng tương ngộ.',s:'Câu nói xưa',y:'Có duyên thì ngàn dặm vẫn gặp nhau. Dẫu xa xôi, tình thân giữa chúng ta vẫn vẹn nguyên. Cảm ơn bạn đã luôn nhớ đến chúng mình.'},
+    {q:'Ăn quả nhớ kẻ trồng cây.',s:'Tục ngữ',y:'Chúng mình sẽ luôn ghi nhớ tình cảm và sự quan tâm bạn dành cho gia đình mình.'},
+    {q:'Thương nhau củ ấu cũng tròn.',s:'Tục ngữ',y:'Đã thương nhau thì điều gì cũng trọn vẹn. Tấm lòng của bạn khiến ngày vui của chúng mình thêm tròn đầy. Cảm ơn bạn!'},
+    {q:'Quý hồ tinh, bất quý hồ đa.',s:'Câu nói xưa',y:'Quý ở tấm lòng, chẳng ở nhiều hay ít. Mỗi yêu thương bạn gửi đều là món quà vô giá.'},
+    {q:'Bạn bè là nghĩa tương tri, sao cho sau trước một bề mới nên.',s:'Ca dao',y:'Cảm ơn bạn đã trước sau như một, luôn dõi theo và chúc phúc cho chúng mình.'},
+    {q:'Cây có cội, nước có nguồn.',s:'Tục ngữ',y:'Hạnh phúc hôm nay có được là nhờ những người thương như bạn luôn ở bên. Cảm ơn bạn từ tận đáy lòng.'},
+    {q:'Bầu ơi thương lấy bí cùng, tuy rằng khác giống nhưng chung một giàn.',s:'Ca dao',y:'Dù mỗi người một phương, chúng ta vẫn chung một giàn yêu thương. Cảm ơn bạn đã gửi yêu thương về bên chúng mình.'},
+    {q:'Thuận vợ thuận chồng, tát biển Đông cũng cạn.',s:'Tục ngữ',y:'Chúng mình xin mang theo lời chúc của bạn để cùng nhau vun đắp một mái nhà thuận hòa.'},
+    {q:'Thương người như thể thương thân.',s:'Tục ngữ',y:'Cảm ơn bạn đã thương chúng mình như người nhà. Sự ân cần ấy chúng mình xin ghi nhớ mãi.'},
+    {q:'Lá rụng về cội.',s:'Thành ngữ',y:'Dù bạn đang ở phương xa, chúng mình vẫn cảm nhận trọn vẹn tấm lòng bạn gửi về. Mong một ngày gần nhất được đón bạn sum vầy.'},
+    {q:'Tình sâu nghĩa nặng.',s:'Thành ngữ',y:'Tình cảm bạn dành cho chúng mình còn sâu nặng hơn mọi khoảng cách. Chúng mình xin ghi lòng tạc dạ.'},
+    {q:'Xa mặt nhưng chẳng cách lòng.',s:'',y:'Dù chưa thể gặp nhau trong ngày vui, chúng mình biết bạn vẫn luôn ở rất gần.'}],
   // Sổ lưu bút: dự án Supabase "thiep-cuoi", bảng loi_chuc (khoá công khai, chỉ cho phép đọc lời chúc và gửi lời chúc mới).
   guestbook:{url:'https://booxwptbjwuzxmvwipmv.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJvb3h3cHRiand1enhtdndpcG12Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODYxODAsImV4cCI6MjExMTQ2MjE4MH0.PKsYiDKAH4aJKNRRysFBqbM0qxJVPIbdqA2d-O7vguQ'},
   // Nhạc nền phát ẩn: đặt file MP3 vào thư mục nhac/ và liệt kê trong nhac/danh-sach.txt (mỗi dòng: tên-file.mp3 | Tên bài | Ca sĩ).
@@ -1177,7 +1211,12 @@ function mdl(id,on){const m=$(id);if(on){m.querySelectorAll('.mfl').forEach((f,k
   else{m.classList.remove('open');m.setAttribute('aria-hidden','true');if(!lb.classList.contains('open'))document.body.style.overflow='';mdlOpen=null;if(id==='giftm')setTimeout(()=>$('giftw').classList.remove('open'),400)}}
 $$('.mdl').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))mdl(m.id,false)}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mdlOpen)mdl(mdlOpen,false)});
-$('gift').addEventListener('click',()=>{const w=$('giftw');if(w.classList.contains('open'))return;w.classList.add('open');burst(document.body,$('gift'),30);$('gseal').innerHTML=sealGlyph(THEMES[theme]);
+let gqBag=[],gqCur=-1;
+function showQuote(anim){const Q=CFG.giftQuotes||[];if(!Q.length){$('gq').hidden=true;$('gqn').hidden=true;return}if(!gqBag.length)gqBag=shuffle(Q.map((_,i)=>i).filter(i=>i!==gqCur));gqCur=gqBag.pop();const x=Q[gqCur];
+  const put=()=>{$('gqq').textContent=x.q;$('gqs').textContent=x.s?'— '+x.s:'';$('gqy').textContent=x.y||''};
+  if(anim&&!reduce){$('gq').classList.add('sw');$('gqy').classList.add('sw');setTimeout(()=>{put();$('gq').classList.remove('sw');$('gqy').classList.remove('sw')},420)}else put();$('gqn').hidden=Q.length<2}
+$('gqn').addEventListener('click',()=>showQuote(true));
+$('gift').addEventListener('click',()=>{const w=$('giftw');if(w.classList.contains('open'))return;w.classList.add('open');burst(document.body,$('gift'),30);$('gseal').innerHTML=sealGlyph(THEMES[theme]);showQuote(false);$('giftm').querySelector('.mbody').scrollTop=0;
   setTimeout(()=>{mdl('giftm',true);setTimeout(()=>burst(document.body,$('gseal'),22),450)},reduce?0:800)});
 $('gm2gb').addEventListener('click',()=>{mdl('giftm',false);setTimeout(()=>{$('s-gb').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('gbloi').focus({preventScroll:true}),700)},300)});
 $('gifts').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Đã sao chép'}catch(_){b.textContent=b.dataset.copy}setTimeout(()=>b.textContent='Sao chép số tài khoản',2200)});
