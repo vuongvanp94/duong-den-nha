@@ -725,13 +725,7 @@ html.editing .atools{display:flex}
 <div class="sheet" id="asheet" aria-hidden="true" style="z-index:97">
   <div class="pn" role="dialog" aria-label="Chủ thiệp đăng nhập">
     <div class="hd"><h3>Chủ thiệp đăng nhập</h3><button class="x" type="button" id="aclose" aria-label="Đóng">×</button></div>
-    <form class="gbf" id="af" novalidate style="margin-top:6px">
-      <input type="email" id="aem" placeholder="Email" autocomplete="username" required>
-      <input type="password" id="apw" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password" required minlength="6">
-      <button class="btn red" type="submit" id="ain">Đăng nhập</button>
-      <button class="btn" type="button" id="asign">Tạo tài khoản lần đầu</button>
-      <p class="gbmsg" id="amsg" role="status"></p>
-    </form>
+    <div id="afbox"></div>
   </div>
 </div>
 <div class="sheet" id="psheet" aria-hidden="true" style="z-index:97">
@@ -1335,16 +1329,24 @@ async function api(url,o={}){const t=await auToken();if(!t)throw new Error('Phi�
 async function isAdmin(){try{const r=await api(`${GB.url}/rest/v1/rpc/la_quan_tri`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});return r.ok&&(await r.json())===true}catch(_){return false}}
 const abtn=$('abtn');function abtnShow(){abtn.textContent=AU.s?'✎ Sửa thiệp':'Chủ thiệp';abtn.classList.toggle('show',QS.has('admin'))}abtnShow();
 $('owner').addEventListener('click',()=>abtn.click());
-abtn.addEventListener('click',async()=>{if(AU.s){abtn.disabled=true;const ok=await isAdmin();abtn.disabled=false;if(ok)return enterEdit();if(!AU.s){abtnShow();sheetOpen('asheet',true);return}toast('Tài khoản '+(AU.s.e||'')+' chưa có quyền sửa thiệp.');sheetOpen('asheet',true);return}sheetOpen('asheet',true)});
-$('aclose').addEventListener('click',()=>sheetOpen('asheet',false));$('asheet').addEventListener('click',e=>{if(e.target.id==='asheet')sheetOpen('asheet',false)});
+abtn.addEventListener('click',async()=>{if(AU.s){abtn.disabled=true;const ok=await isAdmin();abtn.disabled=false;if(ok)return enterEdit();if(!AU.s){abtnShow();loginOpen('Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.');return}loginOpen('Tài khoản '+(AU.s.e||'')+' chưa có quyền sửa thiệp.');return}loginOpen()});
+// Form đăng nhập chỉ được tạo khi chủ thiệp bấm vào, đóng lại là gỡ đi,
+// để Safari/iPhone không tự bật bảng "Điền mật khẩu" mỗi lần khách mở thiệp.
+const AFHTML='<form class="gbf" id="af" novalidate style="margin-top:6px"><input type="email" id="aem" placeholder="Email" autocomplete="username" required><input type="password" id="apw" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password" required minlength="6"><button class="btn red" type="submit" id="ain">Đăng nhập</button><button class="btn" type="button" id="asign">Tạo tài khoản lần đầu</button><p class="gbmsg" id="amsg" role="status"></p></form>';
+let afT=0;
+function loginOpen(msg){clearTimeout(afT);const box=$('afbox');if(!$('af')){box.innerHTML=AFHTML;afBind()}if(msg)$('amsg').textContent=msg;sheetOpen('asheet',true)}
+function loginClose(){sheetOpen('asheet',false);clearTimeout(afT);afT=setTimeout(()=>{if(!$('asheet').classList.contains('open'))$('afbox').innerHTML=''},450)}
+$('aclose').addEventListener('click',loginClose);$('asheet').addEventListener('click',e=>{if(e.target.id==='asheet')loginClose()});
+function afBind(){
 $('af').addEventListener('submit',async e=>{e.preventDefault();const em=$('aem').value.trim(),pw=$('apw').value,m=$('amsg');if(!em||pw.length<6){m.textContent='Nhập email và mật khẩu ít nhất 6 ký tự.';return}
   $('ain').disabled=true;m.textContent='Đang đăng nhập…';try{auSave(await auReq('token?grant_type=password',{email:em,password:pw}));$('apw').value='';abtnShow();
-    if(await isAdmin()){m.textContent='';sheetOpen('asheet',false);enterEdit()}else m.textContent='Đăng nhập được nhưng email này chưa được cấp quyền sửa thiệp.'}
-  catch(err){m.textContent=/Invalid login/i.test(err.message)?'Sai email hoặc mật khẩu.':/not confirmed/i.test(err.message)?'Email chưa được xác nhận. Mở thư xác nhận trong hộp thư rồi thử lại.':err.message}finally{$('ain').disabled=false}});
+    if(await isAdmin()){m.textContent='';loginClose();enterEdit()}else m.textContent='Đăng nhập được nhưng email này chưa được cấp quyền sửa thiệp.'}
+  catch(err){m.textContent=/Invalid login/i.test(err.message)?'Sai email hoặc mật khẩu.':/not confirmed/i.test(err.message)?'Email chưa được xác nhận. Mở thư xác nhận trong hộp thư rồi thử lại.':err.message}finally{if($('ain'))$('ain').disabled=false}});
 $('asign').addEventListener('click',async()=>{const em=$('aem').value.trim(),pw=$('apw').value,m=$('amsg');if(!em||pw.length<6){m.textContent='Nhập email và đặt mật khẩu ít nhất 6 ký tự rồi bấm lại.';return}
   m.textContent='Đang tạo tài khoản…';try{const j=await auReq('signup?redirect_to='+encodeURIComponent(location.origin+location.pathname+'?admin=1'),{email:em,password:pw});
-    if(j.access_token){auSave(j);abtnShow();m.textContent=(await isAdmin())?'':'Đã tạo tài khoản. Chờ cấp quyền sửa thiệp cho email này.';if(!m.textContent){sheetOpen('asheet',false);enterEdit()}}
+    if(j.access_token){auSave(j);abtnShow();m.textContent=(await isAdmin())?'':'Đã tạo tài khoản. Chờ cấp quyền sửa thiệp cho email này.';if(!m.textContent){loginClose();enterEdit()}}
     else m.textContent='Đã tạo tài khoản. Mở email xác nhận (kiểm tra cả thư rác), sau đó quay lại đây đăng nhập.'}catch(err){m.textContent=/already/i.test(err.message)?'Email này đã có tài khoản, bạn bấm Đăng nhập.':err.message}});
+}
 // ---- vào / thoát chế độ sửa, lưu
 function enterEdit(){editing=true;document.documentElement.classList.add('editing');$('ebar').hidden=false;$$('[data-k]').forEach(el=>{if(el.tagName==='P')el.hidden=false});refreshEditable();renderGrid();toast('Chạm vào chữ có viền nét đứt để sửa, xong bấm Lưu.')}
 async function exitEdit(){if(dirty){try{await saveOV()}catch(err){toast(err.message);return}}editing=false;document.documentElement.classList.remove('editing');$('ebar').hidden=true;$$('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));applyText()}
