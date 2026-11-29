@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thiệp cưới Vương &amp; Đan · 20.12.2026</title>
-<meta name="description" content="Phạm Văn Vương &amp; Cao Thị Đan trân trọng kính mời bạn tới dự lễ thành hôn, 10:30 Chủ nhật 20/12/2026 tại tư gia nhà trai, Móng Cái 2, Quảng Ninh.">
+<title>Thiệp cưới Vương &amp; Đan</title>
+<meta name="description" content="Phạm Văn Vương &amp; Cao Thị Đan trân trọng kính mời bạn tới chung vui trong ngày cưới. Mở thiệp để xem ngày giờ và địa điểm.">
 <meta name="theme-color" content="#5e1520">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Noto+Serif+Display:wght@300;400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prata&display=swap" rel="stylesheet">
@@ -337,7 +337,7 @@ ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .cbh{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--cv-mute)}
 .cover.ask .cseal{animation:sbreak .75s cubic-bezier(.3,.7,.2,1) forwards}.cover.ask .sring{animation:sring .9s ease-out forwards}
 .cover.ask .sealw{animation:sealgo .5s ease .55s forwards}@keyframes sealgo{to{height:0;margin:0 auto}}
-.cover.ask .cdate,.cover.ask .cinv,.cover.ask .cgn,.cover.ask .cbtn{display:none}
+.cover.ask .cinv,.cover.ask .cgn,.cover.ask .cbtn{display:none}
 .cover.ask .cben{animation:benin .55s cubic-bezier(.2,.7,.2,1) both .25s}@keyframes benin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .cover.ask .cbtn2:nth-of-type(2){animation:benin .55s cubic-bezier(.2,.7,.2,1) both .4s}
 /* chọn bên trong thiệp */
@@ -942,7 +942,6 @@ html.editing .fairy,html.editing .fairyfx{display:none}
     <div class="ctop">Thiệp mời cưới</div>
     <div class="cnames"><span data-k="groomShort"></span><i>&amp;</i><span data-k="brideShort"></span></div>
     <svg class="cdiv" viewBox="0 0 150 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 8h56M94 8h56"/><path d="M75 2c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6Z"/><circle cx="75" cy="8" r="1.8" fill="currentColor"/><circle cx="60" cy="8" r="1.2" fill="currentColor"/><circle cx="90" cy="8" r="1.2" fill="currentColor"/></svg>
-    <div class="cdate" id="cdate">Chủ nhật, 20 tháng 12, 2026</div>
     <div class="cinv">Thân mời</div>
     <div class="cgn" id="gn">Quý khách</div>
     <div class="cben" id="cben" hidden><p class="cbq">Bạn nhận thiệp mời từ</p>
@@ -1277,8 +1276,8 @@ function setSide(v,o){o=o||{};if(editing&&dirty&&v!==side){toast('Bấm Lưu tr�
   orderNames();applyText();renderEvents();renderCal();target=new Date(SD().iso).getTime();tick();
   $$('.bseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ben===side)));
   const H2=SD().home;$('gm2').href=`https://www.google.com/maps/dir/?api=1&destination=${H2[0]},${H2[1]}&travelmode=driving`;
-  if($('cdate')&&!(o.init&&!benFixed&&!benLast))$('cdate').textContent=side==='gai'?CFG.gai.text.cdate:CFG.trai.cdate;
-  document.title=`Thiệp cưới ${side==='gai'?CFG.brideShort+' & '+CFG.groomShort+' · 13.12.2026':CFG.groomShort+' & '+CFG.brideShort+' · 20.12.2026'}`;
+  // Tiêu đề trang chỉ ghi ngày khi đã biết bên (khách đã chọn, hoặc link ?ben=), vì hai bên khác ngày.
+  document.title=(o.init&&!benFixed)?`Thiệp cưới ${CFG.groomShort} & ${CFG.brideShort}`:`Thiệp cưới ${side==='gai'?CFG.brideShort+' & '+CFG.groomShort+' · 13.12.2026':CFG.groomShort+' & '+CFG.brideShort+' · 20.12.2026'}`;
   if(typeof mapSync==='function')mapSync()}
 document.addEventListener('click',e=>{const b=e.target.closest('.bseg [data-ben]');if(!b||b.dataset.ben===side)return;setSide(b.dataset.ben);toast(side==='gai'?'Đang xem lễ cưới bên nhà gái · Gia Lai':'Đang xem lễ cưới bên nhà trai · Móng Cái')});
 // ---- thư viện ảnh: ảnh có sẵn (trừ ảnh đã ẩn) + ảnh chủ thiệp thêm
@@ -1353,7 +1352,6 @@ function showReveal(done){const R=$('reveal'),C=$('rvc'),g=side==='gai',S=SD(),t
   let fin=false;const out=()=>{if(fin)return;fin=true;let fx=$('rvfx');if(!fx){fx=document.createElement('div');fx.id='rvfx';fx.className='rvfx';document.body.appendChild(fx)}if(!reduce){burst(fx,C,30);setTimeout(()=>burst(fx,C,22),180)}R.classList.add('out');done();setTimeout(()=>{R.classList.remove('on','out');C.innerHTML=''},1900)};
   R.onclick=out;R.classList.remove('out');void R.offsetWidth;R.classList.add('on');setTimeout(out,reduce?2200:4300)}
 function bindCover(){const cv=$('cover'),cb=$('cben');cb.hidden=true;$('open').hidden=false;
-  $('cdate').textContent=(benFixed||benLast)?(side==='gai'?CFG.gai.text.cdate:CFG.trai.cdate):'Tháng 12 năm 2026';
   if(benLast)$$('.cbtn2',cb).forEach(b=>{const on=b.dataset.ben===benLast;b.classList.toggle('last',on);if(on&&!b.querySelector('.lastt'))b.insertAdjacentHTML('beforeend','<span class="lastt">Lần trước bạn đã chọn</span>')});
   // Bước 1: "Mở thiệp" (ai cũng quen), nhạc bắt đầu. Bước 2: hỏi khách nhận thiệp từ nhà trai hay nhà gái (link có ?ben= thì bỏ qua bước này).
   const ask=()=>{if(benFixed)return openCard();if(cv.classList.contains('ask')||cv.classList.contains('opening'))return;if(!musicOn){musicOn=true;startMusic()}cv.classList.add('ask');burst(cv,$('seal'),18);cb.hidden=false};
