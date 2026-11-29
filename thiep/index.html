@@ -1492,7 +1492,7 @@ au.addEventListener('error',()=>{if(src==='mp3'&&mp3s.length>1&&au.src)setTimeou
 function ghRepo(){const h=location.hostname.match(/^([\w-]+)\.github\.io$/i);if(!h)return null;const parts=location.pathname.replace(/[^/]*\.html?$/i,'').split('/').filter(Boolean);if(!parts.length)return null;return{o:h[1],r:parts[0],d:[...parts.slice(1),'nhac'].join('/')}}
 const songName=f=>{let b=f.replace(/\.[^.]+$/,'').replace(/^\d{1,3}\s*[-_.]\s*/,'').replace(/_/g,' ').replace(/[\[(][^\])]*(official|lyric|audio|video|m\/?v)[^\])]*[\])]/ig,'').replace(/^\s*(\[?\s*(official\s+)?m\/?v\s*\]?|lyrics?)\s*[-:|]?\s*/i,'').replace(/\s{2,}/g,' ').trim();const k=b.lastIndexOf(' - ');return k>0?{t:b.slice(0,k).trim(),a:b.slice(k+3).trim()}:{t:b,a:''}};
 async function ghMusic(){const g=ghRepo();if(!g)return[];let names=null;
-  try{const c=JSON.parse(localStorage.getItem('thiep_nhac')||'null');if(c&&c.k===g.o+'/'+g.r+'/'+g.d&&Date.now()-c.t<18e5)names=c.n}catch(_){}
+  try{const c=JSON.parse(localStorage.getItem('thiep_nhac')||'null');if(c&&c.k===g.o+'/'+g.r+'/'+g.d&&Array.isArray(c.n)&&c.n.length&&Date.now()-c.t<18e5)names=c.n}catch(_){}
   if(!names){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),4000);
     const r=await fetch(`https://api.github.com/repos/${g.o}/${g.r}/contents/${g.d}`,{headers:{Accept:'application/vnd.github+json'},signal:ctl.signal});clearTimeout(tm);
     if(r.status===404){names=[]}else if(!r.ok)return[];else{const j=await r.json();names=(Array.isArray(j)?j:[]).filter(x=>x.type==='file'&&/\.(mp3|m4a|aac|ogg)$/i.test(x.name)).map(x=>x.name)}
