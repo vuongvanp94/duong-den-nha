@@ -1767,7 +1767,11 @@ applyText();loadOV();
 
 /* ======================= MUSIC: MP3 phát ẩn + YouTube ======================= */
 let player=null,ytReady=null,ytLang=CFG.firstSong.lang,idx=CFG.firstSong.i,playing=false,mode='off',src=null,tab=null;
-let mp3s=(CFG.mp3||[]).slice(),mi=0;const au=new Audio();au.preload='auto';au.volume=.85;
+let mp3s=(CFG.mp3||[]).slice(),mi=0,firstSong=true;const au=new Audio();au.preload='auto';au.volume=.85;
+// Mỗi lần mở link: trộn ngẫu nhiên thứ tự nhạc (phát hết lượt mới lặp lại), bài mở đầu khác bài mở đầu lần trước.
+function mixSongs(){if(src==='mp3'||mp3s.length<2)return;const m=shuffle(mp3s);let last='';try{last=localStorage.getItem('thiep_bai_dau')||''}catch(_){}
+  if(m[0].src===last){const j=1+Math.floor(Math.random()*(m.length-1));[m[0],m[j]]=[m[j],m[0]]}mp3s.splice(0,mp3s.length,...m)}
+mixSongs();
 const ytList=()=>CFG.songs[ytLang];
 function loadYT(){if(ytReady)return ytReady;ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>res('fail');document.head.appendChild(s)});return ytReady}
 function spin(){const on=playing||!au.paused;$('disc').classList.toggle('spin',on);$('ptoggle').textContent=(src==='mp3'?!au.paused:playing)?'❚❚':'▶'}
@@ -1789,7 +1793,7 @@ let dockPos=null;
 {let d0=null;const bar=$('dockbar');bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=$('ytbox').getBoundingClientRect();d0={x:e.clientX,y:e.clientY,r:innerWidth-r.right,b:innerHeight-r.bottom};bar.setPointerCapture(e.pointerId)});
  bar.addEventListener('pointermove',e=>{if(!d0)return;dockPos={r:d0.r-(e.clientX-d0.x),b:d0.b-(e.clientY-d0.y)};place()});bar.addEventListener('pointerup',()=>d0=null);bar.addEventListener('pointercancel',()=>d0=null)}
 addEventListener('resize',place);$('sheet').querySelector('.pn').addEventListener('scroll',()=>mode==='sheet'&&place());
-function mp3Play(i){if(!mp3s.length)return;mi=(i+mp3s.length)%mp3s.length;src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
+function mp3Play(i){if(!mp3s.length)return;mi=(i+mp3s.length)%mp3s.length;if(firstSong){firstSong=false;try{localStorage.setItem('thiep_bai_dau',mp3s[mi].src)}catch(_){}}src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
   const u=new URL(mp3s[mi].src,location.href).href;if(au.src!==u)au.src=u;au.play().catch(()=>spin());renderSongs()}
 au.addEventListener('ended',()=>{if(src==='mp3')mp3Play(mi+1)});au.addEventListener('play',()=>{spin();renderSongs()});au.addEventListener('pause',()=>{spin();renderSongs()});
 au.addEventListener('error',()=>{if(src==='mp3'&&mp3s.length>1&&au.src)setTimeout(()=>mp3Play(mi+1),400)});
@@ -1803,12 +1807,12 @@ async function ghMusic(){const g=ghRepo();if(!g)return[];let names=null;
     if(r.status===404){names=[]}else if(!r.ok)return[];else{const j=await r.json();names=(Array.isArray(j)?j:[]).filter(x=>x.type==='file'&&/\.(mp3|m4a|aac|ogg)$/i.test(x.name)).map(x=>x.name)}
     if(names.length)try{localStorage.setItem('thiep_nhac',JSON.stringify({k:g.o+'/'+g.r+'/'+g.d,t:Date.now(),n:names}))}catch(_){}}
   return names.slice().sort((a,b)=>a.localeCompare(b,'vi',{numeric:true})).map(n=>Object.assign({src:'nhac/'+encodeURIComponent(n)},songName(n)))}
-const detect=(async()=>{try{const r=await fetch('nhac/danh-sach.txt',{cache:'no-cache'});if(r.ok){const txt=await r.text();txt.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')).forEach(l=>{const [f,t,a]=l.split('|').map(x=>(x||'').trim());if(/\.(mp3|m4a|ogg)$/i.test(f))mp3s.push({src:'nhac/'+f.replace(/^nhac\//,''),t:t||f.replace(/\.[^.]+$/,''),a:a||''})});renderSongs();if(mp3s.length)return}}catch(_){}
+const detect=(async()=>{try{const r=await fetch('nhac/danh-sach.txt',{cache:'no-cache'});if(r.ok){const txt=await r.text();txt.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')).forEach(l=>{const [f,t,a]=l.split('|').map(x=>(x||'').trim());if(/\.(mp3|m4a|ogg)$/i.test(f))mp3s.push({src:'nhac/'+f.replace(/^nhac\//,''),t:t||f.replace(/\.[^.]+$/,''),a:a||''})});mixSongs();renderSongs();if(mp3s.length)return}}catch(_){}
   if(!CFG.mp3Auto||mp3s.length)return;
-  try{const gh=await ghMusic();if(gh.length){gh.forEach(f=>mp3s.push(f));renderSongs();return}}catch(_){}
+  try{const gh=await ghMusic();if(gh.length){gh.forEach(f=>mp3s.push(f));mixSongs();renderSongs();return}}catch(_){}
   const found=[];
   await Promise.all(Array.from({length:12},(_,k)=>new Promise(res=>{const n=String(k+1).padStart(2,'0'),a=new Audio();let done=false;const fin=ok=>{if(done)return;done=true;if(ok)found.push({k,src:'nhac/'+n+'.mp3',t:'Bài nhạc '+(k+1),a:''});a.removeAttribute('src');res()};a.preload='metadata';a.onloadedmetadata=()=>fin(true);a.onerror=()=>fin(false);setTimeout(()=>fin(false),5000);a.src='nhac/'+n+'.mp3'})));
-  found.sort((x,y)=>x.k-y.k).forEach(f=>mp3s.push(f));renderSongs()})();
+  found.sort((x,y)=>x.k-y.k).forEach(f=>mp3s.push(f));mixSongs();renderSongs()})();
 let pReady=false,pending=false,ytFail=false;
 function makePlayer(){loadYT().then(r=>{if(r==='fail'||!window.YT){ytFail=true;return}
   player=new YT.Player('ytp',{width:'100%',height:'100%',videoId:ytList()[idx].id,playerVars:{playsinline:1,rel:0,modestbranding:1},
@@ -2029,7 +2033,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261129182749';
+const BUILD='20261129183234';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
