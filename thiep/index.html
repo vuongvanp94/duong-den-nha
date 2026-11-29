@@ -399,6 +399,9 @@ html.editing .ownr{display:none}
 .lsteps b{color:var(--head);font-weight:600}
 .ldev{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:2px 0 6px}
 .lnote{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.5}
+.lfast{margin:12px 0 4px}
+.lor{display:flex;align-items:center;gap:10px;margin:14px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lor::before,.lor::after{content:"";flex:1;height:1px;background:var(--line)}
 .abtn{position:fixed;z-index:95;top:max(14px,env(safe-area-inset-top));left:max(14px,calc(50% - 246px));height:40px;border-radius:20px;border:2px solid #fff;background:var(--red);color:var(--on);padding:0 14px;font-weight:600;font-size:13.5px;box-shadow:0 6px 20px #0005;display:none}
 .abtn.show{display:block}html.editing .abtn{display:none}
 .ebar{position:fixed;z-index:47;left:50%;translate:-50% 0;bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;background:#1b1214f2;color:#fff;padding:6px 6px 6px 14px;border-radius:999px;box-shadow:0 10px 30px #0006;font-size:12.5px;white-space:nowrap;max-width:96vw}
@@ -820,11 +823,13 @@ html.editing .atools{display:flex}
   <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="loct">
     <div class="mfl tl"></div><div class="mfl br"></div><button class="mx" type="button" data-close aria-label="Đóng">×</button>
     <h3 class="mt1" id="loct">Bật định vị</h3>
-    <p class="msub" id="locsub">Trình duyệt đang chặn vị trí của thiệp. Làm theo vài bước dưới đây rồi tải lại trang nhé.</p>
+    <p class="msub" id="locsub">Cách nhanh nhất, không phải bật gì: mở chỉ đường bằng ứng dụng bản đồ. Ứng dụng tự dùng vị trí của bạn.</p>
+    <div class="btns lfast"><a class="btn red" id="locgm" href="#" target="_blank" rel="noopener">Chỉ đường bằng Google Maps</a><a class="btn" id="locam" href="#" target="_blank" rel="noopener" hidden>Mở bằng Bản đồ Apple</a></div>
+    <p class="lor"><span>hoặc bật vị trí cho thiệp</span></p>
     <span class="ldev" id="locdev"></span>
     <ol class="lsteps" id="locsteps"></ol>
     <p class="lnote" id="locnote"></p>
-    <div class="btns" style="margin-top:14px"><button class="btn red" type="button" id="locreload">Đã bật xong · tải lại trang</button><button class="btn" type="button" id="loccopy" hidden>Sao chép link thiệp</button><a class="btn" id="locgm" href="#" target="_blank" rel="noopener">Mở Google Maps</a></div>
+    <div class="btns" style="margin-top:14px"><button class="btn red" type="button" id="locreload">Đã bật xong · tải lại trang</button><button class="btn" type="button" id="loccopy" hidden>Sao chép link thiệp</button></div>
   </div>
 </div>
 <div class="lb" id="lb" aria-hidden="true">
@@ -1573,13 +1578,13 @@ const APPN=INAPP?(/Zalo/i.test(INAPP)?'Zalo':/Messenger/i.test(INAPP)?'Messenger
 function locGuide(){const host=location.host;let dev,st,note='';
   if(INAPP){dev='Đang mở trong ứng dụng '+APPN;st=[`Bấm nút <b>⋯</b> hoặc <b>↗</b> ở góc trên màn hình ${APPN}.`,`Chọn <b>Mở bằng trình duyệt</b> (Safari hoặc Chrome).`,`Trong trình duyệt, vào tab <b>Đường đi</b>, bấm <b>Dùng vị trí của tôi</b> rồi chọn <b>Cho phép</b>.`];note='Ứng dụng nhắn tin thường không cho trang web dùng vị trí. Bạn cũng có thể sao chép link rồi dán vào trình duyệt.';$('loccopy').hidden=false}
   else if(IOS&&/CriOS/.test(UA)){dev='iPhone · Chrome';st=['Mở <b>Cài đặt</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>: bật lên.','Quay lại <b>Cài đặt</b>, kéo xuống chọn <b>Chrome</b> → <b>Vị trí</b> → <b>Khi dùng ứng dụng</b>.','Quay lại thiệp, bấm <b>Đã bật xong · tải lại trang</b> bên dưới, rồi chọn <b>Cho phép</b> khi được hỏi.']}
-  else if(IOS){dev='iPhone · Safari';st=['Mở <b>Cài đặt</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>: bật lên.','Trong mục đó, kéo xuống chọn <b>Trang web Safari</b> → <b>Khi dùng ứng dụng</b>.',`Quay lại Safari, bấm biểu tượng <b>aA</b> (hoặc biểu tượng trang) bên trái thanh địa chỉ → <b>Cài đặt trang web</b> → <b>Vị trí</b> → <b>Cho phép</b>.`,'Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.'];note='Nếu bạn mở thiệp từ một ứng dụng khác (Zalo, Messenger…), hãy chọn mở bằng Safari trước.'}
+  else if(IOS){dev='iPhone · Safari';st=[`Ngay trên Safari: bấm biểu tượng <b>aA</b> (hoặc biểu tượng trang) bên trái thanh địa chỉ → <b>Cài đặt trang web</b> → <b>Vị trí</b> → <b>Cho phép</b>.`,'Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.','Nếu vẫn chưa được: mở <b>Cài đặt</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b> (bật lên) → <b>Trang web Safari</b> → <b>Khi dùng ứng dụng</b>, rồi tải lại trang.'];note='Nếu bạn mở thiệp từ một ứng dụng khác (Zalo, Messenger…), hãy chọn mở bằng Safari trước.'}
   else if(AND){dev='Android · '+(/SamsungBrowser/.test(UA)?'Samsung Internet':'Chrome');st=['Kéo thanh thông báo xuống và bật <b>Vị trí</b> (GPS) của điện thoại.',`Bấm biểu tượng <b>ⓘ</b> hoặc <b>ổ khoá</b> bên trái địa chỉ <b>${host}</b> → <b>Quyền</b> → <b>Vị trí</b> → <b>Cho phép</b>.`,'Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.'];note=`Cách khác: trong Chrome bấm ⋮ → Cài đặt → Cài đặt trang web → Vị trí, mở mục Bị chặn và cho phép ${host}.`}
   else{const mac=/Mac/.test(UA),saf=/Safari/.test(UA)&&!/Chrome|Edg|Firefox/.test(UA);dev=(mac?'Máy Mac':'Máy tính')+' · '+(saf?'Safari':/Edg\//.test(UA)?'Edge':/Firefox/.test(UA)?'Firefox':'Chrome');
     st=saf?[`Trên thanh menu chọn <b>Safari</b> → <b>Cài đặt</b> → <b>Trang web</b> → <b>Vị trí</b>, đặt ${host} thành <b>Cho phép</b>.`,'Mở <b>Cài đặt hệ thống</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>: bật cho Safari.','Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.']
       :[`Bấm biểu tượng <b>ổ khoá</b> (hoặc biểu tượng cài đặt) bên trái thanh địa chỉ → <b>Vị trí</b> → <b>Cho phép</b>.`,mac?'Nếu vẫn không được: <b>Cài đặt hệ thống</b> → <b>Quyền riêng tư &amp; Bảo mật</b> → <b>Dịch vụ định vị</b>, bật cho trình duyệt.':'Nếu vẫn không được: <b>Cài đặt Windows</b> → <b>Quyền riêng tư và bảo mật</b> → <b>Vị trí</b>, bật Dịch vụ vị trí và cho phép ứng dụng máy tính dùng vị trí.','Bấm <b>Đã bật xong · tải lại trang</b> bên dưới.'];
     note='Máy tính bàn thường định vị kém chính xác hơn điện thoại; nếu đường vẽ lệch, bạn dùng nút Mở Google Maps.'}
-  $('locdev').textContent=dev;$('locsteps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('locnote').textContent=note;$('locgm').href=$('gmaps').href||gurl([D.corner,D.ngo6]);mdl('locm',true)}
+  $('locdev').textContent=dev;$('locsteps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('locnote').textContent=note;{const g=$('gmaps').getAttribute('href');$('locgm').href=(g&&g!=='#')?g:gurl([D.corner,D.ngo6])}const am=$('locam');am.href=`https://maps.apple.com/?daddr=${H[0]},${H[1]}&dirflg=d`;am.hidden=!(IOS||/Macintosh/.test(UA))||!!INAPP;mdl('locm',true)}
 $('locreload').addEventListener('click',()=>{try{sessionStorage.setItem('thiep_map','1')}catch(_){}location.reload()});
 $('loccopy').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('loccopy').textContent='Đã sao chép link'}catch(_){$('loccopy').textContent=u}});
 let geoPerm=null;
