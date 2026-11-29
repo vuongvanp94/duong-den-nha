@@ -515,6 +515,8 @@ html.editing .atools{display:flex}
 @keyframes fsp{from{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(0)}to{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.2) rotate(160deg)}}
 @media (prefers-reduced-motion:reduce){.fbody .wl,.fbody .wr,.fbody .fstar,.fbody .fface{animation:none}}
 html.editing .fairy,html.editing .fairyfx{display:none}
+.upd{position:fixed;z-index:131;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 64px));translate:-50% calc(-100% - 90px);display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border:0;border-radius:999px;background:#1b1214f0;color:#fff;font:500 13.5px var(--sans);white-space:nowrap;box-shadow:0 10px 30px #0005;cursor:pointer;transition:translate .6s cubic-bezier(.2,.8,.2,1)}
+.upd.on{translate:-50% 0}.upd b{background:#f3d27a;color:#3a2410;padding:7px 13px;border-radius:999px;font-weight:700}
 .toast{position:fixed;z-index:130;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 64px));translate:-50% 0;background:#1b1214f2;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 .eset label{display:grid;gap:6px;font-size:14px;font-weight:600;margin:12px 0}
@@ -1996,6 +1998,19 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
  FB.addEventListener('click',go);BUB.addEventListener('click',go);
  window.fairyStart=()=>{if(!born){born=Date.now()+3500;requestAnimationFrame(tick)}}}
 setSide(side,{save:false,init:true});
+// ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
+// Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
+const BUILD='20261129155528';
+(function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
+  const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
+  const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
+  const pill=v=>{if(shown)return;shown=true;const b=document.createElement('button');b.type='button';b.className='upd';b.innerHTML='✦ Thiệp vừa có bản mới <b>Cập nhật</b>';b.onclick=()=>{if(editing&&dirty){toast('Bấm Lưu trước rồi hãy cập nhật nhé.');return}fresh(v)};document.body.appendChild(b);requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('on')))};
+  async function check(){const now=Date.now();if(now-last<30000)return;last=now;
+    try{const r=await fetch('ban.json?t='+now,{cache:'no-store'});if(!r.ok)return;const v=String((await r.json()).v||'');
+      if(!/^\d{14}$/.test(v)||v<=BUILD||tried(v))return;
+      const cv=$('cover');if(cv&&!cv.classList.contains('opening')&&!cv.classList.contains('ask')&&!editing){fresh(v);return}
+      pill(v)}catch(_){}}
+  check();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});addEventListener('pageshow',e=>{if(e.persisted)check()})})();
 
 $('loccopy').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('loccopy').textContent='Đã sao chép link'}catch(_){$('loccopy').textContent=u}});
 let geoPerm=null;
