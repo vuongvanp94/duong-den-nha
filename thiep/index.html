@@ -1241,7 +1241,7 @@ function setSide(v,o){o=o||{};if(editing&&dirty&&v!==side){toast('Bấm Lưu tr�
   orderNames();applyText();renderEvents();renderCal();target=new Date(SD().iso).getTime();tick();
   $$('.bseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ben===side)));
   const H2=SD().home;$('gm2').href=`https://www.google.com/maps/dir/?api=1&destination=${H2[0]},${H2[1]}&travelmode=driving`;
-  if($('cdate'))$('cdate').textContent=side==='gai'?CFG.gai.text.cdate:CFG.trai.cdate;
+  if($('cdate')&&!(o.init&&!benFixed&&!benLast))$('cdate').textContent=side==='gai'?CFG.gai.text.cdate:CFG.trai.cdate;
   if(typeof mapSync==='function')mapSync()}
 document.addEventListener('click',e=>{const b=e.target.closest('.bseg [data-ben]');if(!b||b.dataset.ben===side)return;setSide(b.dataset.ben);toast(side==='gai'?'Đang xem lễ cưới bên nhà gái · Gia Lai':'Đang xem lễ cưới bên nhà trai · Móng Cái')});
 // ---- thư viện ảnh: ảnh có sẵn (trừ ảnh đã ẩn) + ảnh chủ thiệp thêm
@@ -1748,7 +1748,7 @@ function mapSync(){const g=side==='gai';$('mapT').hidden=g;$('mapG').hidden=!g;i
  const go=()=>{for(let k=0;k<12;k++)sparkle();hideBub();if(st!=='park'){setSt('home')}setTimeout(()=>$('rsvpb').click(),120)};
  FB.addEventListener('click',go);BUB.addEventListener('click',go);
  window.fairyStart=()=>{if(!born){born=Date.now()+3500;requestAnimationFrame(tick)}}}
-setSide(side,{save:false});
+setSide(side,{save:false,init:true});
 
 $('loccopy').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('loccopy').textContent='Đã sao chép link'}catch(_){$('loccopy').textContent=u}});
 let geoPerm=null;
