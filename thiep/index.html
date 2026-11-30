@@ -2147,24 +2147,29 @@ applyText();loadOV();
 /* ======================= MUSIC: MP3 phát ẩn + YouTube ======================= */
 let player=null,ytReady=null,ytLang=CFG.firstSong.lang,idx=CFG.firstSong.i,playing=false,mode='off',src=null,tab=null;
 let mp3s=(CFG.mp3||[]).slice(),mi=0,firstSong=true;const au=new Audio();au.preload='auto';au.volume=.85;
-// Đoạn hay nhất (thường là điệp khúc) của từng bài, tính sẵn bằng phân tích âm thanh: đoạn lặp lại nhiều + năng lượng cao, căn theo nhịp.
-// Khách thường chỉ nán lại thiệp 1–3 phút, nên mỗi bài vào thẳng đoạn này (nhỏ dần lên trong ~2,5 giây), hết bài chuyển bài khác cũng từ đoạn hay.
-// Bài mới thêm chưa có trong danh sách thì phát từ đầu.
-const HOOK=/*HOOK*/{"Bruno Mars - Just The Way You Are (Official Music Video).mp3":66.5,"Bruno Mars - Marry You (Official Lyric Video).mp3":27.5,"Calum Scott - You Are The Reason (Official Video).mp3":115.2,"Christina Perri - A Thousand Years [Official Music Video].mp3":124.8,"Cưới Nhau Đi Bùi Anh Tuấn Hiền Hồ MV Lyrics HD Lúm.mp3":80.3,"ERIK x Kai Đinh ‘Váy Cưới’ Official MV From the Wedding Ceremony of Ms. Vien Vibi and Mr.Linh.mp3":65.6,"Ed Sheeran - Perfect (Official Music Video).mp3":177.3,"Ed Sheeran Thinking Out Loud Official Music Video.mp3":51.6,"Elvis Presley - Can't Help Falling in Love (Lyrics).mp3":21.4,"Jason Mraz - I'm Yours (Official Video) [4K Remaster].mp3":65.2,"LỄ ĐƯỜNG của Hải Long Salim KAI ĐINH Official MV.mp3":132.5,"Lỡ Thương Nhau Bò Sữa Bay OST Mounter x Nguyễn Hùng Official MV.mp3":56.8,"MV YOON MI RAE 윤미래 You are my world 그대라는 세상 The Legend of The Blue Sea 푸른 바다의 전설 OST Part.2.mp3":128.1,"Maroon 5 - Sugar (Official Music Video).mp3":70.7,"Một đời 14 Casper Bon Nghiêm feat.buitruonglinh Track 03 Album SỐ KHÔNG.mp3":173.1,"Official MV 50 NĂM VỀ SAU ĐẶNG THANH TUYỀN x F47 COVER x MECHILL.mp3":87.7,"Shane Filan - Beautiful In White (Official Video).mp3":178.0,"[MV] Gummy(거미) - You Are My Everything l Descendants of the Sun 태양의 후예 OST.mp3":152.9,"[MV] Yurisangja(유리상자)_May I love you_(사랑해도 될까요_).mp3":70.2,"[도깨비 OST Part 4] 크러쉬 (Crush) - Beautiful MV (ENG Sub).mp3":55.1,"Đức Phúc - Em Đồng Ý (I Do) (feat. 911 & Khắc Hưng) (Official Music Video) _ Valentine 2023.mp3":86.1,"Đức Phúc Ngày Đầu Tiên Official Music Video Valentine 2022.mp3":129.1,"莫文蔚 Karen Mok《慢慢喜歡你》Official Music Video.mp3":199.2}/*/HOOK*/;
-const hookOf=s=>{try{const f=decodeURIComponent(String(s).split(/[?#]/)[0].split('/').pop()).normalize('NFC');return +HOOK[f]||0}catch(_){return 0}};
+// Mỗi bài: [giây bắt đầu, giây vào điệp khúc], tính sẵn bằng phân tích âm thanh. Điệp khúc = đoạn lặp lại nhiều + năng lượng cao;
+// điểm bắt đầu lùi lại 10–18 giây, đúng đầu một câu nhạc (tròn 4 hoặc 8 ô nhịp, chỗ đổi đoạn / ngắt hơi), không cắt giữa câu.
+// Từ điểm bắt đầu nhạc nhỏ rồi to dần, bám theo thời gian bài hát, tới điệp khúc thì đủ âm lượng. Bài mới thêm chưa phân tích thì phát từ đầu.
+const HOOK=/*HOOK*/{"Bruno Mars - Just The Way You Are (Official Music Video).mp3":[49.1,66.9],"Bruno Mars - Marry You (Official Lyric Video).mp3":[14.5,27.9],"Calum Scott - You Are The Reason (Official Video).mp3":[104.3,115.6],"Christina Perri - A Thousand Years [Official Music Video].mp3":[114.7,125.2],"Cưới Nhau Đi Bùi Anh Tuấn Hiền Hồ MV Lyrics HD Lúm.mp3":[71.3,80.7],"ERIK x Kai Đinh ‘Váy Cưới’ Official MV From the Wedding Ceremony of Ms. Vien Vibi and Mr.Linh.mp3":[50.9,66.0],"Ed Sheeran - Perfect (Official Music Video).mp3":[162.3,177.7],"Ed Sheeran Thinking Out Loud Official Music Video.mp3":[39.7,52.0],"Elvis Presley - Can't Help Falling in Love (Lyrics).mp3":[12.2,21.8],"Jason Mraz - I'm Yours (Official Video) [4K Remaster].mp3":[52.7,65.6],"LỄ ĐƯỜNG của Hải Long Salim KAI ĐINH Official MV.mp3":[118.6,132.9],"Lỡ Thương Nhau Bò Sữa Bay OST Mounter x Nguyễn Hùng Official MV.mp3":[41.1,57.2],"MV YOON MI RAE 윤미래 You are my world 그대라는 세상 The Legend of The Blue Sea 푸른 바다의 전설 OST Part.2.mp3":[113.8,128.5],"Maroon 5 - Sugar (Official Music Video).mp3":[55.0,71.1],"Một đời 14 Casper Bon Nghiêm feat.buitruonglinh Track 03 Album SỐ KHÔNG.mp3":[159.2,173.5],"Official MV 50 NĂM VỀ SAU ĐẶNG THANH TUYỀN x F47 COVER x MECHILL.mp3":[74.8,88.1],"Shane Filan - Beautiful In White (Official Video).mp3":[165.7,178.4],"[MV] Gummy(거미) - You Are My Everything l Descendants of the Sun 태양의 후예 OST.mp3":[139.0,153.3],"[MV] Yurisangja(유리상자)_May I love you_(사랑해도 될까요_).mp3":[55.9,70.6],"[도깨비 OST Part 4] 크러쉬 (Crush) - Beautiful MV (ENG Sub).mp3":[38.0,55.5],"Đức Phúc - Em Đồng Ý (I Do) (feat. 911 & Khắc Hưng) (Official Music Video) _ Valentine 2023.mp3":[76.4,86.5],"Đức Phúc Ngày Đầu Tiên Official Music Video Valentine 2022.mp3":[112.7,129.5],"莫文蔚 Karen Mok《慢慢喜歡你》Official Music Video.mp3":[184.7,199.6]}/*/HOOK*/;
+const hookOf=s=>{try{const f=decodeURIComponent(String(s).split(/[?#]/)[0].split('/').pop()).normalize('NFC');return HOOK[f]||null}catch(_){return null}};
 // Âm lượng đi qua Web Audio để nhỏ dần / to dần được trên mọi máy (iPhone không cho chỉnh âm lượng thẻ audio).
 // Đổi bài khi đang phát: nhỏ dần về 0 rồi mới sang bài mới; bài mới (vào giữa bài) to dần trong ~4 giây, bắt đầu rất khẽ.
-const VOL=.85,AC=window.AudioContext||window.webkitAudioContext;let curHook=0,actx=null,gn=null,routed=false,lvl=VOL,lvlT=0,muteT=0;
+const VOL=.85,AC=window.AudioContext||window.webkitAudioContext;let curHook=null,actx=null,gn=null,routed=false,lvl=VOL,lvlT=0,muteT=0;
 function graph(){if(!AC)return;if(routed){if(actx.state!=='running')actx.resume().catch(()=>{});return}
   try{actx=actx||new AC()}catch(_){return}
   const go=()=>{if(routed||!actx||actx.state!=='running')return;try{const sn=actx.createMediaElementSource(au);gn=actx.createGain();gn.gain.value=lvl;sn.connect(gn);gn.connect(actx.destination);routed=true;au.volume=1;clearTimeout(muteT);au.muted=false}catch(_){}};
   go();if(!routed)actx.resume().then(go).catch(()=>{})}
 function setLvl(v){lvl=v;if(routed)gn.gain.value=v;else try{au.volume=v}catch(_){}}
+// Theo đoạn dạo: âm lượng tính theo vị trí bài hát (không theo đồng hồ) nên tải chậm cũng vẫn đủ to đúng lúc vào điệp khúc.
+function lvlFollow(ms){clearInterval(lvlT);const h=curHook,a0=performance.now();
+  if(h&&h[1]-h[0]>2&&au.currentTime<h[1]-.3){const s0=h[0],c=h[1];lvlT=setInterval(()=>{const t=au.currentTime;if(t<s0-1){setLvl(0);return}
+      const p=Math.max(0,Math.min(1,(t-s0)/(c-s0))),att=Math.min(1,(performance.now()-a0)/700);setLvl(VOL*(.07+.93*Math.pow(p,1.6))*att);if(p>=1&&att>=1)clearInterval(lvlT)},50)}
+  else ramp(VOL,ms)}
 function ramp(to,ms,done){clearInterval(lvlT);const from=lvl,t0=performance.now();
   lvlT=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);setLvl(to>from?from+(to-from)*p*p:to+(from-to)*(1-p)*(1-p));if(p>=1){clearInterval(lvlT);if(done)done()}},40)}
 const wake=()=>{if(actx&&actx.state!=='running'&&src==='mp3'&&!au.paused)actx.resume().catch(()=>{})};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});document.addEventListener('pointerdown',wake,true);
-au.addEventListener('loadedmetadata',()=>{if(curHook&&au.currentTime<curHook-1.5&&(!isFinite(au.duration)||au.duration>curHook+30))try{au.currentTime=curHook}catch(_){}});
+au.addEventListener('loadedmetadata',()=>{const h=curHook&&curHook[0];if(h&&au.currentTime<h-1.5&&(!isFinite(au.duration)||au.duration>h+30))try{au.currentTime=h}catch(_){}});
 // Mỗi lần mở link: trộn ngẫu nhiên thứ tự nhạc (phát hết lượt mới lặp lại), bài mở đầu khác bài mở đầu lần trước.
 function mixSongs(){if(src==='mp3'||mp3s.length<2)return;const m=shuffle(mp3s);let last='';try{last=localStorage.getItem('thiep_bai_dau')||''}catch(_){}
   if(m[0].src===last){const j=1+Math.floor(Math.random()*(m.length-1));[m[0],m[j]]=[m[j],m[0]]}mp3s.splice(0,mp3s.length,...m)}
@@ -2194,10 +2199,10 @@ function mp3Play(i,now){if(!mp3s.length)return;
   if(!now&&src==='mp3'&&!au.paused&&lvl>.04){ramp(0,700,()=>mp3Play(i,1));return}
   mi=(i+mp3s.length)%mp3s.length;if(firstSong){firstSong=false;try{localStorage.setItem('thiep_bai_dau',mp3s[mi].src)}catch(_){}}src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
   const u=new URL(mp3s[mi].src,location.href).href;if(u.startsWith(location.origin+'/'))graph();
-  if(au.src.split('#')[0]!==u){curHook=hookOf(mp3s[mi].src);clearInterval(lvlT);setLvl(0);if(AC&&!routed){au.muted=true;clearTimeout(muteT);muteT=setTimeout(()=>{au.muted=false},1500)}au.src=curHook?u+'#t='+curHook:u}
+  if(au.src.split('#')[0]!==u){curHook=hookOf(mp3s[mi].src);clearInterval(lvlT);setLvl(0);if(AC&&!routed){au.muted=true;clearTimeout(muteT);muteT=setTimeout(()=>{au.muted=false},1500)}au.src=curHook&&curHook[0]?u+'#t='+curHook[0]:u}
   else if(au.paused){clearInterval(lvlT);setLvl(0)}
-  au.play().then(()=>ramp(VOL,curHook?4000:1500)).catch(()=>{clearInterval(lvlT);setLvl(VOL);spin()});renderSongs()}
-function mp3Resume(){graph();clearInterval(lvlT);setLvl(0);au.play().then(()=>ramp(VOL,900)).catch(()=>{setLvl(VOL);spin()})}
+  au.play().then(()=>lvlFollow(2500)).catch(()=>{clearInterval(lvlT);setLvl(VOL);spin()});renderSongs()}
+function mp3Resume(){graph();clearInterval(lvlT);setLvl(0);au.play().then(()=>lvlFollow(900)).catch(()=>{setLvl(VOL);spin()})}
 au.addEventListener('ended',()=>{if(src==='mp3')mp3Play(mi+1)});au.addEventListener('play',()=>{spin();renderSongs()});au.addEventListener('pause',()=>{spin();renderSongs()});
 au.addEventListener('error',()=>{if(src==='mp3'&&mp3s.length>1&&au.src)setTimeout(()=>mp3Play(mi+1),400)});
 // Đọc danh sách file nhạc trong thư mục nhac/ của repo GitHub (link dạng <tài khoản>.github.io/<repo>/thiep/), nhớ 30 phút.
@@ -2445,7 +2450,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130143753';
+const BUILD='20261130144430';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
