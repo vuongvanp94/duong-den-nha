@@ -670,7 +670,9 @@ html.editing .ownr{display:none}
 .gx div{background:var(--ivory);border-radius:14px;padding:10px 12px;text-align:left}.gx b{display:block;font:700 22px/1.1 var(--sans);color:var(--head)}.gx small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}.gx div.no b{color:var(--mute)}
 .gxf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.gxf button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}.gxf button[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--on,#fff)}
 .gxq{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;margin-bottom:4px}
-.rrow .nw{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#ff5a5f;color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
+.rrow .ed{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#eadfcf;color:#6b4b2a;font-size:11px;font-weight:700;vertical-align:2px}
+.rvedit{margin:-4px 0 12px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 14%,var(--paper));font-size:13.5px;line-height:1.45;color:var(--ink)}
+.nw{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#ff5a5f;color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
 .rrow button.sure{background:#c0392b;border-color:#c0392b;color:#fff}
 .gxbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .ebar button{border:0;border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;background:#ffffff26;color:#fff}
@@ -1220,6 +1222,7 @@ html.editing .fairy,html.editing .fairyfx{display:none}
       <svg class="mdiv" viewBox="0 0 150 16" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M0 8h56M94 8h56"/><path d="M75 2c-5 0-8 3-8 6s3 6 8 6 8-3 8-6-3-6-8-6Z"/><circle cx="75" cy="8" r="1.8" fill="currentColor"/></svg>
       <p class="msub" data-e="rv_sub">Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng mình. Xin xác nhận để chúng mình chuẩn bị chu đáo nhất.</p>
       <form class="rform" id="rform" novalidate>
+        <p class="rvedit" id="rvedit" hidden></p>
         <label class="flab" for="rten">Tên của bạn <b>*</b></label>
         <input id="rten" maxlength="60" placeholder="Ví dụ: Anh Nam và gia đình" autocomplete="name" required>
         <div class="flab" id="roptl">Bạn sẽ đến dự ngày nào? <b>*</b></div>
@@ -1976,20 +1979,26 @@ function rvCheck(){$('rnum').hidden=!rvDay||rvDay==='khong';$('rsend').disabled=
 $('ropt').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;rvDay=b.dataset.v;$$('#ropt button').forEach(x=>{const on=String(x.dataset.v===rvDay);x.setAttribute('aria-pressed',on);x.setAttribute('aria-checked',on)});rvCheck()});
 $('rten').addEventListener('input',rvCheck);
 $('rminus').addEventListener('click',()=>{rvN=Math.max(1,rvN-1);$('rn').textContent=rvN});$('rplus').addEventListener('click',()=>{rvN=Math.min(30,rvN+1);$('rn').textContent=rvN});
-$('rsvpb').addEventListener('click',e=>{if(editing)return;$('rsvpm').querySelector('.mbody').scrollTop=0;renderRsvpOpts();if(!$('rten').value&&to)$('rten').value=to;$('rsvpf').hidden=false;$('rdone').hidden=true;$('rstat').textContent='';rvCheck();mdl('rsvpm',true);setTimeout(()=>{if(!$('rten').value)$('rten').focus({preventScroll:true})},500)});
+const rvSaved=()=>{try{return JSON.parse(localStorage.getItem('thiep_rsvp')||'null')}catch(_){return null}};
+$('rsvpb').addEventListener('click',e=>{if(editing)return;$('rsvpm').querySelector('.mbody').scrollTop=0;renderRsvpOpts();if(!$('rten').value&&to)$('rten').value=to;
+  const sv=rvSaved(),ed=$('rvedit');if(sv){const D2=rvDays(),lb=sv.ngay==='khong'?'không đến được':(sv.ngay==='ca2'?'cả hai ngày':'ngày '+dm((D2.find(x=>x.k===sv.ngay)||D2[0]).d))+', '+(sv.n||1)+' người';
+    ed.textContent=`Bạn đã xác nhận ${lb}. Sửa rồi bấm “Cập nhật”, chúng mình sẽ dùng bản mới nhất. Bạn giữ nguyên tên “${sv.ten}” để bản mới thay cho bản cũ nhé.`;ed.hidden=false;$('rsvpt').textContent='Sửa xác nhận';$('rsend').textContent='Cập nhật xác nhận';if(sv.msg!=null&&!$('rmsg').value)$('rmsg').value=sv.msg}
+  else{ed.hidden=true}
+  $('rsvpf').hidden=false;$('rdone').hidden=true;$('rstat').textContent='';rvCheck();mdl('rsvpm',true);setTimeout(()=>{if(!$('rten').value)$('rten').focus({preventScroll:true})},500)});
 $('rform').addEventListener('submit',async e=>{e.preventDefault();const ten=$('rten').value.trim(),st=$('rstat'),btn=$('rsend');if(!ten){st.textContent='Bạn nhập tên giúp chúng mình nhé.';$('rten').focus();return}if(!rvDay){st.textContent='Bạn chọn ngày tham dự nhé.';return}
   const done=()=>{const no=rvDay==='khong',d=$('rdone'),D2=rvDays(),lbl=rvDay==='ca2'?'cả hai ngày '+D2.map(x=>dm(x.d)).join(' và '):'ngày '+dm((D2.find(x=>x.k===rvDay)||D2[0]).d);
     d.innerHTML=`<div class="big">${no?'♡':'✓'}</div><h3 class="mt1"></h3><p></p><div class="btns" style="margin-top:14px">${no?'<button class="btn red" type="button" data-act="gift">Mở thiệp mừng yêu thương</button>':''}<button class="btn${no?'':' red'}" type="button" data-act="gb">Gửi lời chúc</button></div>`;
-    d.querySelector('h3').textContent='Cảm ơn '+ten+'!';d.querySelector('p').textContent=no?'Cảm ơn bạn đã báo cho chúng mình. Dù ở xa, tấm lòng và lời chúc của bạn luôn được trân trọng.':`Chúng mình đã nhận được xác nhận ${lbl}, ${rvN} người. Hẹn gặp bạn trong ngày vui nhé!`;
-    $('rsvpf').hidden=true;d.hidden=false;burst(document.body,d.querySelector('.big'),no?18:34);$('rsvpb').textContent='Đã xác nhận · gửi lại'};
+    d.querySelector('h3').textContent=(wasEd?'Đã cập nhật · cảm ơn ':'Cảm ơn ')+ten+'!';d.querySelector('p').textContent=no?'Cảm ơn bạn đã báo cho chúng mình. Dù ở xa, tấm lòng và lời chúc của bạn luôn được trân trọng.':`Chúng mình đã nhận được xác nhận ${lbl}, ${rvN} người. Hẹn gặp bạn trong ngày vui nhé!`;
+    $('rsvpf').hidden=true;d.hidden=false;burst(document.body,d.querySelector('.big'),no?18:34);$('rsvpb').textContent='Đã xác nhận · sửa lại'};
+  const wasEd=!!rvSaved();
   if($('rweb').value){done();return}
   btn.disabled=true;btn.textContent='Đang gửi…';st.textContent='';
   try{const r=await fetch(`${GB.url}/rest/v1/xac_nhan`,{method:'POST',headers:{...GBH,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ten,ngay:rvDay,so_nguoi:rvDay==='khong'?null:rvN,loi_nhan:$('rmsg').value.trim()||null,ben:side})});
     if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(_){}throw new Error(/vừa được gửi|Quá nhiều/.test(m)?m:'')}
-    try{localStorage.setItem('thiep_rsvp',JSON.stringify({ten,ngay:rvDay,n:rvN,ben:side}))}catch(_){}done()}
-  catch(err){st.textContent=err.message||'Chưa gửi được, bạn thử lại sau ít phút nhé.'}finally{btn.textContent='Gửi xác nhận';rvCheck()}});
+    try{localStorage.setItem('thiep_rsvp',JSON.stringify({ten,ngay:rvDay,n:rvN,ben:side,msg:$('rmsg').value.trim(),t:Date.now()}))}catch(_){}done()}
+  catch(err){st.textContent=err.message||'Chưa gửi được, bạn thử lại sau ít phút nhé.'}finally{btn.textContent=rvSaved()?'Cập nhật xác nhận':'Gửi xác nhận';rvCheck()}});
 $('rdone').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;mdl('rsvpm',false);setTimeout(()=>{if(b.dataset.act==='gift'){$('s-gift').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('gift').click(),700)}else{$('s-gb').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>$('gbloi').focus({preventScroll:true}),700)}},350)});
-try{const r=JSON.parse(localStorage.getItem('thiep_rsvp')||'null');if(r){$('rsvpb').textContent='Đã xác nhận · gửi lại';$('rten').value=r.ten||'';rvDay=r.ngay||'';rvN=r.n||1;$('rn').textContent=rvN}}catch(_){}
+try{const r=JSON.parse(localStorage.getItem('thiep_rsvp')||'null');if(r){$('rsvpb').textContent='Đã xác nhận · sửa lại';$('rten').value=r.ten||'';rvDay=r.ngay||'';rvN=r.n||1;$('rn').textContent=rvN}}catch(_){}
 
 /* ======================= CHẾ ĐỘ SỬA CHO CHỦ THIỆP ======================= */
 function textKey(el){if(el.dataset.e!=null){const e=el.dataset.e;return'e:'+(side==='gai'&&SIDEK.has(e)?'g_'+e:e)}return'k:'+el.dataset.k}
@@ -2098,22 +2107,26 @@ function xnBadge(){const b=$('ebxn');if(!b)return;const n=xn.filter(x=>x.id>xnSe
 async function loadXn(){const box=$('exn');box.textContent='Đang tải…';try{const r=await api(`${GB.url}/rest/v1/rpc/ds_xac_nhan`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw 0;xn=await r.json();
     if(xnDel===null)try{const d=await api(`${GB.url}/rest/v1/rpc/xoa_xac_nhan`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"p_id":0}'});xnDel=d.ok}catch(_){xnDel=false}
     renderXn();xnBadge();return xn}catch(_){box.textContent='Chưa tải được danh sách. Bạn thử đăng nhập lại.';return null}}
-function renderXn(){const sx=$('gxs'),box=$('exn');sx.innerHTML='';box.innerHTML='';
+// Khách gửi lại (sửa xác nhận) = cùng tên + cùng bên: chỉ tính bản mới nhất, các bản trước giữ làm lịch sử.
+function xnGroup(){const m=new Map();[...xn].sort((a,b)=>a.id-b.id).forEach(x=>{const k=fold(x.ten)+'|'+(x.ben||'trai'),g=m.get(k);m.set(k,Object.assign({},x,{prev:g?g.prev.concat([{id:g.id,ngay:g.ngay,so_nguoi:g.so_nguoi,ben:g.ben,created_at:g.created_at}]):[]}))});return[...m.values()].sort((a,b)=>b.id-a.id)}
+function renderXn(){const sx=$('gxs'),box=$('exn');sx.innerHTML='';box.innerHTML='';const G=xnGroup();
   const days=b=>[...new Set((b==='gai'?CFG.gai.events:CFG.events).map(e=>String(+e.d.slice(8))))].sort((a,c)=>a-c);
-  const ppl=(b,k)=>xn.filter(x=>(x.ben||'trai')===b&&(x.ngay===k||x.ngay==='ca2')).reduce((a,x)=>a+(x.so_nguoi||1),0);
-  const turns=(b,k)=>xn.filter(x=>(x.ben||'trai')===b&&(x.ngay===k||x.ngay==='ca2')).length;
+  const ppl=(b,k)=>G.filter(x=>(x.ben||'trai')===b&&(x.ngay===k||x.ngay==='ca2')).reduce((a,x)=>a+(x.so_nguoi||1),0);
+  const turns=(b,k)=>G.filter(x=>(x.ben||'trai')===b&&(x.ngay===k||x.ngay==='ca2')).length;
   const card=(big,sm,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;const b=document.createElement('b'),m=document.createElement('small');b.textContent=big;m.textContent=sm;d.append(b,m);sx.appendChild(d)};
-  for(const b of ['trai','gai'])for(const k of days(b))card(ppl(b,k)+' người',(b==='gai'?'Nhà gái':'Nhà trai')+' · '+k+'/12 · '+turns(b,k)+' lượt');
-  card(String(xn.filter(x=>x.ngay==='khong').length),'Không đến được','no');
-  const q=fold(xnQ.trim()),L=xn.filter(x=>(xnF==='all'||(xnF==='khong'?x.ngay==='khong':(x.ben||'trai')===xnF&&x.ngay!=='khong'))&&(!q||fold(x.ten).includes(q)||fold(x.loi_nhan).includes(q)));
-  const hd=document.createElement('p');hd.className='hint';hd.style.margin='4px 0';hd.textContent=xn.length?`Đang hiện ${L.length} / ${xn.length} lượt xác nhận`:'Chưa có khách xác nhận.';box.appendChild(hd);
+  for(const b of ['trai','gai'])for(const k of days(b))card(ppl(b,k)+' người',(b==='gai'?'Nhà gái':'Nhà trai')+' · '+k+'/12 · '+turns(b,k)+' khách');
+  card(String(G.filter(x=>x.ngay==='khong').length),'Không đến được','no');
+  const q=fold(xnQ.trim()),L=G.filter(x=>(xnF==='all'||(xnF==='khong'?x.ngay==='khong':(x.ben||'trai')===xnF&&x.ngay!=='khong'))&&(!q||fold(x.ten).includes(q)||fold(x.loi_nhan).includes(q)));
+  const hd=document.createElement('p');hd.className='hint';hd.style.margin='4px 0';hd.textContent=xn.length?`Đang hiện ${L.length} / ${G.length} khách`+(xn.length>G.length?` · ${xn.length-G.length} lần khách sửa lại`:''):'Chưa có khách xác nhận.';box.appendChild(hd);
   for(const x of L){const row=document.createElement('div');row.className='rrow';const l=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=x.ten;
     if(x.id>xnSeen0){const n=document.createElement('span');n.className='nw';n.textContent='Mới';b.appendChild(n)}
+    if(x.prev.length){const n=document.createElement('span');n.className='ed';n.textContent='Đã sửa';b.appendChild(n)}
     sm.textContent=[xnL(x),x.ngay!=='khong'?(x.so_nguoi||1)+' người':'',ago(x.created_at)].filter(Boolean).join(' · ');l.append(b,sm);
+    if(x.prev.length){const o=x.prev[x.prev.length-1],h=document.createElement('small');h.style.opacity='.7';h.textContent='Lần trước: '+[XNL[o.ngay]||o.ngay,o.ngay!=='khong'?(o.so_nguoi||1)+' người':'',ago(o.created_at)].filter(Boolean).join(' · ')+(x.prev.length>1?` (đã gửi ${x.prev.length+1} lần)`:'');l.appendChild(h)}
     if(x.loi_nhan){const p=document.createElement('p');p.textContent=x.loi_nhan;l.appendChild(p)}row.appendChild(l);
     if(xnDel){const bt=document.createElement('button');bt.type='button';bt.textContent='Xoá';let arm=0;
       bt.addEventListener('click',async()=>{if(!arm){arm=setTimeout(()=>{arm=0;bt.classList.remove('sure');bt.textContent='Xoá'},3500);bt.classList.add('sure');bt.textContent='Xoá thật?';return}
-        clearTimeout(arm);bt.disabled=true;try{const r=await api(`${GB.url}/rest/v1/rpc/xoa_xac_nhan`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_id:x.id})});if(!r.ok)throw 0;xn=xn.filter(y=>y.id!==x.id);renderXn();xnBadge();toast('Đã xoá xác nhận của '+x.ten)}catch(_){bt.disabled=false;toast('Chưa xoá được, thử lại nhé.')}});row.appendChild(bt)}
+        clearTimeout(arm);bt.disabled=true;try{const ids=[x.id,...x.prev.map(o=>o.id)];for(const id of ids){const r=await api(`${GB.url}/rest/v1/rpc/xoa_xac_nhan`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_id:id})});if(!r.ok)throw 0;xn=xn.filter(y=>y.id!==id)}renderXn();xnBadge();toast('Đã xoá xác nhận của '+x.ten)}catch(_){bt.disabled=false;toast('Chưa xoá được, thử lại nhé.')}});row.appendChild(bt)}
     box.appendChild(row)}}
 async function openXn(){xnSeen0=xnSeen();sheetOpen('gsheet',true);if(!xn.length)await loadXn();else renderXn();
   const mx=xn.reduce((a,x)=>Math.max(a,x.id),0);try{if(mx)localStorage.setItem('thiep_xn_seen',String(mx))}catch(_){}xnBadge()}
@@ -2122,7 +2135,7 @@ $('gclose').addEventListener('click',()=>{sheetOpen('gsheet',false);renderXn()})
 $('gxr').addEventListener('click',async()=>{xnSeen0=xnSeen();await loadXn();const mx=xn.reduce((a,x)=>Math.max(a,x.id),0);try{if(mx)localStorage.setItem('thiep_xn_seen',String(mx))}catch(_){}xnBadge()});
 $('gxf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;xnF=b.dataset.f;$$('#gxf button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderXn()});
 $('gxq').addEventListener('input',e=>{xnQ=e.target.value;renderXn()});
-$('ecsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lines=[['Tên','Bên','Ngày tham dự','Số người','Lời nhắn','Thời gian'].map(q).join(',')].concat(xn.map(x=>[x.ten,x.ben==='gai'?'Nhà gái':'Nhà trai',XNL[x.ngay]||x.ngay,x.ngay!=='khong'?(x.so_nguoi||1):'',x.loi_nhan||'',new Date(x.created_at).toLocaleString('vi-VN')].map(q).join(',')));
+$('ecsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lines=[['Tên','Bên','Ngày tham dự','Số người','Lời nhắn','Thời gian','Số lần gửi'].map(q).join(',')].concat(xnGroup().map(x=>[x.ten,x.ben==='gai'?'Nhà gái':'Nhà trai',XNL[x.ngay]||x.ngay,x.ngay!=='khong'?(x.so_nguoi||1):'',x.loi_nhan||'',new Date(x.created_at).toLocaleString('vi-VN'),x.prev.length+1].map(q).join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='khach-xac-nhan-vuong-dan.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $('eout').addEventListener('click',async()=>{if(dirty){try{await saveOV()}catch(_){}}auOut();sheetOpen('esheet',false);editing=false;dirty=false;document.documentElement.classList.remove('editing');$('ebar').hidden=true;$$('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));applyText();renderGrid();abtnShow();toast('Đã đăng xuất.')});
 // ---- tải cấu hình mới nhất từ máy chủ
@@ -2139,7 +2152,18 @@ let mp3s=(CFG.mp3||[]).slice(),mi=0,firstSong=true;const au=new Audio();au.prelo
 // Bài mới thêm chưa có trong danh sách thì phát từ đầu.
 const HOOK=/*HOOK*/{"Bruno Mars - Just The Way You Are (Official Music Video).mp3":66.5,"Bruno Mars - Marry You (Official Lyric Video).mp3":27.5,"Calum Scott - You Are The Reason (Official Video).mp3":115.2,"Christina Perri - A Thousand Years [Official Music Video].mp3":124.8,"Cưới Nhau Đi Bùi Anh Tuấn Hiền Hồ MV Lyrics HD Lúm.mp3":80.3,"ERIK x Kai Đinh ‘Váy Cưới’ Official MV From the Wedding Ceremony of Ms. Vien Vibi and Mr.Linh.mp3":65.6,"Ed Sheeran - Perfect (Official Music Video).mp3":177.3,"Ed Sheeran Thinking Out Loud Official Music Video.mp3":51.6,"Elvis Presley - Can't Help Falling in Love (Lyrics).mp3":21.4,"Jason Mraz - I'm Yours (Official Video) [4K Remaster].mp3":65.2,"LỄ ĐƯỜNG của Hải Long Salim KAI ĐINH Official MV.mp3":132.5,"Lỡ Thương Nhau Bò Sữa Bay OST Mounter x Nguyễn Hùng Official MV.mp3":56.8,"MV YOON MI RAE 윤미래 You are my world 그대라는 세상 The Legend of The Blue Sea 푸른 바다의 전설 OST Part.2.mp3":128.1,"Maroon 5 - Sugar (Official Music Video).mp3":70.7,"Một đời 14 Casper Bon Nghiêm feat.buitruonglinh Track 03 Album SỐ KHÔNG.mp3":173.1,"Official MV 50 NĂM VỀ SAU ĐẶNG THANH TUYỀN x F47 COVER x MECHILL.mp3":87.7,"Shane Filan - Beautiful In White (Official Video).mp3":178.0,"[MV] Gummy(거미) - You Are My Everything l Descendants of the Sun 태양의 후예 OST.mp3":152.9,"[MV] Yurisangja(유리상자)_May I love you_(사랑해도 될까요_).mp3":70.2,"[도깨비 OST Part 4] 크러쉬 (Crush) - Beautiful MV (ENG Sub).mp3":55.1,"Đức Phúc - Em Đồng Ý (I Do) (feat. 911 & Khắc Hưng) (Official Music Video) _ Valentine 2023.mp3":86.1,"Đức Phúc Ngày Đầu Tiên Official Music Video Valentine 2022.mp3":129.1,"莫文蔚 Karen Mok《慢慢喜歡你》Official Music Video.mp3":199.2}/*/HOOK*/;
 const hookOf=s=>{try{const f=decodeURIComponent(String(s).split(/[?#]/)[0].split('/').pop()).normalize('NFC');return +HOOK[f]||0}catch(_){return 0}};
-let curHook=0,fadeT=0;function fadeIn(){clearInterval(fadeT);let v=0;au.volume=0;fadeT=setInterval(()=>{v=Math.min(.85,v+.035);try{au.volume=v}catch(_){}if(v>=.85)clearInterval(fadeT)},100)}
+// Âm lượng đi qua Web Audio để nhỏ dần / to dần được trên mọi máy (iPhone không cho chỉnh âm lượng thẻ audio).
+// Đổi bài khi đang phát: nhỏ dần về 0 rồi mới sang bài mới; bài mới (vào giữa bài) to dần trong ~4 giây, bắt đầu rất khẽ.
+const VOL=.85,AC=window.AudioContext||window.webkitAudioContext;let curHook=0,actx=null,gn=null,routed=false,lvl=VOL,lvlT=0,muteT=0;
+function graph(){if(!AC)return;if(routed){if(actx.state!=='running')actx.resume().catch(()=>{});return}
+  try{actx=actx||new AC()}catch(_){return}
+  const go=()=>{if(routed||!actx||actx.state!=='running')return;try{const sn=actx.createMediaElementSource(au);gn=actx.createGain();gn.gain.value=lvl;sn.connect(gn);gn.connect(actx.destination);routed=true;au.volume=1;clearTimeout(muteT);au.muted=false}catch(_){}};
+  go();if(!routed)actx.resume().then(go).catch(()=>{})}
+function setLvl(v){lvl=v;if(routed)gn.gain.value=v;else try{au.volume=v}catch(_){}}
+function ramp(to,ms,done){clearInterval(lvlT);const from=lvl,t0=performance.now();
+  lvlT=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);setLvl(to>from?from+(to-from)*p*p:to+(from-to)*(1-p)*(1-p));if(p>=1){clearInterval(lvlT);if(done)done()}},40)}
+const wake=()=>{if(actx&&actx.state!=='running'&&src==='mp3'&&!au.paused)actx.resume().catch(()=>{})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});document.addEventListener('pointerdown',wake,true);
 au.addEventListener('loadedmetadata',()=>{if(curHook&&au.currentTime<curHook-1.5&&(!isFinite(au.duration)||au.duration>curHook+30))try{au.currentTime=curHook}catch(_){}});
 // Mỗi lần mở link: trộn ngẫu nhiên thứ tự nhạc (phát hết lượt mới lặp lại), bài mở đầu khác bài mở đầu lần trước.
 function mixSongs(){if(src==='mp3'||mp3s.length<2)return;const m=shuffle(mp3s);let last='';try{last=localStorage.getItem('thiep_bai_dau')||''}catch(_){}
@@ -2166,8 +2190,14 @@ let dockPos=null;
 {let d0=null;const bar=$('dockbar');bar.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=$('ytbox').getBoundingClientRect();d0={x:e.clientX,y:e.clientY,r:innerWidth-r.right,b:innerHeight-r.bottom};bar.setPointerCapture(e.pointerId)});
  bar.addEventListener('pointermove',e=>{if(!d0)return;dockPos={r:d0.r-(e.clientX-d0.x),b:d0.b-(e.clientY-d0.y)};place()});bar.addEventListener('pointerup',()=>d0=null);bar.addEventListener('pointercancel',()=>d0=null)}
 addEventListener('resize',place);$('sheet').querySelector('.pn').addEventListener('scroll',()=>mode==='sheet'&&place());
-function mp3Play(i){if(!mp3s.length)return;mi=(i+mp3s.length)%mp3s.length;if(firstSong){firstSong=false;try{localStorage.setItem('thiep_bai_dau',mp3s[mi].src)}catch(_){}}src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
-  const u=new URL(mp3s[mi].src,location.href).href;if(au.src.split('#')[0]!==u){curHook=hookOf(mp3s[mi].src);au.src=curHook?u+'#t='+curHook:u;if(curHook)fadeIn();else{clearInterval(fadeT);au.volume=.85}}au.play().catch(()=>spin());renderSongs()}
+function mp3Play(i,now){if(!mp3s.length)return;
+  if(!now&&src==='mp3'&&!au.paused&&lvl>.04){ramp(0,700,()=>mp3Play(i,1));return}
+  mi=(i+mp3s.length)%mp3s.length;if(firstSong){firstSong=false;try{localStorage.setItem('thiep_bai_dau',mp3s[mi].src)}catch(_){}}src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
+  const u=new URL(mp3s[mi].src,location.href).href;if(u.startsWith(location.origin+'/'))graph();
+  if(au.src.split('#')[0]!==u){curHook=hookOf(mp3s[mi].src);clearInterval(lvlT);setLvl(0);if(AC&&!routed){au.muted=true;clearTimeout(muteT);muteT=setTimeout(()=>{au.muted=false},1500)}au.src=curHook?u+'#t='+curHook:u}
+  else if(au.paused){clearInterval(lvlT);setLvl(0)}
+  au.play().then(()=>ramp(VOL,curHook?4000:1500)).catch(()=>{clearInterval(lvlT);setLvl(VOL);spin()});renderSongs()}
+function mp3Resume(){graph();clearInterval(lvlT);setLvl(0);au.play().then(()=>ramp(VOL,900)).catch(()=>{setLvl(VOL);spin()})}
 au.addEventListener('ended',()=>{if(src==='mp3')mp3Play(mi+1)});au.addEventListener('play',()=>{spin();renderSongs()});au.addEventListener('pause',()=>{spin();renderSongs()});
 au.addEventListener('error',()=>{if(src==='mp3'&&mp3s.length>1&&au.src)setTimeout(()=>mp3Play(mi+1),400)});
 // Đọc danh sách file nhạc trong thư mục nhac/ của repo GitHub (link dạng <tài khoản>.github.io/<repo>/thiep/), nhớ 30 phút.
@@ -2175,14 +2205,23 @@ function ghRepo(){const h=location.hostname.match(/^([\w-]+)\.github\.io$/i);if(
 const songName=f=>{let b=f.replace(/\.[^.]+$/,'').replace(/^\d{1,3}\s*[-_.]\s*/,'').replace(/_/g,' ').replace(/[\[(][^\])]*(official|lyric|audio|video|m\/?v)[^\])]*[\])]/ig,'').replace(/^\s*(\[?\s*(official\s+)?m\/?v\s*\]?|lyrics?)\s*[-:|]?\s*/i,'').replace(/\s{2,}/g,' ').trim();const k=b.lastIndexOf(' - ');return k>0?{t:b.slice(0,k).trim(),a:b.slice(k+3).trim()}:{t:b,a:''}};
 async function ghMusic(){const g=ghRepo();if(!g)return[];let names=null;
   try{const c=JSON.parse(localStorage.getItem('thiep_nhac')||'null');if(c&&c.k===g.o+'/'+g.r+'/'+g.d&&Array.isArray(c.n)&&c.n.length&&Date.now()-c.t<18e5)names=c.n}catch(_){}
-  if(!names){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),4000);
+  if(!names){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
     const r=await fetch(`https://api.github.com/repos/${g.o}/${g.r}/contents/${g.d}`,{headers:{Accept:'application/vnd.github+json'},signal:ctl.signal});clearTimeout(tm);
     if(r.status===404){names=[]}else if(!r.ok)return[];else{const j=await r.json();names=(Array.isArray(j)?j:[]).filter(x=>x.type==='file'&&/\.(mp3|m4a|aac|ogg)$/i.test(x.name)).map(x=>x.name)}
     if(names.length)try{localStorage.setItem('thiep_nhac',JSON.stringify({k:g.o+'/'+g.r+'/'+g.d,t:Date.now(),n:names}))}catch(_){}}
   return names.slice().sort((a,b)=>a.localeCompare(b,'vi',{numeric:true})).map(n=>Object.assign({src:'nhac/'+encodeURIComponent(n)},songName(n)))}
-const detect=(async()=>{try{const r=await fetch('nhac/danh-sach.txt',{cache:'no-cache'});if(r.ok){const txt=await r.text();txt.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')).forEach(l=>{const [f,t,a]=l.split('|').map(x=>(x||'').trim());if(/\.(mp3|m4a|ogg)$/i.test(f))mp3s.push({src:'nhac/'+f.replace(/^nhac\//,''),t:t||f.replace(/\.[^.]+$/,''),a:a||''})});mixSongs();renderSongs();if(mp3s.length)return}}catch(_){}
-  if(!CFG.mp3Auto||mp3s.length)return;
-  try{const gh=await ghMusic();if(gh.length){gh.forEach(f=>mp3s.push(f));mixSongs();renderSongs();return}}catch(_){}
+// Danh sách bài có sẵn lúc đăng thiệp: khách vừa chạm "Mở thiệp" là phát ngay, không phải chờ hỏi GitHub (mạng điện thoại chậm sẽ lỡ nhạc).
+// Sau đó vẫn hỏi GitHub ở nền: bài mới tải lên được thêm vào, bài đã xoá được bỏ ra.
+const NHAC=/*NHAC*/["Bruno Mars - Just The Way You Are (Official Music Video).mp3","Bruno Mars - Marry You (Official Lyric Video).mp3","Calum Scott - You Are The Reason (Official Video).mp3","Christina Perri - A Thousand Years [Official Music Video].mp3","Cưới Nhau Đi Bùi Anh Tuấn Hiền Hồ MV Lyrics HD Lúm.mp3","ERIK x Kai Đinh ‘Váy Cưới’ Official MV From the Wedding Ceremony of Ms. Vien Vibi and Mr.Linh.mp3","Ed Sheeran - Perfect (Official Music Video).mp3","Ed Sheeran Thinking Out Loud Official Music Video.mp3","Elvis Presley - Can't Help Falling in Love (Lyrics).mp3","Jason Mraz - I'm Yours (Official Video) [4K Remaster].mp3","LỄ ĐƯỜNG của Hải Long Salim KAI ĐINH Official MV.mp3","Lỡ Thương Nhau Bò Sữa Bay OST Mounter x Nguyễn Hùng Official MV.mp3","MV YOON MI RAE 윤미래 You are my world 그대라는 세상 The Legend of The Blue Sea 푸른 바다의 전설 OST Part.2.mp3","Maroon 5 - Sugar (Official Music Video).mp3","Một đời 14 Casper Bon Nghiêm feat.buitruonglinh Track 03 Album SỐ KHÔNG.mp3","Official MV 50 NĂM VỀ SAU ĐẶNG THANH TUYỀN x F47 COVER x MECHILL.mp3","Shane Filan - Beautiful In White (Official Video).mp3","[MV] Gummy(거미) - You Are My Everything l Descendants of the Sun 태양의 후예 OST.mp3","[MV] Yurisangja(유리상자)_May I love you_(사랑해도 될까요_).mp3","[도깨비 OST Part 4] 크러쉬 (Crush) - Beautiful MV (ENG Sub).mp3","Đức Phúc - Em Đồng Ý (I Do) (feat. 911 & Khắc Hưng) (Official Music Video) _ Valentine 2023.mp3","Đức Phúc Ngày Đầu Tiên Official Music Video Valentine 2022.mp3","莫文蔚 Karen Mok《慢慢喜歡你》Official Music Video.mp3"]/*/NHAC*/;
+if(CFG.mp3Auto&&!mp3s.length&&ghRepo()){NHAC.forEach(n=>mp3s.push(Object.assign({src:'nhac/'+encodeURIComponent(n)},songName(n))));mixSongs()}
+function mergeSongs(gh){const keep=new Set(gh.map(f=>f.src)),have=new Set(mp3s.map(m=>m.src));
+  if(src!=='mp3')for(let k=mp3s.length-1;k>=0;k--)if(!keep.has(mp3s[k].src))mp3s.splice(k,1);
+  gh.forEach(f=>{if(!have.has(f.src))mp3s.splice(src==='mp3'?mi+1+Math.floor(Math.random()*(mp3s.length-mi)):mp3s.length,0,f)});
+  mixSongs();renderSongs();if(musicOn&&src!=='mp3'&&!playing&&mp3s.length)mp3Play(0)}
+const detect=(async()=>{try{const r=await fetch('nhac/danh-sach.txt',{cache:'no-cache'});if(r.ok){const txt=await r.text();const L=[];txt.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')).forEach(l=>{const [f,t,a]=l.split('|').map(x=>(x||'').trim());if(/\.(mp3|m4a|ogg)$/i.test(f))L.push({src:'nhac/'+f.replace(/^nhac\//,''),t:t||f.replace(/\.[^.]+$/,''),a:a||''})});if(L.length&&src!=='mp3'){mp3s.splice(0,mp3s.length,...L);mixSongs();renderSongs();return}}}catch(_){}
+  if(!CFG.mp3Auto)return;
+  try{const gh=await ghMusic();if(gh.length){mergeSongs(gh);return}}catch(_){}
+  if(mp3s.length)return;
   const found=[];
   await Promise.all(Array.from({length:12},(_,k)=>new Promise(res=>{const n=String(k+1).padStart(2,'0'),a=new Audio();let done=false;const fin=ok=>{if(done)return;done=true;if(ok)found.push({k,src:'nhac/'+n+'.mp3',t:'Bài nhạc '+(k+1),a:''});a.removeAttribute('src');res()};a.preload='metadata';a.onloadedmetadata=()=>fin(true);a.onerror=()=>fin(false);setTimeout(()=>fin(false),5000);a.src='nhac/'+n+'.mp3'})));
   found.sort((x,y)=>x.k-y.k).forEach(f=>mp3s.push(f));mixSongs();renderSongs()})();
@@ -2199,13 +2238,13 @@ function step(d){if(src==='mp3')return mp3Play(mi+d);const n=ytList().length;pla
 // Gọi ngay trong lúc khách chạm mở thiệp: nếu đã biết danh sách MP3 thì phát luôn; chưa biết thì phát một đoạn im lặng
 // để "mở khoá" âm thanh (iPhone chỉ cho phát tiếng sau một lần chạm), rồi phát bài đầu khi tìm xong danh sách.
 const SILENT='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
-function startMusic(){if(mp3s.length)return mp3Play(0);try{au.src=SILENT;au.play().catch(()=>{})}catch(_){}startMusic2()}
+function startMusic(){if(mp3s.length)return mp3Play(0);graph();try{au.src=SILENT;au.play().catch(()=>{})}catch(_){}startMusic2()}
 async function startMusic2(){await Promise.race([detect,new Promise(r=>setTimeout(r,3000))]);if(mp3s.length)return mp3Play(0);
   mode='dock';playAt(idx);setTimeout(()=>{if(!playing&&mode==='dock')$('dockt').textContent='Chạm ▶ trong khung để nghe nhạc'},3500)}
 function openSheet(){sheetOpen('sheet',true);renderSongs();if(src==='yt'&&pReady){mode='sheet';setTimeout(place,460);place()}}
 function closeSheet(){sheetOpen('sheet',false);mode=(src==='yt'&&playing)?'dock':'off';place()}
 $('disc').addEventListener('click',openSheet);$('sclose').addEventListener('click',closeSheet);$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-$('ptoggle').addEventListener('click',()=>{if(src==='mp3')return au.paused?au.play().catch(()=>{}):au.pause();if(!src&&mp3s.length)return mp3Play(mi);if(!pReady||!playing&&mode==='off')return playAt(idx);playing?player.pauseVideo():player.playVideo()});
+$('ptoggle').addEventListener('click',()=>{if(src==='mp3')return au.paused?mp3Resume():au.pause();if(!src&&mp3s.length)return mp3Play(mi);if(!pReady||!playing&&mode==='off')return playAt(idx);playing?player.pauseVideo():player.playVideo()});
 $('pnext').addEventListener('click',()=>step(1));$('pprev').addEventListener('click',()=>step(-1));$('dnext').addEventListener('click',()=>step(1));$('dlist').addEventListener('click',openSheet);
 $('dclose').addEventListener('click',()=>{if(pReady)player.pauseVideo();pending=false;mode='off';place()});
 
@@ -2406,7 +2445,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130141830';
+const BUILD='20261130143753';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
