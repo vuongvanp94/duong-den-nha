@@ -742,6 +742,8 @@ html.editing .atools{display:flex}
 @keyframes fsp{from{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(0)}to{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.2) rotate(160deg)}}
 @media (prefers-reduced-motion:reduce){.fbody .wl,.fbody .wr,.fbody .fstar,.fbody .fface{animation:none}}
 html.editing .fairy,html.editing .fairyfx{display:none}
+.mtap{position:fixed;z-index:46;top:calc(max(14px,env(safe-area-inset-top)) + 56px);right:max(10px,calc(50% - 250px));padding:7px 13px;border:0;border-radius:999px;background:#1b1214e8;color:#fff;font:600 12.5px var(--sans);box-shadow:0 8px 22px #0005;opacity:0;translate:0 -8px;pointer-events:none;transition:.35s}
+.mtap.on{opacity:1;translate:0 0;pointer-events:auto;animation:mtp 1.6s ease-in-out infinite}@keyframes mtp{50%{box-shadow:0 0 0 6px #ffffff2e,0 8px 22px #0005}}
 .upd{position:fixed;z-index:131;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 64px));translate:-50% calc(-100% - 90px);display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border:0;border-radius:999px;background:#1b1214f0;color:#fff;font:500 13.5px var(--sans);white-space:nowrap;box-shadow:0 10px 30px #0005;cursor:pointer;transition:translate .6s cubic-bezier(.2,.8,.2,1)}
 .upd.on{translate:-50% 0}.upd b{background:#f3d27a;color:#3a2410;padding:7px 13px;border-radius:999px;font-weight:700}
 .toast{position:fixed;z-index:130;left:50%;top:max(72px,calc(env(safe-area-inset-top) + 64px));translate:-50% 0;background:#1b1214f2;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
@@ -1132,7 +1134,7 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 
 <nav class="rail" id="rail" aria-label="Mục lục thiệp"><span class="rl"><i id="rfill"></i></span><ol id="rlist"></ol></nav>
 <div class="fly" id="fly" role="status"></div>
-<button class="disc" id="disc" type="button" aria-label="Nhạc cưới"><span class="note">♪</span></button>
+<button class="disc" id="disc" type="button" aria-label="Nhạc cưới"><span class="note">♪</span></button><button class="mtap" id="mtap" type="button">♪ Chạm để nghe tiếp nhạc</button>
 <button class="tbtn" id="tbtn" type="button">Chọn mẫu</button>
 <button class="abtn" id="abtn" type="button">Chủ thiệp</button>
 <div class="ebar" id="ebar" hidden><span aria-label="Đang sửa thiệp">✎</span><button type="button" id="exnb">Khách <i id="ebxn"></i></button><button type="button" data-pm>Ảnh</button><button type="button" id="eset">Cài đặt</button><button type="button" class="hl" id="esave">Lưu</button><button type="button" id="eexit">Xong</button></div>
@@ -2167,8 +2169,33 @@ function lvlFollow(ms){clearInterval(lvlT);const h=curHook,a0=performance.now();
   else ramp(VOL,ms)}
 function ramp(to,ms,done){clearInterval(lvlT);const from=lvl,t0=performance.now();
   lvlT=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);setLvl(to>from?from+(to-from)*p*p:to+(from-to)*(1-p)*(1-p));if(p>=1){clearInterval(lvlT);if(done)done()}},40)}
-const wake=()=>{if(actx&&actx.state!=='running'&&src==='mp3'&&!au.paused)actx.resume().catch(()=>{})};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});document.addEventListener('pointerdown',wake,true);
+// Tự phát tiếp khi quay lại thiệp: kéo trung tâm thông báo / trung tâm điều khiển, sang Cài đặt hay app khác, khoá máy, có cuộc gọi…
+// Hệ điều hành (nhất là iPhone) tự dừng nhạc lúc đó; khi thiệp hiện lại, nhạc tự chạy tiếp và to dần lên (không bật to đột ngột).
+// Không tự chạy lại nếu khách tự bấm dừng (nút trên thiệp hoặc nút dừng ở màn hình khoá / trung tâm điều khiển).
+// Máy nào bắt phải chạm mới cho phát thì hiện nút nhỏ "Chạm để nghe tiếp nhạc"; chạm bất kỳ đâu trên thiệp cũng phát tiếp.
+let wantPlay=false,resBusy=false,resLast=0,pageFocus=true;
+const mtap=$('mtap'),tapHint=on=>mtap.classList.toggle('on',!!on);
+function autoResume(force){
+  if(!wantPlay||src!=='mp3'||!mp3s.length){tapHint(0);return}
+  const silent=actx&&actx.state!=='running';if(!au.paused&&!silent){tapHint(0);return}
+  if(!pageFocus&&document.hasFocus&&document.hasFocus())pageFocus=true;
+  if(!force&&(document.hidden||!pageFocus||resBusy||Date.now()-resLast<1500))return;
+  if(au.error)return;resBusy=true;resLast=Date.now();
+  const wait=(pr,ms)=>Promise.race([pr,new Promise(r=>setTimeout(r,ms))]);
+  wait(silent?actx.resume().catch(()=>{}):0,1500).then(()=>{if(au.paused){clearInterval(lvlT);setLvl(0);return au.play()}setLvl(0)})
+    .then(()=>{lvlFollow(1400);resBusy=false;tapHint(actx&&actx.state!=='running')})
+    .catch(()=>{resBusy=false;setLvl(0);tapHint(1)})}
+mtap.addEventListener('click',e=>{e.stopPropagation();pageFocus=true;autoResume(true)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(autoResume,350)});
+addEventListener('focus',()=>{pageFocus=true;setTimeout(autoResume,350)});addEventListener('blur',()=>{pageFocus=false});
+addEventListener('pageshow',()=>setTimeout(autoResume,350));
+['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{pageFocus=true;if(wantPlay&&src==='mp3'&&(au.paused||actx&&actx.state!=='running'))autoResume(true)},true));
+au.addEventListener('pause',()=>{if(wantPlay)setTimeout(autoResume,900)});
+setInterval(()=>autoResume(),2000);
+// Nút điều khiển ở màn hình khoá / trung tâm điều khiển: hiện tên bài, bấm dừng là khách chủ động dừng.
+if('mediaSession' in navigator){const H=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(_){}};
+  H('play',()=>{if(src==='mp3'){wantPlay=true;mp3Resume()}});H('pause',()=>{wantPlay=false;tapHint(0);au.pause()});H('nexttrack',()=>step(1));H('previoustrack',()=>step(-1))}
+function msMeta(){try{if(!window.MediaMetadata)return;const m=mp3s[mi];navigator.mediaSession.metadata=new MediaMetadata({title:m.t,artist:m.a||'Nhạc cưới',album:document.title.split(' · ')[0],artwork:[{src:new URL('anh/chia-se.jpg',location.href).href,sizes:'1200x630',type:'image/jpeg'}]})}catch(_){}}
 au.addEventListener('loadedmetadata',()=>{const h=curHook&&curHook[0];if(h&&au.currentTime<h-1.5&&(!isFinite(au.duration)||au.duration>h+30))try{au.currentTime=h}catch(_){}});
 // Mỗi lần mở link: trộn ngẫu nhiên thứ tự nhạc (phát hết lượt mới lặp lại), bài mở đầu khác bài mở đầu lần trước.
 function mixSongs(){if(src==='mp3'||mp3s.length<2)return;const m=shuffle(mp3s);let last='';try{last=localStorage.getItem('thiep_bai_dau')||''}catch(_){}
@@ -2197,12 +2224,12 @@ let dockPos=null;
 addEventListener('resize',place);$('sheet').querySelector('.pn').addEventListener('scroll',()=>mode==='sheet'&&place());
 function mp3Play(i,now){if(!mp3s.length)return;
   if(!now&&src==='mp3'&&!au.paused&&lvl>.04){ramp(0,700,()=>mp3Play(i,1));return}
-  mi=(i+mp3s.length)%mp3s.length;if(firstSong){firstSong=false;try{localStorage.setItem('thiep_bai_dau',mp3s[mi].src)}catch(_){}}src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
+  mi=(i+mp3s.length)%mp3s.length;wantPlay=true;tapHint(0);if(firstSong){firstSong=false;try{localStorage.setItem('thiep_bai_dau',mp3s[mi].src)}catch(_){}}src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
   const u=new URL(mp3s[mi].src,location.href).href;if(u.startsWith(location.origin+'/'))graph();
   if(au.src.split('#')[0]!==u){curHook=hookOf(mp3s[mi].src);clearInterval(lvlT);setLvl(0);if(AC&&!routed){au.muted=true;clearTimeout(muteT);muteT=setTimeout(()=>{au.muted=false},1500)}au.src=curHook&&curHook[0]?u+'#t='+curHook[0]:u}
   else if(au.paused){clearInterval(lvlT);setLvl(0)}
-  au.play().then(()=>lvlFollow(2500)).catch(()=>{clearInterval(lvlT);setLvl(VOL);spin()});renderSongs()}
-function mp3Resume(){graph();clearInterval(lvlT);setLvl(0);au.play().then(()=>lvlFollow(900)).catch(()=>{setLvl(VOL);spin()})}
+  au.play().then(()=>lvlFollow(2500)).catch(()=>{clearInterval(lvlT);setLvl(0);spin();if(musicOn)tapHint(1)});renderSongs();msMeta()}
+function mp3Resume(){wantPlay=true;tapHint(0);graph();clearInterval(lvlT);setLvl(0);au.play().then(()=>lvlFollow(900)).catch(()=>{spin();tapHint(1)})}
 au.addEventListener('ended',()=>{if(src==='mp3')mp3Play(mi+1)});au.addEventListener('play',()=>{spin();renderSongs()});au.addEventListener('pause',()=>{spin();renderSongs()});
 au.addEventListener('error',()=>{if(src==='mp3'&&mp3s.length>1&&au.src)setTimeout(()=>mp3Play(mi+1),400)});
 // Đọc danh sách file nhạc trong thư mục nhac/ của repo GitHub (link dạng <tài khoản>.github.io/<repo>/thiep/), nhớ 30 phút.
@@ -2234,7 +2261,7 @@ let pReady=false,pending=false,ytFail=false;
 function makePlayer(){loadYT().then(r=>{if(r==='fail'||!window.YT){ytFail=true;return}
   player=new YT.Player('ytp',{width:'100%',height:'100%',videoId:ytList()[idx].id,playerVars:{playsinline:1,rel:0,modestbranding:1},
     events:{onReady:e=>{pReady=true;e.target.setVolume(70);if(pending){pending=false;e.target.playVideo()}},onStateChange:e=>{playing=e.data===1;if(playing){src='yt';if(!au.paused)au.pause();const s=ytList()[idx];$('dockt').textContent=s.t+' · '+s.a}spin();if(e.data===0)step(1);renderSongs()},onError:()=>step(1)}})})}
-function playAt(i){idx=i;src='yt';if(!au.paused)au.pause();const s=ytList()[i];$('dockt').textContent=s.t+' · '+s.a;
+function playAt(i){idx=i;src='yt';wantPlay=false;tapHint(0);if(!au.paused)au.pause();const s=ytList()[i];$('dockt').textContent=s.t+' · '+s.a;
   if(ytFail){$('slot').textContent='Không tải được trình phát nhạc. Kiểm tra kết nối mạng.';mode='off';place();return}
   if(mode==='off')mode=$('sheet').classList.contains('open')?'sheet':'dock';renderSongs();place();
   if(pReady){const c=(player.getVideoData&&player.getVideoData().video_id)||'';if(c===s.id)player.playVideo();else player.loadVideoById(s.id)}else pending=true}
@@ -2249,7 +2276,7 @@ async function startMusic2(){await Promise.race([detect,new Promise(r=>setTimeou
 function openSheet(){sheetOpen('sheet',true);renderSongs();if(src==='yt'&&pReady){mode='sheet';setTimeout(place,460);place()}}
 function closeSheet(){sheetOpen('sheet',false);mode=(src==='yt'&&playing)?'dock':'off';place()}
 $('disc').addEventListener('click',openSheet);$('sclose').addEventListener('click',closeSheet);$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
-$('ptoggle').addEventListener('click',()=>{if(src==='mp3')return au.paused?mp3Resume():au.pause();if(!src&&mp3s.length)return mp3Play(mi);if(!pReady||!playing&&mode==='off')return playAt(idx);playing?player.pauseVideo():player.playVideo()});
+$('ptoggle').addEventListener('click',()=>{if(src==='mp3'){if(au.paused)return mp3Resume();wantPlay=false;tapHint(0);return au.pause()}if(!src&&mp3s.length)return mp3Play(mi);if(!pReady||!playing&&mode==='off')return playAt(idx);playing?player.pauseVideo():player.playVideo()});
 $('pnext').addEventListener('click',()=>step(1));$('pprev').addEventListener('click',()=>step(-1));$('dnext').addEventListener('click',()=>step(1));$('dlist').addEventListener('click',openSheet);
 $('dclose').addEventListener('click',()=>{if(pReady)player.pauseVideo();pending=false;mode='off';place()});
 
@@ -2450,7 +2477,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130144430';
+const BUILD='20261130150307';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
