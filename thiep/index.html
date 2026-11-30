@@ -23,8 +23,8 @@
 <meta name="twitter:image" content="https://vuongvanp94.github.io/duong-den-nha/thiep/anh/chia-se.jpg">
 <meta name="theme-color" content="#5e1520">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Noto+Serif+Display:wght@300;400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prata&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!-- Phông chữ tải song song, không chặn thiệp: mạng chậm / bị chặn thì thiệp vẫn mở được bằng phông dự phòng -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Noto+Serif+Display:wght@300;400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prata&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Noto+Serif+Display:wght@300;400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Prata&display=swap"></noscript>
 <style>
 /* 20 mẫu thiệp: mỗi mẫu là một bộ màu, phông, hoạ tiết, kiểu ảnh bìa và hiệu ứng mở thiệp riêng (đặt trong THEMES). */
 :root{color-scheme:light;--ivory:#faf6f0;--paper:#fffdf8;--card:#fffdf8;--ink:#2b1f1f;--mute:#7b6a65;--line:#ecdfd0;--red:#8e1830;--gold:#b98f4f;--gold2:#e7d2a6;--on:#fff;--head:#8e1830;--blue:#1a73e8;
@@ -1331,7 +1331,29 @@ html.editing .fairy,html.editing .fairyfx{display:none}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* Chạy ngay khi bìa thiệp vừa hiện, trước khi phần còn lại của thiệp tải xong (mạng chậm trong Zalo / 4G):
+   điền sẵn tên cô dâu chú rể, tên khách, thiệp nhà trai / nhà gái; bấm "Mở thiệp" sớm thì ghi nhận và tự mở khi tải xong.
+   Nếu sau 12 giây thiệp vẫn chưa sẵn sàng thì hiện hướng dẫn tải lại / mở bằng trình duyệt (kèm mã lỗi nếu có). Viết kiểu cũ để chạy được trên máy đời cũ. */
+(function(){
+  var E=null;window.addEventListener('error',function(e){if(!E&&!window.__thiepReady&&e.message)E=e.message+(e.lineno?' · dòng '+e.lineno:'')});
+  function q(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search);if(!m)return'';try{return decodeURIComponent(m[1].replace(/\+/g,' '))}catch(_){return m[1]}}
+  var ben=q('ben'),to=q('to').replace(/\s+/g,' ').replace(/^\s|\s$/g,'').slice(0,60),g='Vương',b='Đan';
+  var ns=document.querySelectorAll('#cover [data-k]');
+  if(ns.length>=2){ns[0].textContent=ben==='gai'?b:g;ns[1].textContent=ben==='gai'?g:b}
+  if(to){var gn=document.getElementById('gn');if(gn)gn.textContent=to}
+  if(ben==='trai'||ben==='gai'){var f=document.getElementById('cfrom');if(f){f.textContent=ben==='gai'?'Thiệp nhà gái · Chủ nhật 13.12.2026':'Thiệp nhà trai · Chủ nhật 20.12.2026';f.hidden=false}
+    document.title=ben==='gai'?'Thiệp cưới Đan & Vương · 13.12.2026':'Thiệp cưới Vương & Đan · 20.12.2026'}
+  var ob=document.getElementById('open'),sl=document.getElementById('seal');
+  function early(){if(window.__thiepReady)return;window.__wantOpen=1;if(ob)ob.textContent='Đang mở thiệp…'}
+  if(ob)ob.addEventListener('click',early);if(sl)sl.addEventListener('click',early);
+  setTimeout(function(){if(window.__thiepReady)return;var c=document.getElementById('ccard');if(!c)return;var d=document.createElement('div');d.id='slow';
+    d.style.cssText='margin:14px 6px 0;font:500 13px/1.5 system-ui,sans-serif;color:#7a6a63;text-align:center';
+    var inapp=/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent);
+    d.innerHTML=(E?'Thiệp chưa mở được trên trình duyệt này.':'Mạng đang chậm, thiệp vẫn đang tải…')+'<br><a href="#" id="slowr" style="color:inherit;font-weight:700">Tải lại thiệp</a>'+(inapp?' · hoặc bấm <b>⋯</b> → <b>Mở bằng trình duyệt</b>':'')+(E?'<br><small style="opacity:.6">Mã lỗi: '+E.replace(/</g,'&lt;')+'</small>':'');
+    c.appendChild(d);document.getElementById('slowr').onclick=function(e){e.preventDefault();location.reload()}},12000);
+})();
+</script>
 <script>
 {
 /* ====================== THÔNG TIN THIỆP (sửa ở đây) ====================== */
@@ -2356,7 +2378,15 @@ function steps(arr,id){const el=$(id||'steps');el.innerHTML=arr.map((s,i)=>`<li 
 const gurl=via=>`https://www.google.com/maps/dir/?api=1&destination=${H[0]},${H[1]}${via.length?'&waypoints='+via.map(p=>p[0]+','+p[1]).join('%7C'):''}&travelmode=driving`;
 const setG=via=>$('gmaps').href=gurl(via);
 function armSteps(a,m){return[{t:a.s1,d:a.d1+' Google Maps sẽ dẫn bạn tới đây.',m,c:'go'},{t:a.s2,d:a.e==='G'?'Vào ngõ 7, Đường Nhà Thờ, đi thẳng đến đầu ngõ 6.':'Đi thẳng lên đến đầu ngõ 6.',m:a.e==='G'?'140 m':'250 m'},{t:a.e==='G'?'Rẽ phải vào ngõ 6':'Rẽ trái vào ngõ 6',d:'Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.',m:'80 m'},HOME]}
-function initMap(){if(map){setTimeout(()=>map.invalidateSize(),60);return}if(!window.L){chip('Không tải được bản đồ');return}
+// Thư viện bản đồ chỉ tải khi cần (không chặn thiệp lúc mở). Thử lần lượt: bản lưu cùng chỗ với thiệp → cdnjs → jsdelivr.
+let llP=null;
+function loadLeaflet(){if(window.L)return Promise.resolve();if(llP)return llP;
+  const SRC=[['leaflet.js','leaflet.css'],['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'],['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js','https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css']];
+  const one=([js,css])=>new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href=css;document.head.appendChild(l);
+    const sc=document.createElement('script');sc.src=js;sc.async=true;const t=setTimeout(()=>{sc.remove();no()},9000);sc.onload=()=>{clearTimeout(t);window.L?ok():no()};sc.onerror=()=>{clearTimeout(t);sc.remove();l.remove();no()};document.head.appendChild(sc)});
+  llP=SRC.reduce((pr,x)=>pr.catch(()=>one(x)),Promise.reject()).catch(e=>{llP=null;throw e});return llP}
+let pendPos=null,pendPosG=null;
+function initMap(){if(map){setTimeout(()=>map.invalidateSize(),60);return}if(!window.L){chip('Đang tải bản đồ…');loadLeaflet().then(()=>{initMap();if(pendPos){const q=pendPos;pendPos=null;onPos(q)}}).catch(()=>chip('Chưa tải được bản đồ · thử lại sau'));return}
   map=L.map('mp',{zoomControl:false}).setView(ll(H),16);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);L.control.zoom({position:'bottomright'}).addTo(map);
   const ic=(c,h,s)=>L.divIcon({className:'',html:`<div class="pin ${c}">${h}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]});
   const tip=(m,t,dir,keep)=>m.bindTooltip(t,{permanent:true,direction:dir||'right',offset:[dir==='left'?-16:16,0],className:'lbl'+(keep?' keep':'')});
@@ -2435,7 +2465,7 @@ async function decide(p,acc){const dh=dist(p,H);
   else{setRec('Gợi ý từ chỗ bạn','Vào nhà bằng '+arm.name,`Bạn ở phía ${dir}, cách nhà khoảng ${km(dh)} đường chim bay`);chip(`Cách nhà ~${km(dh)}`,true);steps(armSteps(arm,''));$('mhint').textContent='Chưa tính được đường theo mạng, trang dùng bảng tính sẵn. Google Maps vẫn dẫn đường bình thường.'}
   setG(arm.e==='G'?[D.gate,D.ngo6]:[D.corner,D.ngo6]);
   if(follow){const b=L.latLngBounds([ll(p),ll(H)]);if(route)route.geometry.coordinates.forEach(c=>b.extend([c[1],c[0]]));map.fitBounds(b.pad(.12),{maxZoom:17});follow=false}}
-function onPos(pos){const p=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;lastP=p;
+function onPos(pos){if(!map){pendPos=pos;return}const p=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;lastP=p;
   if(!me){me=L.marker(ll(p),{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1000}).addTo(map);meAcc=L.circle(ll(p),{radius:acc,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(map)}else{me.setLatLng(ll(p));meAcc.setLatLng(ll(p)).setRadius(acc)}
   $('locate').textContent='Đang theo dõi vị trí';const first=!lastMkP&&!mkBusy;navMk(p,acc,first)}
 
@@ -2457,7 +2487,7 @@ $('locreload').addEventListener('click',()=>{try{sessionStorage.setItem('thiep_m
 // ---- bản đồ nhà gái (đơn giản: ghim vị trí + mở ứng dụng bản đồ)
 let mapGo=null;
 function initMapG(){const H2=CFG.gai.home;$('gmapg').href=`https://www.google.com/maps/dir/?api=1&destination=${H2[0]},${H2[1]}&travelmode=driving`;const am=$('amapg');am.href=`https://maps.apple.com/?daddr=${H2[0]},${H2[1]}&dirflg=d`;am.hidden=!(IOS||/Macintosh/.test(UA))||!!INAPP;
-  if(mapGo){setTimeout(()=>mapGo.invalidateSize(),60);return}if(!window.L)return;
+  if(mapGo){setTimeout(()=>mapGo.invalidateSize(),60);return}if(!window.L){chipG('Đang tải bản đồ…');loadLeaflet().then(()=>{initMapG();if(pendPosG){const q=pendPosG;pendPosG=null;onPosG(q)}}).catch(()=>chipG('Chưa tải được bản đồ · thử lại sau'));return}
   mapGo=L.map('mpg',{zoomControl:false}).setView([H2[0],H2[1]],16);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapGo);L.control.zoom({position:'bottomright'}).addTo(mapGo);
   L.marker([H2[0],H2[1]],{icon:L.divIcon({className:'',html:'<div class="pin home">囍</div>',iconSize:[36,36],iconAnchor:[18,18]}),zIndexOffset:900}).addTo(mapGo).bindTooltip('<b>Nhà gái</b>',{permanent:true,direction:'left',offset:[-16,0],className:'lbl keep'});
   layerG=L.layerGroup().addTo(mapGo);stepsG0();geoState().then(s=>{if(s==='granted')startG()})}
@@ -2491,7 +2521,7 @@ async function decideG(p,acc){const H2=CFG.gai.home,dh=dist(p,H2);
   setRecG('Gợi ý từ chỗ bạn',main?'Đi theo '+(main.name||main.ref)+' tới nhà gái':'Đường từ chỗ bạn tới nhà gái',`Còn khoảng ${km(r.distance)} · ${mins(r.duration)} đi xe`);chipG(`Cách nhà ${km(r.distance)} · ${mins(r.duration)}`,true);
   $('mhintG').textContent='Bạn ở phía '+dir+' của nhà gái. Đường được tính lại khi bạn đi thêm khoảng 150 m.';
   if(followG){const b=L.latLngBounds([ll(p),ll(H2)]);r.geometry.coordinates.forEach(c=>b.extend([c[1],c[0]]));mapGo.fitBounds(b.pad(.12),{maxZoom:17});followG=false}}
-function onPosG(pos){const p=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;
+function onPosG(pos){if(!mapGo){pendPosG=pos;return}const p=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;
   if(!meG){meG=L.marker(ll(p),{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1000}).addTo(mapGo);meAccG=L.circle(ll(p),{radius:acc,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(mapGo)}else{meG.setLatLng(ll(p));meAccG.setLatLng(ll(p)).setRadius(acc)}
   $('locateG').textContent='Đang theo dõi vị trí';decideG(p,acc)}
 function onErrG(e){$('mhintG').textContent=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép lại, hoặc bấm Mở Google Maps.':'Chưa lấy được vị trí. Thử lại sau ít giây.';chipG(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí');$('locateG').textContent=e.code===1?'Bật lại vị trí':'Thử lại';if(e.code===1&&cur==='map')locGuide()}
@@ -2539,7 +2569,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130155706';
+const BUILD='20261130161036';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
@@ -2554,9 +2584,11 @@ const BUILD='20261130155706';
 $('loccopy').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);$('loccopy').textContent='Đã sao chép link'}catch(_){$('loccopy').textContent=u}});
 let geoPerm=null;
 async function geoState(){try{if(!navigator.permissions||!navigator.permissions.query)return'unknown';if(!geoPerm){geoPerm=await navigator.permissions.query({name:'geolocation'});geoPerm.onchange=()=>{if(geoPerm.state==='granted'){if($('locm').classList.contains('open'))mdl('locm',false);side==='gai'?startG():start()}}}return geoPerm.state}catch(_){return'unknown'}}
-function onErr(e){$('mhint').textContent=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn một cách đi từ cây xăng bên dưới.':'Chưa lấy được vị trí. Thử lại sau ít giây.';chip(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí');$('locate').textContent=e.code===1?'Bật lại vị trí':'Thử lại';if(e.code===1&&cur==='map')locGuide()}
+function onErr(e){$('mhint').textContent=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn một mốc bên dưới để xem đường đi.':'Chưa lấy được vị trí. Thử lại sau ít giây.';chip(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí');$('locate').textContent=e.code===1?'Bật lại vị trí':'Thử lại';if(e.code===1&&cur==='map')locGuide()}
 function start(){if(!navigator.geolocation){$('mhint').textContent='Trình duyệt không hỗ trợ định vị.';return}fixMode=false;follow=true;lastRoute=null;lastMkP=null;chip('Đang lấy vị trí…',true);if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
 $('locate').addEventListener('click',async()=>{initMap();if(INAPP&&!navigator.geolocation){locGuide();return}const st=await geoState();if(st==='denied'){locGuide();return}start()});
+window.__thiepReady=true;{const sl=$('slow');if(sl)sl.remove();const ob=$('open');if(ob&&ob.textContent==='Đang mở thiệp…')ob.textContent='Mở thiệp';if(window.__wantOpen){window.__wantOpen=0;setTimeout(()=>{if(ob&&!ob.hidden)ob.click()},60)}}
+addEventListener('load',()=>setTimeout(()=>loadLeaflet().catch(()=>{}),5000));
 }
 </script>
 </body>
