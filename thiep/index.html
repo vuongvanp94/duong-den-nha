@@ -2149,10 +2149,11 @@ applyText();loadOV();
 /* ======================= MUSIC: MP3 phát ẩn + YouTube ======================= */
 let player=null,ytReady=null,ytLang=CFG.firstSong.lang,idx=CFG.firstSong.i,playing=false,mode='off',src=null,tab=null;
 let mp3s=(CFG.mp3||[]).slice(),mi=0,firstSong=true;const au=new Audio();au.preload='auto';au.volume=.85;
-// Mỗi bài: [giây bắt đầu, giây vào điệp khúc], tính sẵn bằng phân tích âm thanh. Điệp khúc = đoạn lặp lại nhiều + năng lượng cao;
-// điểm bắt đầu lùi lại 10–18 giây, đúng đầu một câu nhạc (tròn 4 hoặc 8 ô nhịp, chỗ đổi đoạn / ngắt hơi), không cắt giữa câu.
-// Từ điểm bắt đầu nhạc nhỏ rồi to dần, bám theo thời gian bài hát, tới điệp khúc thì đủ âm lượng. Bài mới thêm chưa phân tích thì phát từ đầu.
-const HOOK=/*HOOK*/{"Bruno Mars - Just The Way You Are (Official Music Video).mp3":[49.1,66.9],"Bruno Mars - Marry You (Official Lyric Video).mp3":[14.5,27.9],"Calum Scott - You Are The Reason (Official Video).mp3":[104.3,115.6],"Christina Perri - A Thousand Years [Official Music Video].mp3":[114.7,125.2],"Cưới Nhau Đi Bùi Anh Tuấn Hiền Hồ MV Lyrics HD Lúm.mp3":[71.3,80.7],"ERIK x Kai Đinh ‘Váy Cưới’ Official MV From the Wedding Ceremony of Ms. Vien Vibi and Mr.Linh.mp3":[50.9,66.0],"Ed Sheeran - Perfect (Official Music Video).mp3":[162.3,177.7],"Ed Sheeran Thinking Out Loud Official Music Video.mp3":[39.7,52.0],"Elvis Presley - Can't Help Falling in Love (Lyrics).mp3":[12.2,21.8],"Jason Mraz - I'm Yours (Official Video) [4K Remaster].mp3":[52.7,65.6],"LỄ ĐƯỜNG của Hải Long Salim KAI ĐINH Official MV.mp3":[118.6,132.9],"Lỡ Thương Nhau Bò Sữa Bay OST Mounter x Nguyễn Hùng Official MV.mp3":[41.1,57.2],"MV YOON MI RAE 윤미래 You are my world 그대라는 세상 The Legend of The Blue Sea 푸른 바다의 전설 OST Part.2.mp3":[113.8,128.5],"Maroon 5 - Sugar (Official Music Video).mp3":[55.0,71.1],"Một đời 14 Casper Bon Nghiêm feat.buitruonglinh Track 03 Album SỐ KHÔNG.mp3":[159.2,173.5],"Official MV 50 NĂM VỀ SAU ĐẶNG THANH TUYỀN x F47 COVER x MECHILL.mp3":[74.8,88.1],"Shane Filan - Beautiful In White (Official Video).mp3":[165.7,178.4],"[MV] Gummy(거미) - You Are My Everything l Descendants of the Sun 태양의 후예 OST.mp3":[139.0,153.3],"[MV] Yurisangja(유리상자)_May I love you_(사랑해도 될까요_).mp3":[55.9,70.6],"[도깨비 OST Part 4] 크러쉬 (Crush) - Beautiful MV (ENG Sub).mp3":[38.0,55.5],"Đức Phúc - Em Đồng Ý (I Do) (feat. 911 & Khắc Hưng) (Official Music Video) _ Valentine 2023.mp3":[76.4,86.5],"Đức Phúc Ngày Đầu Tiên Official Music Video Valentine 2022.mp3":[112.7,129.5],"莫文蔚 Karen Mok《慢慢喜歡你》Official Music Video.mp3":[184.7,199.6]}/*/HOOK*/;
+// Mỗi bài: [giây bắt đầu, giây vào điệp khúc], tính sẵn bằng phân tích âm thanh. Điệp khúc = đoạn lặp lại nhiều + năng lượng cao.
+// Điểm bắt đầu lùi 15–20 giây trước điệp khúc (tới ~23 giây nếu câu trước hát liền mạch), đúng đầu một câu hát: tách giọng khỏi nhạc nền,
+// lấy chỗ ngắt hơi giữa hai câu, ngay trước ô nhịp — thường là đầu đoạn chuẩn bị lên điệp khúc. Không cắt giữa câu.
+// Âm lượng: bắt đầu 30%, tăng đều theo từng giây lên 100% trong 6 giây. Bài mới thêm chưa phân tích thì phát từ đầu, cũng 30% → 100%.
+const HOOK=/*HOOK*/{"Bruno Mars - Just The Way You Are (Official Music Video).mp3":[49.3,66.9],"Bruno Mars - Marry You (Official Lyric Video).mp3":[8.2,27.9],"Calum Scott - You Are The Reason (Official Video).mp3":[92.4,115.6],"Christina Perri - A Thousand Years [Official Music Video].mp3":[104.3,125.2],"Cưới Nhau Đi Bùi Anh Tuấn Hiền Hồ MV Lyrics HD Lúm.mp3":[61.3,80.7],"ERIK x Kai Đinh ‘Váy Cưới’ Official MV From the Wedding Ceremony of Ms. Vien Vibi and Mr.Linh.mp3":[51.2,66.0],"Ed Sheeran - Perfect (Official Music Video).mp3":[161.0,177.7],"Ed Sheeran Thinking Out Loud Official Music Video.mp3":[32.8,52.0],"Elvis Presley - Can't Help Falling in Love (Lyrics).mp3":[2.0,21.8],"Jason Mraz - I'm Yours (Official Video) [4K Remaster].mp3":[45.9,65.6],"LỄ ĐƯỜNG của Hải Long Salim KAI ĐINH Official MV.mp3":[111.9,132.9],"Lỡ Thương Nhau Bò Sữa Bay OST Mounter x Nguyễn Hùng Official MV.mp3":[39.9,57.2],"MV YOON MI RAE 윤미래 You are my world 그대라는 세상 The Legend of The Blue Sea 푸른 바다의 전설 OST Part.2.mp3":[105.9,128.5],"Maroon 5 - Sugar (Official Music Video).mp3":[54.4,71.1],"Một đời 14 Casper Bon Nghiêm feat.buitruonglinh Track 03 Album SỐ KHÔNG.mp3":[152.4,173.5],"Official MV 50 NĂM VỀ SAU ĐẶNG THANH TUYỀN x F47 COVER x MECHILL.mp3":[66.9,88.1],"Shane Filan - Beautiful In White (Official Video).mp3":[158.9,178.4],"[MV] Gummy(거미) - You Are My Everything l Descendants of the Sun 태양의 후예 OST.mp3":[131.4,153.3],"[MV] Yurisangja(유리상자)_May I love you_(사랑해도 될까요_).mp3":[47.9,70.6],"[도깨비 OST Part 4] 크러쉬 (Crush) - Beautiful MV (ENG Sub).mp3":[38.4,55.5],"Đức Phúc - Em Đồng Ý (I Do) (feat. 911 & Khắc Hưng) (Official Music Video) _ Valentine 2023.mp3":[65.1,86.5],"Đức Phúc Ngày Đầu Tiên Official Music Video Valentine 2022.mp3":[112.2,129.5],"莫文蔚 Karen Mok《慢慢喜歡你》Official Music Video.mp3":[176.2,199.6]}/*/HOOK*/;
 const hookOf=s=>{try{const f=decodeURIComponent(String(s).split(/[?#]/)[0].split('/').pop()).normalize('NFC');return HOOK[f]||null}catch(_){return null}};
 // Âm lượng đi qua Web Audio để nhỏ dần / to dần được trên mọi máy (iPhone không cho chỉnh âm lượng thẻ audio).
 // Đổi bài khi đang phát: nhỏ dần về 0 rồi mới sang bài mới; bài mới (vào giữa bài) to dần trong ~4 giây, bắt đầu rất khẽ.
@@ -2162,10 +2163,11 @@ function graph(){if(!AC)return;if(routed){if(actx.state!=='running')actx.resume(
   const go=()=>{if(routed||!actx||actx.state!=='running')return;try{const sn=actx.createMediaElementSource(au);gn=actx.createGain();gn.gain.value=lvl;sn.connect(gn);gn.connect(actx.destination);routed=true;au.volume=1;clearTimeout(muteT);au.muted=false}catch(_){}};
   go();if(!routed)actx.resume().then(go).catch(()=>{})}
 function setLvl(v){lvl=v;if(routed)gn.gain.value=v;else try{au.volume=v}catch(_){}}
-// Theo đoạn dạo: âm lượng tính theo vị trí bài hát (không theo đồng hồ) nên tải chậm cũng vẫn đủ to đúng lúc vào điệp khúc.
-function lvlFollow(ms){clearInterval(lvlT);const h=curHook,a0=performance.now();
-  if(h&&h[1]-h[0]>2&&au.currentTime<h[1]-.3){const s0=h[0],c=h[1];lvlT=setInterval(()=>{const t=au.currentTime;if(t<s0-1){setLvl(0);return}
-      const p=Math.max(0,Math.min(1,(t-s0)/(c-s0))),att=Math.min(1,(performance.now()-a0)/700);setLvl(VOL*(.07+.93*Math.pow(p,1.6))*att);if(p>=1&&att>=1)clearInterval(lvlT)},50)}
+// Âm lượng tính theo vị trí bài hát (không theo đồng hồ) nên mạng chậm, nhạc khựng cũng không bị lệch: 30% lúc bắt đầu → 100% sau 6 giây.
+const RAMP=6;
+function lvlFollow(ms){clearInterval(lvlT);const s0=curHook?curHook[0]:0,a0=performance.now(),from=lvl;
+  if(au.currentTime-s0<RAMP-.2){lvlT=setInterval(()=>{const t=au.currentTime;if(t<s0-1){setLvl(0);return}
+      const p=Math.max(0,Math.min(1,(t-s0)/RAMP)),tgt=VOL*(.3+.7*p),att=Math.min(1,(performance.now()-a0)/350);setLvl(from+(tgt-from)*att);if(p>=1&&att>=1)clearInterval(lvlT)},50)}
   else ramp(VOL,ms)}
 function ramp(to,ms,done){clearInterval(lvlT);const from=lvl,t0=performance.now();
   lvlT=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/ms);setLvl(to>from?from+(to-from)*p*p:to+(from-to)*(1-p)*(1-p));if(p>=1){clearInterval(lvlT);if(done)done()}},40)}
@@ -2477,7 +2479,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130150307';
+const BUILD='20261130152342';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
