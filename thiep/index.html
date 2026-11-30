@@ -465,6 +465,17 @@ ol.st{list-style:none;margin:14px 14px 0;padding:0}
 ol.st li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}
 ol.st .n{width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;font-weight:600;font-size:13px}
 ol.st li.go .n{background:var(--blue);color:#fff}ol.st li.home .n{background:var(--gold);color:#fff}
+.st li.mk .n{background:var(--red);color:#fff}.st li.mk b{color:var(--red)}
+.st li.nx{opacity:.78}.st li.nx .n{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}
+.mkh{margin:18px 16px 8px;font-size:13px;letter-spacing:.04em;color:var(--mute);text-align:left}
+.mks{display:grid;gap:8px;margin:0 14px 6px}
+.mks button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;line-height:1.3;color:var(--ink);font:inherit}
+.mks button i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--sans);font-style:normal;background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red)}
+.mks button b{display:block;font-weight:600;font-size:14.5px}.mks button small{display:block;color:var(--mute);font-size:12.5px}
+.mks button em{font-style:normal;font-size:12.5px;color:var(--mute);text-align:right;white-space:nowrap}
+.mks button[aria-pressed=true]{border:2px solid var(--red);padding:9px 11px;background:color-mix(in srgb,var(--red) 7%,var(--card))}
+.mks button[aria-pressed=true] i{background:var(--red);color:#fff}
+.mks button .sg{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--blue);color:#fff;font-size:10.5px;font-weight:700;vertical-align:2px}
 ol.st b{display:block;font-weight:600;line-height:1.35}ol.st span{display:block;color:var(--mute);font-size:13.5px}
 ol.st em{font-style:normal;font-weight:600;font-size:13.5px;white-space:nowrap}
 .alt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 14px 0}
@@ -1105,8 +1116,13 @@ html.editing .fairy,html.editing .fairyfx{display:none}
       <div class="btns"><button class="btn blue" type="button" id="locate">Dùng vị trí của tôi</button><a class="btn red" id="gmaps" href="#" target="_blank" rel="noopener">Mở Google Maps</a></div>
       <p class="hint" id="mhint"></p>
     </div>
+    <p class="mkh" id="mkh">Chọn mốc để xem đường đi tới mốc đó</p>
+    <div class="mks" id="mks">
+      <button type="button" data-mk="1" aria-pressed="false"><i>1</i><span><b>Cây xăng dầu Ninh Dương</b><small>Mốc 1 · đường Tuệ Tĩnh</small></span><em></em></button>
+      <button type="button" data-mk="2" aria-pressed="false"><i>2</i><span><b>Cổng chào Nhà thờ Giáo xứ Ninh Dương</b><small>Mốc 2 · đầu ngõ 7 Đường Nhà Thờ</small></span><em></em></button>
+      <button type="button" data-mk="3" aria-pressed="false"><i>3</i><span><b>Nhà chú rể</b><small>Mốc 3 · ngõ 6 Đường Nhà Thờ</small></span><em></em></button>
+    </div>
     <ol class="st" id="steps"></ol>
-    <div class="alt"><button type="button" data-fix="r1" aria-pressed="false">Đường 1 · qua cổng chào<small>từ cây xăng Pvoil Ninh Dương, ~1,2 km</small></button><button type="button" data-fix="r2" aria-pressed="false">Đường 2 · vào từ phía dưới<small>từ cây xăng Pvoil Ninh Dương, ~1,0 km</small></button></div>
     <p class="hint" style="text-align:center;margin:16px 14px 0">Bản đồ © OpenStreetMap · tính đường OSRM · <a href="https://vuongvanp94.github.io/duong-den-nha/" target="_blank" rel="noopener" style="color:inherit">mở trang dẫn đường riêng</a></p>
     </div>
     <div id="mapG" hidden>
@@ -2323,7 +2339,7 @@ const ARMS=[
  {e:'G',tail:19+T_G,name:'cổng chào giáo xứ',s1:'Đến cổng chào giáo xứ Ninh Dương',d1:'Bạn đi từ phía bắc xuống. Cổng chào ở ngã tư phía trước.',s2:'Đi thẳng qua ngã tư, qua cổng chào'},
  {e:'C',tail:22+T_C,name:'đầu dưới Đường Nhà Thờ',s1:'Đến đầu dưới Đường Nhà Thờ',d1:'Từ ngã ba gặp đường Ninh Dương, đi theo đường nhỏ khoảng 90 m.',s2:'Rẽ phải vào Đường Nhà Thờ'},
  {e:'C',tail:20+T_C,name:'đầu dưới Đường Nhà Thờ',s1:'Đến đầu dưới Đường Nhà Thờ',d1:'Bạn đi từ phía tây nam lên.',s2:'Rẽ trái vào Đường Nhà Thờ'}];
-const FIX={r1:{name:'Đường 1 · qua cổng chào',sum:'Khoảng 1,2 km, đi xe 3–4 phút từ cây xăng.',e:'G',steps:[['Xuất phát từ cây xăng Pvoil Ninh Dương','Đi thẳng theo đường Tuệ Tĩnh, hướng về phía nam.','450 m'],['Rẽ phải vào đường nhỏ','Đi đến ngã ba gặp đường Ninh Dương.','130 m'],['Rẽ phải vào đường Ninh Dương','Đi thẳng theo đường Ninh Dương.','350 m'],['Rẽ trái','Cổng chào giáo xứ ở ngay bên tay trái. Đã đi ngang nhà thờ (bên phải) là quá cổng chào khoảng 80 m.','40 m'],['Rẽ trái, đi qua cổng chào','Vào ngõ 7, Đường Nhà Thờ, đi thẳng đến đầu ngõ 6.','140 m'],['Rẽ phải vào ngõ 6','Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.','80 m']]},
+const FIX={r1:{name:'Đường 1 · qua cổng chào',sum:'Khoảng 1,2 km, đi xe 3–4 phút từ cây xăng.',e:'G',steps:[['Xuất phát từ cây xăng dầu Ninh Dương','Đi thẳng theo đường Tuệ Tĩnh, hướng về phía nam.','450 m'],['Rẽ phải vào đường nhỏ','Đi đến ngã ba gặp đường Ninh Dương.','130 m'],['Rẽ phải vào đường Ninh Dương','Đi thẳng theo đường Ninh Dương.','350 m'],['Rẽ trái','Cổng chào giáo xứ ở ngay bên tay trái. Đã đi ngang nhà thờ (bên phải) là quá cổng chào khoảng 80 m.','40 m'],['Rẽ trái, đi qua cổng chào','Vào ngõ 7, Đường Nhà Thờ, đi thẳng đến đầu ngõ 6.','140 m'],['Rẽ phải vào ngõ 6','Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.','80 m']]},
  r2:{name:'Đường 2 · vào từ phía dưới',sum:'Khoảng 1,0 km, đi xe khoảng 3 phút từ cây xăng.',e:'C',steps:[['Xuất phát từ cây xăng Pvoil Ninh Dương','Đi thẳng theo đường Tuệ Tĩnh, hướng về phía nam.','450 m'],['Rẽ phải vào đường nhỏ','Đi đến ngã ba gặp đường Ninh Dương.','130 m'],['Đi thẳng qua ngã ba','Không rẽ vào đường Ninh Dương, cứ đi thẳng xuống.','90 m'],['Rẽ phải vào Đường Nhà Thờ','Đi thẳng lên đến đầu ngõ 6.','250 m'],['Rẽ trái vào ngõ 6','Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.','80 m']]}};
 const dist=(a,b)=>{const R=6371000,r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const bearing=(a,b)=>{const r=Math.PI/180,y=Math.sin((b[1]-a[1])*r)*Math.cos(b[0]*r),x=Math.cos(a[0]*r)*Math.sin(b[0]*r)-Math.sin(a[0]*r)*Math.cos(b[0]*r)*Math.cos((b[1]-a[1])*r);return(Math.atan2(y,x)/r+360)%360};
@@ -2336,7 +2352,7 @@ const RC=()=>THEMES[theme].dark?'#c0392b':RED;
 function setRec(k,t,s){$('rk').textContent=k;$('rt').textContent=t;$('rs').textContent=s}
 function chip(t,live){$('mchip').textContent=t;$('mdot').classList.toggle('live',!!live)}
 const HOME={t:'Đến nhà trai',c:'home',d:'Gọi cho gia đình nếu cần người ra đón ở đầu ngõ.'};
-function steps(arr,id){const el=$(id||'steps');el.innerHTML=arr.map((s,i)=>`<li class="${s.c||''}"><div class="n">${s.c==='home'?'★':i+1}</div><div><b></b><span></span></div><em></em></li>`).join('');$$('li',el).forEach((li,i)=>{li.querySelector('b').textContent=arr[i].t;li.querySelector('span').textContent=arr[i].d||'';li.querySelector('em').textContent=arr[i].m||''})}
+function steps(arr,id){const el=$(id||'steps');el.innerHTML=arr.map((s,i)=>`<li class="${s.c||''}"><div class="n">${s.c==='home'?'★':(s.n!=null?s.n:i+1)}</div><div><b></b><span></span></div><em></em></li>`).join('');$$('li',el).forEach((li,i)=>{li.querySelector('b').textContent=arr[i].t;li.querySelector('span').textContent=arr[i].d||'';li.querySelector('em').textContent=arr[i].m||''})}
 const gurl=via=>`https://www.google.com/maps/dir/?api=1&destination=${H[0]},${H[1]}${via.length?'&waypoints='+via.map(p=>p[0]+','+p[1]).join('%7C'):''}&travelmode=driving`;
 const setG=via=>$('gmaps').href=gurl(via);
 function armSteps(a,m){return[{t:a.s1,d:a.d1+' Google Maps sẽ dẫn bạn tới đây.',m,c:'go'},{t:a.s2,d:a.e==='G'?'Vào ngõ 7, Đường Nhà Thờ, đi thẳng đến đầu ngõ 6.':'Đi thẳng lên đến đầu ngõ 6.',m:a.e==='G'?'140 m':'250 m'},{t:a.e==='G'?'Rẽ phải vào ngõ 6':'Rẽ trái vào ngõ 6',d:'Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.',m:'80 m'},HOME]}
@@ -2350,12 +2366,56 @@ function initMap(){if(map){setTimeout(()=>map.invalidateSize(),60);return}if(!wi
   tip(L.marker(ll(D.gate),{icon:ic('lm',SV('<path d="M-6 6V-2Q0 -8 6 -2V6M-3 6V1Q0 -2 3 1V6"/>'),26)}).addTo(map),'Cổng chào giáo xứ','left');tip(L.marker(ll(D.church),{icon:ic('lm',SV('<path d="M0 -6V6M-4 -2H4"/>'),26)}).addTo(map),'Nhà thờ giáo xứ Ninh Dương');
   tip(L.marker(ll(D.corner),{icon:ic('lm',SV('<path d="M0 6V-5M-4 -1 0 -5 4 -1"/>'),26)}).addTo(map),'Đầu dưới Đường Nhà Thờ');tip(L.marker(ll(D.ngo6),{icon:ic('lm','6',26)}).addTo(map),'Ngõ 6');tip(L.marker(ll(D.gas),{icon:ic('lm',SV('<path d="M-5 6V-6H2V6M-5 -1H2M2 -2 5 1V4"/>'),26)}).addTo(map),'Cây xăng Pvoil','left');
   const zc=()=>map.getContainer().classList.toggle('lowz',map.getZoom()<15);map.on('zoomend',zc);zc();
-  layer=L.layerGroup().addTo(map);showFix('r2',true);
+  layer=L.layerGroup().addTo(map);selectMk(1,'init');
   geoState().then(s=>{if(s==='granted')start()})}
-function showFix(k,quiet){fixMode=true;const f=FIX[k];layer.clearLayers();L.polyline(D[k].map(ll),{color:RC(),weight:6,opacity:.95}).addTo(layer);map.fitBounds(L.latLngBounds(D[k].map(ll)).pad(.15));
-  $$('[data-fix]').forEach(b=>b.setAttribute('aria-pressed',String(!quiet&&b.dataset.fix===k)));
-  if(!quiet)setRec('Cách đi bạn chọn',f.name,f.sum);setG(f.e==='G'?[D.gate,D.ngo6]:[D.corner,D.ngo6]);steps(f.steps.map(s=>({t:s[0],d:s[1],m:s[2]})).concat([HOME]))}
-$$('[data-fix]').forEach(b=>b.addEventListener('click',()=>showFix(b.dataset.fix)));
+/* ---- 3 mốc: 1 cây xăng dầu Ninh Dương (đường Tuệ Tĩnh) · 2 cổng chào nhà thờ giáo xứ Ninh Dương · 3 nhà chú rể.
+   Có vị trí: tự gợi ý mốc gần nhất nằm trên đường tới nhà (không bắt quay lại mốc đã đi qua), chỉ từng bước rẽ từ chỗ bạn tới mốc đó;
+   tới mốc thì tự chuyển sang mốc kế tiếp. Bấm mốc khác để đổi điểm đến. Chưa có vị trí: hiện đường đi từ mốc đó tới nhà. */
+const MK=[null,{n:'Cây xăng dầu Ninh Dương',p:D.gas,arr:'Cây xăng nằm bên đường Tuệ Tĩnh.'},{n:'Cổng chào Nhà thờ Giáo xứ Ninh Dương',p:D.gate,arr:'Cổng chào ở ngã tư, nhà thờ giáo xứ ngay cạnh.'},{n:'Nhà chú rể',p:H}];
+const IG=(()=>{let b=0,bd=1e9;D.r1.forEach((q,i)=>{const d=dist(q,D.gate);if(d<bd){bd=d;b=i}});return b})();
+const SEG={1:D.r1,2:D.r1.slice(IG)},VIA={1:[D.gas,D.gate,D.ngo6],2:[D.gate,D.ngo6]};
+const FROM={1:FIX.r1.steps.map((x,i)=>i===3?['Rẽ trái tới Mốc 2 · cổng chào',x[1],x[2]]:x),2:[['Đi qua cổng chào','Vào ngõ 7, Đường Nhà Thờ, đi thẳng đến đầu ngõ 6.','140 m'],['Rẽ phải vào ngõ 6','Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.','80 m']]};
+const NEXT={1:{t:'Tiếp theo: Mốc 2 · Cổng chào giáo xứ',d:'Từ cây xăng tới cổng chào khoảng 970 m, rồi thêm 220 m là tới nhà. Tới cây xăng, thiệp tự chuyển sang chỉ đường tiếp.',c:'nx',n:'→'},
+  2:{t:'Tiếp theo: Mốc 3 · Nhà chú rể',d:'Đi qua cổng chào vào ngõ 7 Đường Nhà Thờ, tới đầu ngõ 6 rẽ phải là tới nhà (khoảng 220 m).',c:'nx',n:'→'}};
+let selK=1,autoK=true,mkDu=null,lastMkP=null,lastMkT=0,lastMkK=0,mkBusy=false;
+function mkLabels(){$$('#mks [data-mk]').forEach(b=>{const k=+b.dataset.mk,em=b.querySelector('em');em.textContent=mkDu&&mkDu[k]!=null?km(mkDu[k]):lastP?'~'+km(dist(lastP,MK[k].p)):'';
+  const sg=b.querySelector('.sg');if(sg)sg.remove();if(autoK&&lastP&&k===selK){const t=document.createElement('span');t.className='sg';t.textContent='Gợi ý';b.querySelector('b').appendChild(t)}})}
+function markMk(){$$('#mks [data-mk]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mk===selK)));mkLabels();$('mkh').textContent=lastP?'Chỉ đường tới mốc bạn chọn · bấm mốc khác để đổi':'Chọn mốc để xem đường đi tới mốc đó'}
+function staticMk(k,quiet){fixMode=true;layer.clearLayers();
+  if(k<3){L.polyline(SEG[k].map(ll),{color:RC(),weight:6,opacity:.95}).addTo(layer);map.fitBounds(L.latLngBounds(SEG[k].map(ll)).pad(.15));setG(VIA[k]);steps(FROM[k].map(x=>({t:x[0],d:x[1],m:x[2]})).concat([HOME]));
+    if(!quiet)setRec('Đường đi từ mốc '+k+' tới nhà',k===1?'Mốc 1 · Cây xăng dầu Ninh Dương':'Mốc 2 · Cổng chào giáo xứ',k===1?'Khoảng 1,2 km, đi xe 3–4 phút. Bật vị trí để được chỉ đường từ chỗ bạn tới cây xăng.':'Khoảng 220 m tới nhà. Bật vị trí để được chỉ đường từ chỗ bạn tới cổng chào.')}
+  else{L.polyline(D.tailG.map(ll),{color:RC(),weight:6,opacity:.95}).addTo(layer);map.setView(ll(H),17);setG([D.gate,D.ngo6]);steps([{t:'Bật vị trí để được chỉ đường tới nhà',d:'Hoặc bấm Mở Google Maps để ứng dụng dẫn đường.',c:'go'},HOME]);
+    if(!quiet)setRec('Mốc 3','Nhà chú rể','Ngõ 6, Đường Nhà Thờ, khu phố Thác Hàn, gần nhà thờ giáo xứ Ninh Dương. Bật vị trí để được chỉ đường từ chỗ bạn.')}}
+function selectMk(k,how){selK=k;if(how==='tap')autoK=false;markMk();
+  if(!lastP){staticMk(k,how==='init');return}
+  fixMode=false;lastMkP=null;lastRoute=null;follow=true;navMk(lastP,null,true)}
+$$('#mks [data-mk]').forEach(b=>b.addEventListener('click',()=>selectMk(+b.dataset.mk,'tap')));
+async function pickMk(p){const pts=[p,D.gas,D.gate,H].map(c=>c[1].toFixed(6)+','+c[0].toFixed(6)).join(';');
+  try{const j=await getJSON(`${OSRM}/table/v1/driving/${pts}?sources=0;1;2&destinations=1;2;3&annotations=distance`);const d=j.distances;mkDu=[0,d[0][0],d[0][1],d[0][2]];
+    if(dist(p,H)<60)return 3;const via=[0,d[1][2],d[2][2]];let best=3;
+    // mốc "nằm trên đường": đi qua mốc đó rồi mới về nhà chỉ dài hơn đi thẳng không đáng kể → chọn mốc sớm nhất trong thứ tự 1 → 2 → 3
+    for(const k of[1,2]){if(dist(p,MK[k].p)<45||mkDu[k]==null||via[k]==null)continue;if(mkDu[k]+via[k]-mkDu[3]<=Math.max(300,.1*mkDu[3])){best=k;break}}
+    return best}catch(_){mkDu=null;const dh=dist(p,H);return dh<60?3:dist(p,D.gas)>45&&dh>1500?1:3}}
+async function navMk(p,acc,now){
+  if(selK<3&&dist(p,MK[selK].p)<45){const n=selK+1;toast(`Bạn đã tới Mốc ${selK}. Tiếp tục tới Mốc ${n}.`);selK=n;markMk();now=true;lastRoute=null}
+  if(!now&&lastMkP&&dist(lastMkP,p)<150&&Date.now()-lastMkT<120000&&lastMkK===selK){if(selK===3)decide(p,acc);return}
+  if(mkBusy)return;mkBusy=true;lastMkP=p;lastMkT=Date.now();
+  try{const k=await pickMk(p);if(autoK&&k!==selK){selK=k;lastRoute=null}}finally{mkBusy=false}
+  lastMkK=selK;markMk();if(selK===3){fixMode=false;return decide(p,acc)}
+  return routeMk(p,selK)}
+async function routeMk(p,k){const T=MK[k].p,nm=`Mốc ${k} · ${MK[k].n}`;chip('Đang tính đường…',true);let r=null;
+  try{r=(await getJSON(`${OSRM}/route/v1/driving/${p[1]},${p[0]};${T[1]},${T[0]}?overview=full&geometries=geojson&steps=true`)).routes[0]}catch(_){}
+  if(selK!==k)return;layer.clearLayers();L.polyline(SEG[k].map(ll),{color:RC(),weight:6,opacity:.6,dashArray:'2 9'}).addTo(layer);setG(VIA[k]);
+  const arr={t:'Tới '+nm,d:MK[k].arr,c:'mk',n:'⚑'},dk=dist(p,T),dir=DIRS[Math.round(bearing(T,p)/45)%8];
+  if(!r){L.polyline([ll(p),ll(T)],{color:'#1a73e8',weight:4,opacity:.7,dashArray:'2 8'}).addTo(layer);setRec('Chỉ đường tới',nm,`Bạn ở phía ${dir} của mốc ${k}, cách khoảng ${km(dk)} đường chim bay. Bấm Mở Google Maps để được dẫn đường.`);chip(`Cách mốc ${k} ~${km(dk)}`,true);
+    steps([{t:'Chưa tính được đường lúc này',d:'Mạng chập chờn, trang sẽ thử lại khi bạn di chuyển. Google Maps vẫn dẫn đường bình thường.',c:'go'},arr,NEXT[k]]);lastMkP=null;return}
+  L.polyline(r.geometry.coordinates.map(c=>L.latLng(c[1],c[0])),{color:'#1a73e8',weight:6,opacity:.9}).addTo(layer);
+  const ss=r.legs[0].steps.filter(x=>x.maneuver.type!=='arrive'),items=ss.map(x=>({t:viStep(x),d:'',m:x.distance>=20?km(x.distance):''}));if(items.length)items[0].c='go';
+  let list=items;if(items.length>9)list=items.slice(0,3).concat([{t:'Đi tiếp theo đường chính',d:`Khoảng ${km(ss.slice(3,-5).reduce((a,x)=>a+x.distance,0))}. Mở Google Maps để được nhắc từng ngã rẽ.`,m:''}],items.slice(-5));
+  steps(list.concat([arr,NEXT[k]]));
+  setRec('Chỉ đường tới',nm,`Còn khoảng ${km(r.distance)} · ${mins(r.duration)} đi xe tới mốc ${k}`);chip(`Tới mốc ${k}: ${km(r.distance)} · ${mins(r.duration)}`,true);
+  $('mhint').textContent='Đường được tính lại khi bạn đi thêm khoảng 150 m. Tới mốc, thiệp tự chuyển sang mốc kế tiếp.';
+  if(follow){const b=L.latLngBounds([ll(p),ll(T),ll(H)]);r.geometry.coordinates.forEach(c=>b.extend([c[1],c[0]]));map.fitBounds(b.pad(.12),{maxZoom:17});follow=false}}
 function fallbackArm(p){const b=bearing(H,p),r=dist(H,p)/1000,R=[.4,.8,1.5,3,6,12,25,60];let best=0,bv=1e9;R.forEach((rr,i)=>{for(let j=0;j<16;j++){let da=Math.abs(b-j*22.5);da=Math.min(da,360-da)/22.5;const dr=Math.log(Math.max(r,.05)/rr)/Math.LN2,v=da*da+dr*dr;if(v<bv){bv=v;best=+D.samples[i*16+j]}}});return best}
 async function getJSON(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{signal:c.signal});const j=await r.json();if(j.code!=='Ok')throw 0;return j}finally{clearTimeout(t)}}
 async function chooseArm(p){const pts=[[p[1],p[0]]].concat(D.arms.map(a=>[a[1],a[0]])).map(c=>c[0].toFixed(6)+','+c[1].toFixed(6)).join(';');const j=await getJSON(`${OSRM}/table/v1/driving/${pts}?sources=0&destinations=1;2;3;4;5&annotations=distance`);const s=j.distances[0].map((d,i)=>d==null?1e12:d+ARMS[i].tail);let g=0;for(const i of[1,2])if(s[i]<s[g])g=i;const c=s[3]<=s[4]?3:4;return s[g]-s[c]<60?g:c}
@@ -2367,7 +2427,7 @@ async function decide(p,acc){const dh=dist(p,H);
     setRec('Bạn đang ở Đường Nhà Thờ',north?'Đi xuống, rẽ phải vào ngõ 6':'Đi lên, rẽ trái vào ngõ 6','Còn khoảng '+km(dh+60)+'.');steps([{t:north?'Đi xuống theo Đường Nhà Thờ':'Đi lên theo Đường Nhà Thờ',d:'Đến đầu ngõ 6.',m:km(Math.abs(onS.at-atN))},{t:north?'Rẽ phải vào ngõ 6':'Rẽ trái vào ngõ 6',d:'Ngõ ngoặt chéo sang phải, đi tiếp là tới nhà.',m:'80 m'},HOME]);setG([D.ngo6]);return}
   if(busy||(lastRoute&&dist(lastRoute,p)<150&&Date.now()-lastTime<120000))return;busy=true;lastRoute=p;lastTime=Date.now();chip('Đang tính đường…',true);
   let a,route=null;try{a=await chooseArm(p);const A=D.arms[a],E=ARMS[a].e==='G'?D.gate:D.corner;route=(await getJSON(`${OSRM}/route/v1/driving/${p[1]},${p[0]};${A[1]},${A[0]};${E[1]},${E[0]}?overview=full&geometries=geojson`)).routes[0]}catch(_){a=fallbackArm(p)}
-  busy=false;if(fixMode)return;const arm=ARMS[a];layer.clearLayers();
+  busy=false;if(fixMode||selK!==3)return;const arm=ARMS[a];layer.clearLayers();
   if(route)L.polyline(route.geometry.coordinates.map(c=>L.latLng(c[1],c[0])),{color:'#1a73e8',weight:6,opacity:.9}).addTo(layer);else L.polyline([ll(p),ll(arm.e==='G'?D.gate:D.corner)],{color:'#1a73e8',weight:4,opacity:.7,dashArray:'2 8'}).addTo(layer);
   L.polyline((arm.e==='G'?D.tailG:D.tailC).map(ll),{color:RC(),weight:7,className:reduce?'':'flow'}).addTo(layer);
   const dir=DIRS[Math.round(bearing(H,p)/45)%8];
@@ -2377,7 +2437,7 @@ async function decide(p,acc){const dh=dist(p,H);
   if(follow){const b=L.latLngBounds([ll(p),ll(H)]);if(route)route.geometry.coordinates.forEach(c=>b.extend([c[1],c[0]]));map.fitBounds(b.pad(.12),{maxZoom:17});follow=false}}
 function onPos(pos){const p=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy;lastP=p;
   if(!me){me=L.marker(ll(p),{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:1000}).addTo(map);meAcc=L.circle(ll(p),{radius:acc,color:'#1a73e8',weight:1,fillOpacity:.1}).addTo(map)}else{me.setLatLng(ll(p));meAcc.setLatLng(ll(p)).setRadius(acc)}
-  $('locate').textContent='Đang theo dõi vị trí';if(!fixMode)decide(p,acc)}
+  $('locate').textContent='Đang theo dõi vị trí';const first=!lastMkP&&!mkBusy;navMk(p,acc,first)}
 
 // ---- hướng dẫn bật lại định vị (trang web không tự mở được Cài đặt của máy, nên hướng dẫn đúng theo máy và trình duyệt đang dùng)
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),AND=/Android/.test(UA);
@@ -2479,7 +2539,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130152342';
+const BUILD='20261130155706';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
@@ -2495,7 +2555,7 @@ $('loccopy').addEventListener('click',async()=>{const u=location.origin+location
 let geoPerm=null;
 async function geoState(){try{if(!navigator.permissions||!navigator.permissions.query)return'unknown';if(!geoPerm){geoPerm=await navigator.permissions.query({name:'geolocation'});geoPerm.onchange=()=>{if(geoPerm.state==='granted'){if($('locm').classList.contains('open'))mdl('locm',false);side==='gai'?startG():start()}}}return geoPerm.state}catch(_){return'unknown'}}
 function onErr(e){$('mhint').textContent=e.code===1?'Bạn đã chặn quyền vị trí. Hãy cho phép trong cài đặt trình duyệt, hoặc chọn một cách đi từ cây xăng bên dưới.':'Chưa lấy được vị trí. Thử lại sau ít giây.';chip(e.code===1?'Không có quyền vị trí':'Chưa lấy được vị trí');$('locate').textContent=e.code===1?'Bật lại vị trí':'Thử lại';if(e.code===1&&cur==='map')locGuide()}
-function start(){if(!navigator.geolocation){$('mhint').textContent='Trình duyệt không hỗ trợ định vị.';return}fixMode=false;follow=true;lastRoute=null;$$('[data-fix]').forEach(b=>b.setAttribute('aria-pressed','false'));chip('Đang lấy vị trí…',true);if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
+function start(){if(!navigator.geolocation){$('mhint').textContent='Trình duyệt không hỗ trợ định vị.';return}fixMode=false;follow=true;lastRoute=null;lastMkP=null;chip('Đang lấy vị trí…',true);if(watchId!=null)navigator.geolocation.clearWatch(watchId);watchId=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
 $('locate').addEventListener('click',async()=>{initMap();if(INAPP&&!navigator.geolocation){locGuide();return}const st=await geoState();if(st==='denied'){locGuide();return}start()});
 }
 </script>
