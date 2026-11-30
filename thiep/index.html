@@ -1702,7 +1702,9 @@ function shReset(msg){$('shl').hidden=true;$('shdup').hidden=true;$('shten').cla
 $('share').addEventListener('click',()=>{shLast=null;shHit=null;shReset('');const n=shHist().length;$('shh0').textContent='Để trống nếu gửi vào nhóm, thiệp sẽ ghi “Quý khách”.'+(n?` Máy này đã tạo ${n} link theo tên.`:'');mdl('sharem',true);setTimeout(()=>{try{$('shten').focus({preventScroll:true})}catch(_){}},450)});
 $('shten').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('shten').addEventListener('input',()=>{$('shten').classList.remove('warn');$('shdup').hidden=true;if(shLast&&shName()!==shLast.nm)shReset('Tên đã đổi · bấm “Gửi” ở bên dưới để tạo link mới cho tên này.')});
-const shareLink=(ben,nm)=>location.origin+location.pathname.replace(/index\.html$/,'')+'?ben='+ben+(nm?'&to='+encodeURIComponent(nm):'');
+// Link gửi đi qua trạm chuyển tiếp Cloudflare: Zalo/Facebook hiện "Thiệp cưới Vương & Đan gửi tới <tên>", bấm vào thì chuyển ngay sang thiệp trên GitHub.
+const SHARE_BASE='https://thiep.vuongvanp-94.workers.dev/';
+const shareLink=(ben,nm)=>SHARE_BASE+'?ben='+ben+(nm?'&to='+encodeURIComponent(nm):'');
 async function shareCopy(url){try{await navigator.clipboard.writeText(url);return true}catch(_){const i=$('shurl');i.select();try{return document.execCommand('copy')}catch(__){return false}}}
 async function shSend(ben,nm,url){const g=ben==='gai',names=g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort,S=g?CFG.gai:CFG.trai;
   const text=`Trân trọng kính mời ${nm||'bạn'} tới dự ${g?'lễ vu quy':'lễ thành hôn'} của ${names} vào ${S.cdate} ♥`;
@@ -2307,7 +2309,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130130957';
+const BUILD='20261130133842';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
