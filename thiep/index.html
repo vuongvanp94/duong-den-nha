@@ -447,7 +447,15 @@ html.editing .ownr{display:none}
 .abtn{position:fixed;z-index:95;top:max(14px,env(safe-area-inset-top));left:max(14px,calc(50% - 246px));height:40px;border-radius:20px;border:2px solid #fff;background:var(--red);color:var(--on);padding:0 14px;font-weight:600;font-size:13.5px;box-shadow:0 6px 20px #0005;display:none}
 .abtn.show{display:block}html.editing .abtn{display:none}
 .ebar{position:fixed;z-index:47;left:50%;translate:-50% 0;bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;background:#1b1214f2;color:#fff;padding:6px 6px 6px 14px;border-radius:999px;box-shadow:0 10px 30px #0006;font-size:12.5px;white-space:nowrap;max-width:96vw}
-.ebar[hidden]{display:none}.ebar span{overflow:hidden;text-overflow:ellipsis}
+.ebar[hidden]{display:none}.ebar span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ebar #ebxn{font-style:normal;display:inline-block;min-width:18px;padding:1px 5px;margin-left:2px;border-radius:999px;background:#ffffff33;font-size:11.5px;line-height:16px}.ebar #ebxn:empty{display:none}.ebar #ebxn.new{background:#ff5a5f;color:#fff}
+.gx{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0 12px}
+.gx div{background:var(--ivory);border-radius:14px;padding:10px 12px;text-align:left}.gx b{display:block;font:700 22px/1.1 var(--sans);color:var(--head)}.gx small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}.gx div.no b{color:var(--mute)}
+.gxf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.gxf button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}.gxf button[aria-pressed=true]{background:var(--head);border-color:var(--head);color:var(--on,#fff)}
+.gxq{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;margin-bottom:4px}
+.rrow .nw{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#ff5a5f;color:#fff;font-size:11px;font-weight:700;vertical-align:2px}
+.rrow button.sure{background:#c0392b;border-color:#c0392b;color:#fff}
+.gxbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .ebar button{border:0;border-radius:999px;padding:8px 12px;font-weight:600;font-size:13px;background:#ffffff26;color:#fff}
 .ebar button.hl{background:var(--gold2);color:#1b1214}
 html.editing [contenteditable]{outline:1.5px dashed color-mix(in srgb,var(--gold) 85%,transparent);outline-offset:3px;border-radius:3px;cursor:text;min-width:1ch}
@@ -905,7 +913,7 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 <button class="disc" id="disc" type="button" aria-label="Nhạc cưới"><span class="note">♪</span></button>
 <button class="tbtn" id="tbtn" type="button">Chọn mẫu</button>
 <button class="abtn" id="abtn" type="button">Chủ thiệp</button>
-<div class="ebar" id="ebar" hidden><span>✎ Đang sửa</span><button type="button" data-pm>Ảnh</button><button type="button" id="eset">Cài đặt</button><button type="button" class="hl" id="esave">Lưu</button><button type="button" id="eexit">Xong</button></div>
+<div class="ebar" id="ebar" hidden><span aria-label="Đang sửa thiệp">✎</span><button type="button" id="exnb">Khách <i id="ebxn"></i></button><button type="button" data-pm>Ảnh</button><button type="button" id="eset">Cài đặt</button><button type="button" class="hl" id="esave">Lưu</button><button type="button" id="eexit">Xong</button></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="reveal" id="reveal" aria-live="polite"><div class="rvc" id="rvc"></div></div>
 <div class="fairyfx" id="fairyfx" aria-hidden="true"></div>
@@ -945,12 +953,22 @@ html.editing .fairy,html.editing .fairyfx{display:none}
       <div class="btns" style="justify-content:flex-start;margin-top:4px"><button class="btn sm red" type="button" data-pm>✎ Chọn ảnh, thêm ảnh</button></div>
       <div id="ehid" class="hint"></div>
       <h4>Khách xác nhận tham dự</h4>
-      <div id="exn" class="hint">Đang tải…</div>
-      <div class="btns" style="justify-content:flex-start"><button class="btn sm" type="button" id="ecsv">Tải danh sách khách (CSV)</button></div>
+      <div class="btns" style="justify-content:flex-start"><button class="btn sm red" type="button" id="exnb2">Xem danh sách khách xác nhận</button></div>
       <h4>Lời chúc trong sổ lưu bút</h4>
       <div id="ersvp" class="hint">Đang tải…</div>
       <div class="btns" style="justify-content:flex-start"><button class="btn sm" type="button" id="eout">Đăng xuất</button></div>
     </div>
+  </div>
+</div>
+<div class="sheet" id="gsheet" aria-hidden="true" style="z-index:98">
+  <div class="pn" role="dialog" aria-label="Khách xác nhận tham dự">
+    <div class="hd"><h3>Khách xác nhận tham dự</h3><button class="x" type="button" id="gclose" aria-label="Đóng">×</button></div>
+    <p class="hint" style="margin:0">Chỉ tài khoản chủ thiệp xem được danh sách này, khách không ai thấy.</p>
+    <div class="gx" id="gxs"></div>
+    <div class="gxf" id="gxf"><button type="button" data-f="all" aria-pressed="true">Tất cả</button><button type="button" data-f="trai" aria-pressed="false">Nhà trai</button><button type="button" data-f="gai" aria-pressed="false">Nhà gái</button><button type="button" data-f="khong" aria-pressed="false">Không đến</button></div>
+    <input class="gxq" id="gxq" type="search" placeholder="Tìm theo tên khách…" autocomplete="off">
+    <div id="exn" class="hint">Đang tải…</div>
+    <div class="gxbar"><button class="btn sm" type="button" id="gxr">↻ Làm mới</button><button class="btn sm" type="button" id="ecsv">Tải danh sách (Excel / CSV)</button></div>
   </div>
 </div>
 <div class="sheet" id="tsheet" aria-hidden="true" style="z-index:96">
@@ -1695,7 +1713,8 @@ $('asign').addEventListener('click',async()=>{const em=$('aem').value.trim(),pw=
     else m.textContent='Đã tạo tài khoản. Mở email xác nhận (kiểm tra cả thư rác), sau đó quay lại đây đăng nhập.'}catch(err){m.textContent=/already/i.test(err.message)?'Email này đã có tài khoản, bạn bấm Đăng nhập.':err.message}});
 }
 // ---- vào / thoát chế độ sửa, lưu
-function enterEdit(){editing=true;document.documentElement.classList.add('editing');$('ebar').hidden=false;$$('[data-k]').forEach(el=>{if(el.tagName==='P')el.hidden=false});refreshEditable();renderGrid();toast('Chạm vào chữ có viền nét đứt để sửa, xong bấm Lưu.')}
+function enterEdit(){editing=true;document.documentElement.classList.add('editing');$('ebar').hidden=false;
+  loadXn().then(L=>{if(!L)return;const n=L.filter(x=>x.id>xnSeen()).length;if(n)setTimeout(()=>toast(`Có ${n} khách mới xác nhận tham dự · bấm “Khách” để xem`),2600)});$$('[data-k]').forEach(el=>{if(el.tagName==='P')el.hidden=false});refreshEditable();renderGrid();toast('Chạm vào chữ có viền nét đứt để sửa, xong bấm Lưu.')}
 async function exitEdit(){if(dirty){try{await saveOV()}catch(err){toast(err.message);return}}editing=false;document.documentElement.classList.remove('editing');$('ebar').hidden=true;$$('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));applyText()}
 async function saveOV(){const T=Object.assign({},OV.text||{}),norm=x=>String(x||'').replace(/\s+/g,' ').trim();
   for(const el of editables()){if(!el.isContentEditable)continue;const key=textKey(el),val=norm(el.textContent),def=norm(el.dataset.e!=null?defOf(el):CFG0[el.dataset.k]);if(val===def)delete T[key];else T[key]=val}
@@ -1738,7 +1757,7 @@ $('pmsave').addEventListener('click',async()=>{$('pmsave').disabled=true;try{awa
 let rsvp=[];
 function fillSettings(){let h='<option value="random">Ngẫu nhiên mỗi lần mở</option>',n=0;for(const g of GROUPS)for(const [k,t] of Object.entries(THEMES))if(t.g===g)h+=`<option value="${k}">${++n}. ${esc(t.n)}</option>`;$('etheme').innerHTML=h;$('etheme').value=THEMES[OV.theme]?OV.theme:'random';
   $('ecount').value=featured().length;const hd=(OV.hidden||[]).length;$('ehid').innerHTML=hd?`Đang ẩn ${hd} ảnh có sẵn. <button class="btn sm" type="button" id="eunhide">Hiện lại tất cả</button>`:'';}
-$('eset').addEventListener('click',()=>{fillSettings();sheetOpen('esheet',true);loadRsvp();loadXn()});
+$('eset').addEventListener('click',()=>{fillSettings();sheetOpen('esheet',true);loadRsvp()});
 $('eclose').addEventListener('click',()=>sheetOpen('esheet',false));$('esheet').addEventListener('click',e=>{if(e.target.id==='esheet')sheetOpen('esheet',false);if(e.target.id==='eunhide'){OV.hidden=[];dirty=true;buildAlbum(THEMES[theme]);renderGrid();fillSettings();toast('Đã hiện lại ảnh. Bấm Lưu để giữ thay đổi.')}});
 $('etheme').addEventListener('change',e=>{OV.theme=e.target.value==='random'?'random':e.target.value;dirty=true;if(THEMES[OV.theme]){applyTheme(OV.theme);heroGo();watchRv(views.home)}toast('Bấm Lưu để áp dụng cho khách.')});
 $('ecount').addEventListener('change',e=>{const N=Math.max(1,Math.min(80,parseInt(e.target.value)||1)),base=featured().map(p=>p.id),order=CFG.album.map(String).concat((OV.extra||[]).map(x=>x.id)),rest=order.filter(id=>!base.includes(id)&&lib().some(p=>p.id===id));setFeatured(base.concat(rest).slice(0,N));e.target.value=featured().length});
@@ -1750,12 +1769,38 @@ function renderRsvp(){const box=$('ersvp');box.innerHTML='';const s=document.cre
     sm.textContent=[ago(w.created_at),w.an?'đang ẩn':''].filter(Boolean).join(' · ');p.textContent=w.loi_chuc;l.append(b,sm,p);
     const bt=document.createElement('button');bt.type='button';bt.textContent=w.an?'Hiện':'Ẩn';bt.addEventListener('click',async()=>{bt.disabled=true;try{const r=await api(`${GB.url}/rest/v1/rpc/an_loi_chuc`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_id:w.id,p_an:!w.an})});if(!r.ok)throw 0;w.an=!w.an;renderRsvp();gbLoad()}catch(_){toast('Chưa đổi được, thử lại nhé.');bt.disabled=false}});
     row.append(l,bt);box.appendChild(row)}}
-let xn=[];const XNL={19:'Ngày 19/12',20:'Ngày 20/12',12:'Ngày 12/12',13:'Ngày 13/12',ca2:'Cả hai ngày',khong:'Không đến được'},xnL=x=>(x.ben==='gai'?'Nhà gái':'Nhà trai')+' · '+(XNL[x.ngay]||x.ngay);
-async function loadXn(){const box=$('exn');box.textContent='Đang tải…';try{const r=await api(`${GB.url}/rest/v1/rpc/ds_xac_nhan`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw 0;xn=await r.json();renderXn()}catch(_){box.textContent='Chưa tải được danh sách.'}}
-function renderXn(){const box=$('exn');box.innerHTML='';const sum=(b,k)=>xn.filter(x=>(x.ben||'trai')===b&&k.includes(x.ngay)).reduce((a,x)=>a+(x.so_nguoi||1),0),s=document.createElement('div');s.className='rs';
-  for(const t of [xn.length+' lượt xác nhận','Nhà trai 19/12: '+sum('trai',['19','ca2'])+' người','Nhà trai 20/12: '+sum('trai',['20','ca2'])+' người','Nhà gái 13/12: '+sum('gai',['13','ca2'])+' người'].concat(xn.some(x=>x.ben==='gai'&&x.ngay==='12')?['Nhà gái 12/12: '+sum('gai',['12','ca2'])+' người']:[]).concat([xn.filter(x=>x.ngay==='khong').length+' không đến được'])){const e=document.createElement('span');e.textContent=t;s.appendChild(e)}box.appendChild(s);
-  if(!xn.length){const p=document.createElement('p');p.textContent='Chưa có khách xác nhận.';box.appendChild(p);return}
-  for(const x of xn){const row=document.createElement('div');row.className='rrow';row.style.gridTemplateColumns='1fr';const l=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=x.ten;sm.textContent=[xnL(x),x.ngay!=='khong'?(x.so_nguoi||1)+' người':'',ago(x.created_at)].filter(Boolean).join(' · ');l.append(b,sm);if(x.loi_nhan){const p=document.createElement('p');p.textContent=x.loi_nhan;l.appendChild(p)}row.appendChild(l);box.appendChild(row)}}
+let xn=[],xnF='all',xnQ='',xnSeen0=0,xnDel=null;const XNL={19:'Ngày 19/12',20:'Ngày 20/12',12:'Ngày 12/12',13:'Ngày 13/12',ca2:'Cả hai ngày',khong:'Không đến được'},xnL=x=>(x.ben==='gai'?'Nhà gái':'Nhà trai')+' · '+(XNL[x.ngay]||x.ngay);
+// ---- Chủ thiệp: bảng khách xác nhận (tổng theo bên & ngày, lọc, tìm tên, đánh dấu mới, xoá xác nhận trùng/nhầm)
+const xnSeen=()=>{try{return +localStorage.getItem('thiep_xn_seen')||0}catch(_){return 0}};
+const fold=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+function xnBadge(){const b=$('ebxn');if(!b)return;const n=xn.filter(x=>x.id>xnSeen()).length;b.textContent=n?n+' mới':(xn.length?String(xn.length):'');b.classList.toggle('new',n>0)}
+async function loadXn(){const box=$('exn');box.textContent='Đang tải…';try{const r=await api(`${GB.url}/rest/v1/rpc/ds_xac_nhan`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok)throw 0;xn=await r.json();
+    if(xnDel===null)try{const d=await api(`${GB.url}/rest/v1/rpc/xoa_xac_nhan`,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"p_id":0}'});xnDel=d.ok}catch(_){xnDel=false}
+    renderXn();xnBadge();return xn}catch(_){box.textContent='Chưa tải được danh sách. Bạn thử đăng nhập lại.';return null}}
+function renderXn(){const sx=$('gxs'),box=$('exn');sx.innerHTML='';box.innerHTML='';
+  const days=b=>[...new Set((b==='gai'?CFG.gai.events:CFG.events).map(e=>String(+e.d.slice(8))))].sort((a,c)=>a-c);
+  const ppl=(b,k)=>xn.filter(x=>(x.ben||'trai')===b&&(x.ngay===k||x.ngay==='ca2')).reduce((a,x)=>a+(x.so_nguoi||1),0);
+  const turns=(b,k)=>xn.filter(x=>(x.ben||'trai')===b&&(x.ngay===k||x.ngay==='ca2')).length;
+  const card=(big,sm,cls)=>{const d=document.createElement('div');if(cls)d.className=cls;const b=document.createElement('b'),m=document.createElement('small');b.textContent=big;m.textContent=sm;d.append(b,m);sx.appendChild(d)};
+  for(const b of ['trai','gai'])for(const k of days(b))card(ppl(b,k)+' người',(b==='gai'?'Nhà gái':'Nhà trai')+' · '+k+'/12 · '+turns(b,k)+' lượt');
+  card(String(xn.filter(x=>x.ngay==='khong').length),'Không đến được','no');
+  const q=fold(xnQ.trim()),L=xn.filter(x=>(xnF==='all'||(xnF==='khong'?x.ngay==='khong':(x.ben||'trai')===xnF&&x.ngay!=='khong'))&&(!q||fold(x.ten).includes(q)||fold(x.loi_nhan).includes(q)));
+  const hd=document.createElement('p');hd.className='hint';hd.style.margin='4px 0';hd.textContent=xn.length?`Đang hiện ${L.length} / ${xn.length} lượt xác nhận`:'Chưa có khách xác nhận.';box.appendChild(hd);
+  for(const x of L){const row=document.createElement('div');row.className='rrow';const l=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=x.ten;
+    if(x.id>xnSeen0){const n=document.createElement('span');n.className='nw';n.textContent='Mới';b.appendChild(n)}
+    sm.textContent=[xnL(x),x.ngay!=='khong'?(x.so_nguoi||1)+' người':'',ago(x.created_at)].filter(Boolean).join(' · ');l.append(b,sm);
+    if(x.loi_nhan){const p=document.createElement('p');p.textContent=x.loi_nhan;l.appendChild(p)}row.appendChild(l);
+    if(xnDel){const bt=document.createElement('button');bt.type='button';bt.textContent='Xoá';let arm=0;
+      bt.addEventListener('click',async()=>{if(!arm){arm=setTimeout(()=>{arm=0;bt.classList.remove('sure');bt.textContent='Xoá'},3500);bt.classList.add('sure');bt.textContent='Xoá thật?';return}
+        clearTimeout(arm);bt.disabled=true;try{const r=await api(`${GB.url}/rest/v1/rpc/xoa_xac_nhan`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_id:x.id})});if(!r.ok)throw 0;xn=xn.filter(y=>y.id!==x.id);renderXn();xnBadge();toast('Đã xoá xác nhận của '+x.ten)}catch(_){bt.disabled=false;toast('Chưa xoá được, thử lại nhé.')}});row.appendChild(bt)}
+    box.appendChild(row)}}
+async function openXn(){xnSeen0=xnSeen();sheetOpen('gsheet',true);if(!xn.length)await loadXn();else renderXn();
+  const mx=xn.reduce((a,x)=>Math.max(a,x.id),0);try{if(mx)localStorage.setItem('thiep_xn_seen',String(mx))}catch(_){}xnBadge()}
+$('exnb').addEventListener('click',openXn);$('exnb2').addEventListener('click',()=>{sheetOpen('esheet',false);openXn()});
+$('gclose').addEventListener('click',()=>{sheetOpen('gsheet',false);renderXn()});$('gsheet').addEventListener('click',e=>{if(e.target.id==='gsheet')sheetOpen('gsheet',false)});
+$('gxr').addEventListener('click',async()=>{xnSeen0=xnSeen();await loadXn();const mx=xn.reduce((a,x)=>Math.max(a,x.id),0);try{if(mx)localStorage.setItem('thiep_xn_seen',String(mx))}catch(_){}xnBadge()});
+$('gxf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;xnF=b.dataset.f;$$('#gxf button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderXn()});
+$('gxq').addEventListener('input',e=>{xnQ=e.target.value;renderXn()});
 $('ecsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const lines=[['Tên','Bên','Ngày tham dự','Số người','Lời nhắn','Thời gian'].map(q).join(',')].concat(xn.map(x=>[x.ten,x.ben==='gai'?'Nhà gái':'Nhà trai',XNL[x.ngay]||x.ngay,x.ngay!=='khong'?(x.so_nguoi||1):'',x.loi_nhan||'',new Date(x.created_at).toLocaleString('vi-VN')].map(q).join(',')));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='khach-xac-nhan-vuong-dan.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $('eout').addEventListener('click',async()=>{if(dirty){try{await saveOV()}catch(_){}}auOut();sheetOpen('esheet',false);editing=false;dirty=false;document.documentElement.classList.remove('editing');$('ebar').hidden=true;$$('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));applyText();renderGrid();abtnShow();toast('Đã đăng xuất.')});
@@ -2033,7 +2078,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261129183234';
+const BUILD='20261130122333';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
