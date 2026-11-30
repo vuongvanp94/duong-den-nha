@@ -1699,18 +1699,24 @@ function shSave(e){const h=shHist().filter(x=>!(x.k===e.k&&x.b===e.b));h.unshift
 let shLast=null,shHit=null;
 const shName=()=>$('shten').value.replace(/\s+/g,' ').trim().slice(0,60);
 function shReset(msg){$('shl').hidden=true;$('shdup').hidden=true;$('shten').classList.remove('warn');$$('#shopt button').forEach(b=>b.classList.remove('done'));$('shst').textContent=msg||''}
-$('share').addEventListener('click',()=>{shLast=null;shHit=null;shReset('');const n=shHist().length;$('shh0').textContent='Để trống nếu gửi vào nhóm, thiệp sẽ ghi “Quý khách”.'+(n?` Máy này đã tạo ${n} link theo tên.`:'');mdl('sharem',true);setTimeout(()=>{try{$('shten').focus({preventScroll:true})}catch(_){}},450)});
+$('share').addEventListener('click',()=>{shLast=null;shHit=null;shReset('');shPing(true);const n=shHist().length;$('shh0').textContent='Để trống nếu gửi vào nhóm, thiệp sẽ ghi “Quý khách”.'+(n?` Máy này đã tạo ${n} link theo tên.`:'');mdl('sharem',true);setTimeout(()=>{try{$('shten').focus({preventScroll:true})}catch(_){}},450)});
 $('shten').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('shten').addEventListener('focus',()=>shPing());
 $('shten').addEventListener('input',()=>{$('shten').classList.remove('warn');$('shdup').hidden=true;if(shLast&&shName()!==shLast.nm)shReset('Tên đã đổi · bấm “Gửi” ở bên dưới để tạo link mới cho tên này.')});
 // Link gửi đi qua trạm chuyển tiếp Cloudflare: Zalo/Facebook hiện "Thiệp cưới Vương & Đan gửi tới <tên>", bấm vào thì chuyển ngay sang thiệp trên GitHub.
-const SHARE_BASE='https://thiep.vuongvanp-94.workers.dev/';
-const shareLink=(ben,nm)=>SHARE_BASE+'?ben='+ben+(nm?'&to='+encodeURIComponent(nm):'');
+// Dự phòng: mở khung Gửi thiệp là hỏi thử trạm (/ok). Trạm không trả lời trong 3,5 giây → tự dùng link chung trên GitHub.
+const SHARE_BASE='https://thiep.vuongvanp-94.workers.dev/',GH_BASE=location.origin+location.pathname.replace(/index\.html$/,'');
+let shOK=null,shPingT=0;
+async function shPing(force){if(!force&&shOK!==null&&Date.now()-shPingT<20000)return;shPingT=Date.now();
+  try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),3500);const r=await fetch(SHARE_BASE+'ok?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(tm);shOK=r.ok&&(await r.text()).trim()==='ok'}catch(_){shOK=false}}
+const shUse=url=>shOK===false&&url.startsWith(SHARE_BASE)?GH_BASE+url.slice(SHARE_BASE.length):url;
+const shareLink=(ben,nm)=>(shOK===false?GH_BASE:SHARE_BASE)+'?ben='+ben+(nm?'&to='+encodeURIComponent(nm):'');
 async function shareCopy(url){try{await navigator.clipboard.writeText(url);return true}catch(_){const i=$('shurl');i.select();try{return document.execCommand('copy')}catch(__){return false}}}
-async function shSend(ben,nm,url){const g=ben==='gai',names=g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort,S=g?CFG.gai:CFG.trai;
+async function shSend(ben,nm,url){url=shUse(url);const fb=url.startsWith(GH_BASE)&&!url.startsWith(SHARE_BASE),note=fb?' (Trạm xem trước có tên đang không phản hồi nên mình dùng link chung trên GitHub — khách vẫn được chào đúng tên khi mở.)':'';const g=ben==='gai',names=g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort,S=g?CFG.gai:CFG.trai;
   const text=`Trân trọng kính mời ${nm||'bạn'} tới dự ${g?'lễ vu quy':'lễ thành hôn'} của ${names} vào ${S.cdate} ♥`;
   $$('#shopt button').forEach(x=>x.classList.toggle('done',x.dataset.shben===ben));$('shurl').value=url;$('shl').hidden=false;const st=$('shst');st.textContent='';
-  if(navigator.share){try{await navigator.share({title:'Thiệp cưới '+names,text,url});st.textContent='Đã gửi thiệp'+(nm?' cho '+nm:'')+' ♥';return}catch(err){if(err&&err.name==='AbortError'){st.textContent='Link đã sẵn sàng, bấm Sao chép nếu muốn dán vào tin nhắn.';return}}}
-  st.textContent=(await shareCopy(url))?'Đã sao chép link. Dán vào Zalo / Messenger để gửi nhé.':'Bạn giữ vào ô link để sao chép nhé.'}
+  if(navigator.share){try{await navigator.share({title:'Thiệp cưới '+names,text,url});st.textContent='Đã gửi thiệp'+(nm?' cho '+nm:'')+' ♥'+note;return}catch(err){if(err&&err.name==='AbortError'){st.textContent='Link đã sẵn sàng, bấm Sao chép nếu muốn dán vào tin nhắn.'+note;return}}}
+  st.textContent=((await shareCopy(url))?'Đã sao chép link. Dán vào Zalo / Messenger để gửi nhé.':'Bạn giữ vào ô link để sao chép nhé.')+note}
 $('shopt').addEventListener('click',async e=>{const b=e.target.closest('[data-shben]');if(!b)return;const ben=b.dataset.shben,nm=shName(),k=shKey(nm);
   if(nm&&!(shLast&&shLast.k===k)){const hit=shHist().find(x=>x.k===k);
     if(hit){shHit=hit;const d=new Date(hit.t);$('shdupt').innerHTML='';const p=$('shdupt');
@@ -2309,7 +2315,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130133842';
+const BUILD='20261130134444';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
