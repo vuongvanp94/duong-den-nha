@@ -84,6 +84,8 @@ img{display:block;max-width:100%}
 .wax::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px dashed #8f6c2877}
 /* arch (song hỷ, bạch sứ) */
 /* ===== Phần đầu: ảnh cố định (tự canh mặt theo tỉ lệ khung) + hiệu ứng mở theo từng kiểu khung ===== */
+:root{--cloudpat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='44'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='1.3'%3E%3Cpath d='M4 30c0-8 10-10 14-4 2-8 14-8 16 0 4-5 12-2 12 4M48 14c0-8 10-10 14-4 2-8 14-8 16 0 4-5 12-2 12 4'/%3E%3Cpath d='M10 30c3-4 8-4 10 0M54 14c3-4 8-4 10 0'/%3E%3C/g%3E%3C/svg%3E");
+  --brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Cfilter id='f' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.032' numOctaves='3' seed='7'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='30'/%3E%3C/filter%3E%3Crect x='20' y='20' width='260' height='360' rx='36' fill='%23000' filter='url(%23f)'/%3E%3C/svg%3E")}
 .hero .ph[data-ph] img{opacity:0}
 .hero.go .ph[data-ph] img{animation:dev 1.9s cubic-bezier(.3,.6,.2,1) var(--pd,1s) both,brth 18s ease-in-out calc(var(--pd,1s) + 1.9s) infinite alternate}
 @keyframes dev{from{opacity:0;filter:blur(14px) brightness(1.45) saturate(.25);transform:scale(1.1)}55%{opacity:1}to{opacity:1;filter:none;transform:none}}
@@ -192,7 +194,7 @@ img{display:block;max-width:100%}
 .sti .ph{--pd:1.1s}
 /* dải phim */
 .flw{position:relative;width:min(56vw,240px);aspect-ratio:3/4.7;margin:24px 0 10px}
-.fls{position:absolute;top:0;bottom:0;left:50%;display:flex;gap:14px;padding:28px 14px;background:#151211;translate:-50% 0;rotate:-5deg;box-shadow:0 22px 44px #0005;border-radius:4px}
+.fls{position:absolute;top:0;bottom:0;left:50%;display:flex;gap:14px;padding:28px 14px;background:#2a1e18;translate:-50% 0;rotate:-5deg;box-shadow:0 22px 44px #0005;border-radius:4px}
 .fls::before,.fls::after{content:"";position:absolute;left:10px;right:10px;top:9px;height:11px;background:repeating-linear-gradient(90deg,#f1e8d8 0 9px,#0000 9px 22px);border-radius:2px;opacity:.92}.fls::after{top:auto;bottom:9px}
 .flf{position:relative;width:min(56vw,240px);aspect-ratio:3/4;margin:0;flex:none;background:#000}
 .flf .ph{position:absolute;inset:0}.flf:not(.main) .ph{filter:grayscale(.75) brightness(.75) sepia(.2)}
@@ -210,7 +212,7 @@ img{display:block;max-width:100%}
 .hero.go .wrc{animation:iris2 1.5s cubic-bezier(.3,.7,.2,1) .8s both}@keyframes iris2{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(50% at 50% 50%)}}
 .wrc .ph{--pd:1s}
 /* phong bì ren trên nền satin */
-.hero[data-v=lace]{background:radial-gradient(90% 50% at 15% 8%,#ffffff1f,#0000 60%),radial-gradient(70% 40% at 90% 60%,#ffffff12,#0000 60%),linear-gradient(118deg,#0b0b0d 18%,#2b2b31 34%,#0d0d10 50%,#303037 66%,#0b0b0e 84%)}
+.hero[data-v=lace]{background:radial-gradient(90% 50% at 15% 8%,#ffffff1f,#0000 60%),radial-gradient(70% 40% at 90% 60%,#ffffff12,#0000 60%),linear-gradient(118deg,#0c1631 18%,#24375f 34%,#0e1934 50%,#2a3e68 66%,#0b142d 84%)}
 .lcw{position:relative;width:min(84vw,350px);aspect-ratio:1/1.12;margin-top:14px}
 .lcs{position:absolute;inset:0;filter:drop-shadow(0 22px 30px #0008)}
 .lcp{position:absolute;left:3%;right:3%;bottom:0;height:42%;z-index:2;border-radius:0 0 12px 12px;
@@ -223,6 +225,67 @@ img{display:block;max-width:100%}
 .lcseal svg{width:22px;height:22px}.lcseal .smono{font-size:17px}
 .hero.go .lcseal{animation:waxg 1s ease .4s both}
 .hero.go .lcw .pol{animation:polup 1.4s cubic-bezier(.2,.8,.25,1) .9s both}.lcw .ph{--pd:1.7s}
+/* Hoàng Kim tím: khung chữ nhật viền vàng đôi, góc hoa văn baroque, mẫu đơn tím, khung ảnh viền vàng ở giữa */
+.rgw{position:relative;width:min(90vw,380px);padding:46px 24px 36px;display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.rgw::before,.rgw::after{content:"";position:absolute;pointer-events:none}
+.rgw::before{inset:0;border:1.5px solid var(--gold)}.rgw::after{inset:7px;border:.8px solid color-mix(in srgb,var(--gold) 55%,transparent)}
+.rgc{position:absolute;width:34%;aspect-ratio:1;pointer-events:none;z-index:2}.rgc svg{width:100%;height:100%;overflow:visible}
+.rgc.tr{top:-3px;right:-3px}.rgc.tr svg{transform:scaleX(-1)}.rgc.bl{bottom:-3px;left:-3px}.rgc.bl svg{transform:scaleY(-1)}
+.rgw .fl{z-index:3}.rgw .htop{letter-spacing:.2em;font-size:11px;max-width:74%;line-height:1.7}
+.rgd{display:block;width:132px;height:22px;color:var(--gold);margin:10px 0 4px}
+.rgp{position:relative;width:70%;margin:14px 0 4px;padding:6px;border:1.5px solid var(--gold);box-shadow:0 20px 44px #0007;z-index:1}
+.rgp::after{content:"";position:absolute;inset:3px;border:.8px solid color-mix(in srgb,var(--gold) 60%,transparent);pointer-events:none}
+.rgp .ph{aspect-ratio:3/4}.rgp .ph{--pd:1.4s}
+.rgw .hnames{color:#fff;text-shadow:0 2px 14px #0006;margin-top:12px}.rgw .hdate{color:var(--ink)}
+.hero.go .rgw::before,.hero.go .rgw::after{animation:rgline 1.7s cubic-bezier(.3,.7,.2,1) .25s both}
+@keyframes rgline{from{clip-path:inset(50% 50% 50% 50%);opacity:0}to{clip-path:inset(0);opacity:1}}
+.hero.go .rgc{animation:bloom 1.3s cubic-bezier(.2,.9,.3,1.1) 1s both}.hero.go .rgc.bl{animation-delay:1.25s}
+.hero.go .rgp{animation:hin 1.2s cubic-bezier(.2,.7,.2,1) .7s both}
+/* Mai Lan: vòm vàng mảnh, cây lá leo + hoa trắng, ảnh vòm đặt trong vòm */
+.mlw{position:relative;width:min(82vw,340px);padding:62px 24px 40px;display:flex;flex-direction:column;align-items:center;margin-top:8px}
+.mla{position:absolute;inset:0;border-radius:999px 999px 10px 10px;border:2px solid var(--gold);background:color-mix(in srgb,var(--paper) 72%,transparent);box-shadow:inset 0 0 0 6px color-mix(in srgb,var(--paper) 80%,transparent),inset 0 0 0 7px color-mix(in srgb,var(--gold) 45%,transparent),0 24px 50px #0001}
+.mlw .fl{z-index:3}.mlw>.hi,.mlw>figure{position:relative;z-index:2}
+.mlp{width:70%;margin:12px 0 4px;border-radius:999px 999px 8px 8px;overflow:hidden;border:5px solid var(--paper);box-shadow:0 0 0 1.5px var(--gold),0 16px 34px #0002}
+.mlp .ph{aspect-ratio:3/4}.mlp .ph{--pd:1.4s}
+.mlw .rgd{margin:8px 0 2px}
+.hero.go .mla{animation:rise 1.6s cubic-bezier(.3,.7,.2,1) .25s both}.hero.go .mlp{animation:hin 1.2s ease .8s both}
+/* Song Long: dải mây xanh lam, hai ảnh tròn chú rể / cô dâu, chữ 囍 ở giữa */
+.hero[data-v=duet]{padding-top:120px}
+.dtop{position:absolute;left:0;right:0;top:0;height:92px;z-index:1;background:var(--cloudpat),linear-gradient(180deg,color-mix(in srgb,var(--red) 92%,#fff),var(--red))}
+.dtw{position:relative;width:min(94vw,410px);aspect-ratio:2.5/1;margin-top:14px}
+.dtband{position:absolute;left:-12%;right:-12%;top:50%;height:30%;translate:0 -50%;background:var(--cloudpat),var(--red);transform-origin:0 50%}
+.dtc{position:absolute;top:4%;height:92%;aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0;box-shadow:0 0 0 5px var(--paper),0 0 0 6.5px var(--gold),0 14px 30px #0003;z-index:2}
+.dtc.l{left:4%}.dtc.r{right:4%}.dtc .ph{position:absolute;inset:0}.dtc.l .ph{--pd:1.2s}.dtc.r .ph{--pd:1.45s}
+.dthy{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;font:700 min(12vw,50px)/1 serif;color:#fff;text-shadow:0 0 0 var(--red),2px 0 var(--red),-2px 0 var(--red),0 2px var(--red),0 -2px var(--red),2px 2px var(--red),-2px -2px var(--red),2px -2px var(--red),-2px 2px var(--red),0 6px 14px #0004}
+.dtn{display:flex;justify-content:space-between;width:min(94vw,410px);margin-top:12px}
+.dtn>div{width:46%;text-align:center}.dtn small{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--mute)}
+.dtn b{display:block;font-family:var(--f-name);font-style:var(--f-style);font-weight:var(--f-w);font-size:calc(34px*var(--f-k));line-height:1.15;color:var(--head)}
+.hero.go .dtband{animation:dtb 1.1s cubic-bezier(.3,.7,.2,1) .35s both}@keyframes dtb{from{scale:0 1}to{scale:1 1}}
+.hero.go .dtc.l{animation:dtl 1.2s cubic-bezier(.2,.8,.25,1) .7s both}.hero.go .dtc.r{animation:dtr 1.2s cubic-bezier(.2,.8,.25,1) .85s both}
+@keyframes dtl{from{opacity:0;translate:-70% 0;rotate:-120deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes dtr{from{opacity:0;translate:70% 0;rotate:120deg}to{opacity:1;translate:0 0;rotate:0deg}}
+.hero.go .dthy{animation:pmk .6s cubic-bezier(.3,1.6,.5,1) 1.6s both}
+/* Baroque V2: khung gương chạm trổ ngà vàng trên nền gấm, hoa hai bên */
+.mrw{position:relative;width:min(68vw,285px);aspect-ratio:3/4.15;margin:46px 0 12px}
+.mrf{position:absolute;inset:0;border-radius:50% 50% 22px 22px/30% 30% 22px 22px;background:linear-gradient(135deg,#fbf2df,#d9c194 22%,#fff8ea 42%,#c7a774 62%,#f6e8cb 80%,#cfb07c);box-shadow:inset 0 0 0 2px #fff9,inset 0 0 0 7px #a8834c40,inset 0 0 0 9px #fff6,0 22px 46px #0008}
+.mri{position:absolute;inset:17px;border-radius:50% 50% 12px 12px/29% 29% 12px 12px;overflow:hidden;box-shadow:0 0 0 2px #8e6b37,0 0 0 4px #fff3d6}
+.mri .ph{position:absolute;inset:0}.mri .ph{--pd:1.2s}
+.mrc{position:absolute;width:36%;aspect-ratio:1;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}.mrc svg{width:100%;height:100%;overflow:visible}
+.mrc.tl{left:-9%;top:6%}.mrc.tr{right:-9%;top:6%}.mrc.tr svg{transform:scaleX(-1)}.mrc.bl{left:-9%;bottom:-6%}.mrc.bl svg{transform:scaleY(-1)}.mrc.br{right:-9%;bottom:-6%}.mrc.br svg{transform:scale(-1)}
+.mrcrest{position:absolute;left:50%;top:-12%;translate:-50% 0;width:44%;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 3px #0006)}.mrcrest svg{width:100%;display:block}
+.mrw .fl{z-index:4}
+.hero.go .mrf{animation:mrin 1.4s cubic-bezier(.2,.8,.2,1) .3s both}@keyframes mrin{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+.hero.go .mri{animation:rise 1.5s cubic-bezier(.3,.7,.2,1) .8s both}
+.hero.go .mrc{animation:bloom 1.1s cubic-bezier(.2,.9,.3,1.1) 1.3s both}.hero.go .mrcrest{animation:hin 1s ease 1.6s both}
+/* Vườn Xuân đỏ: mảng màu nước san hô, ảnh viền loang như nét cọ */
+.wsb{position:absolute;left:-10%;right:-10%;top:-4%;height:62%;z-index:0;pointer-events:none;filter:blur(5px);
+  background:radial-gradient(38% 30% at 22% 18%,color-mix(in srgb,var(--red) 70%,transparent),#0000 70%),radial-gradient(42% 34% at 78% 10%,color-mix(in srgb,var(--red) 62%,#fff0),#0000 70%),radial-gradient(34% 26% at 50% 38%,color-mix(in srgb,var(--gold) 55%,transparent),#0000 72%),radial-gradient(30% 22% at 14% 46%,color-mix(in srgb,var(--gold) 40%,transparent),#0000 72%),radial-gradient(28% 20% at 88% 44%,color-mix(in srgb,var(--red) 40%,transparent),#0000 72%)}
+.wsw{position:relative;width:min(72vw,300px);aspect-ratio:3/4;margin:22px 0 8px;z-index:1}
+.wsw::before{content:"";position:absolute;inset:-9%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 55%,transparent),#0000);filter:blur(8px)}
+.wsp{position:absolute;inset:0;-webkit-mask:var(--brush) center/100% 100% no-repeat;mask:var(--brush) center/100% 100% no-repeat}
+.wsp .ph{position:absolute;inset:0}.wsp .ph{--pd:1.1s}
+.hero.go .wsb{animation:bleed 2.2s cubic-bezier(.2,.7,.2,1) .1s both}@keyframes bleed{from{opacity:0;scale:.7;filter:blur(24px)}to{opacity:1;scale:1;filter:blur(5px)}}
+.hero.go .wsp{animation:iris2 1.6s cubic-bezier(.3,.7,.2,1) .7s both}
 /* không khung: chữ thư pháp + hoa lớn */
 .hero[data-v=script]{justify-content:center}
 .scf{position:absolute;right:-20%;top:-5%;width:86%;aspect-ratio:1;z-index:1;pointer-events:none;transform-origin:100% 0}
@@ -1400,6 +1463,7 @@ const PAT={
  porcelain:(c,v)=>`${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='60' height='30'><path d='M0 30A15 15 0 0 1 30 30A15 15 0 0 1 60 30M15 30A15 15 0 0 1 45 30' fill='none' stroke='${v}' stroke-width='.8' opacity='.18'/></svg>`)},${c}`,
  water:(c,v,w)=>`radial-gradient(30% 18% at 0 4%,${v}55,#0000 70%),radial-gradient(28% 16% at 100% 30%,${w}55,#0000 70%),radial-gradient(30% 18% at 0 62%,${w}44,#0000 70%),radial-gradient(28% 16% at 100% 92%,${v}44,#0000 70%),${c}`,
  dots:(c,v)=>`${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><circle cx='1' cy='1' r='.7' fill='${v}' opacity='.12'/></svg>`)},${c}`,
+ damask:(c,v)=>`${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><g fill='none' stroke='${v}' stroke-width='.8' opacity='.13'><path d='M48 10c10 10 10 22 0 30c-10-8-10-20 0-30Z'/><path d='M48 40c-14 2-22 12-22 24M48 40c14 2 22 12 22 24'/><path d='M26 64c0 10 10 16 22 16s22-6 22-16'/><circle cx='48' cy='58' r='4'/><path d='M0 48c8-6 14-6 20 0M76 48c6-6 12-6 20 0'/></g></svg>`)},${c}`,
  none:c=>c};
 const D0={ivory:'#faf6f0',paper:'#fffdf8',ink:'#2b1f1f',mute:'#7b6a65',line:'#ecdfd0',red:'#8e1830',gold:'#b98f4f',gold2:'#e7d2a6',on:'#fff',
  fName:'"Great Vibes",cursive',fStyle:'normal',fW:400,fK:1,fHead:'"Playfair Display",Georgia,serif',headTT:'uppercase',headLS:'.06em',
@@ -1425,8 +1489,8 @@ const THEMES={
    cvBg:'radial-gradient(110% 80% at 50% 0,#a3172c,#4a0710)',cvCard:'#8d1323',cvInk:'#f7e6c4',cvName:'#f5d98d',cvMute:'#e3c29d',cvBtn:'#ecc67a',cvBtnInk:'#7a0e1c',cvBd:'1.5px solid #ecc67a',part:'sparkle',partC:['#f5d98d','#fff0c4','#d9a441'],seal:'hy',sealBg:'#6a0b17',sealInk:'#f5d98d',pan:'outline',flora:'cloud',flC:{accent:'#ecc67a'},hero:'frame',photos:[16,19],env1:'#9a1a2c'}),
  longphunglam:th({n:'Long Phụng · Lam ngọc',g:'Cổ điển',dark:true,ivory:'#13284d',paper:'#1b3563',ink:'#eef1f7',mute:'#b9c5dc',line:'#e8c98355',red:'#e8c983',on:'#13284d',gold:'#e8c983',gold2:'#f3dda6',head:'#e8c983',pat:'lattice',patV:'#e8c983',fName:'"Playfair Display",Georgia,serif',fK:.92,
    cvBg:'radial-gradient(110% 80% at 50% 0,#22417a,#081429)',cvCard:'#1c3667',cvInk:'#eef1f7',cvName:'#f3dda6',cvMute:'#b9c5dc',cvBtn:'#e8c983',cvBtnInk:'#13284d',cvBd:'1.5px solid #e8c983',part:'sparkle',partC:['#f3dda6','#ffffff','#c9a75c'],seal:'hy',sealBg:'#0e1f3e',sealInk:'#f3dda6',pan:'outline',flora:'cloud',flC:{accent:'#e8c983'},hero:'frame',photos:[19,20]}),
- hoangkim:th({n:'Hoàng Kim · Đen vàng',g:'Sang trọng',dark:true,ivory:'#151311',paper:'#211d18',ink:'#efe6d2',mute:'#bfb197',line:'#d8b56a55',red:'#d8b56a',on:'#151311',gold:'#d8b56a',gold2:'#f0d9a0',head:'#d8b56a',pat:'dots',patV:'#d8b56a',fName:'"Pinyon Script",cursive',fK:1,
-   cvBg:'radial-gradient(110% 80% at 50% 0,#2a241c,#080706)',cvCard:'#1c1915',cvInk:'#efe6d2',cvName:'#f0d9a0',cvMute:'#bfb197',cvBtn:'#d8b56a',cvBtnInk:'#151311',cvBd:'1.5px solid #d8b56a',part:'fleck',partC:['#f0d9a0','#d8b56a','#fff3cf'],seal:'mono',sealBg:'#d8b56a',sealInk:'#151311',pan:'outline',flora:'baroque',flC:{accent:'#d8b56a'},hero:'frame',photos:[13,10]}),
+ hoangkim:th({n:'Hoàng Kim · Tím mẫu đơn',g:'Sang trọng',dark:true,ivory:'#2a1631',paper:'#35203d',ink:'#f7f0fa',mute:'#dccbe4',line:'#d9b26a55',red:'#d9b26a',on:'#2a1631',gold:'#d9b26a',gold2:'#f2dca6',head:'#fbf6ff',pat:'damask',patV:'#c9a6e0',fName:'"Great Vibes",cursive',fK:1.06,
+   cvBg:'radial-gradient(110% 80% at 50% 0,#43234f,#1d0c24)',cvCard:'#2f1838',cvInk:'#f7f0fa',cvName:'#ffffff',cvMute:'#dccbe4',cvBtn:'#c99a5c',cvBtnInk:'#2a1631',cvBd:'1.5px solid #d9b26a',part:'petal',partC:['#c9a6e0','#ead8f5','#d9b26a'],seal:'heart',sealBg:'#c99a5c',sealInk:'#2a1631',pan:'outline',flora:'peony',flC:{main:'#b68bd3',second:'#ead8f5',leaf:'#8a7299',accent:'#d9b26a'},hero:'regal',photos:[13,10]}),
  baroque:th({n:'Baroque · Vàng ngà',g:'Sang trọng',ivory:'#f8f1e1',paper:'#fffbf1',ink:'#3a2c16',mute:'#80704f',line:'#e7d7b0',red:'#9a7a35',gold:'#b8913f',gold2:'#efdcae',fName:'"Pinyon Script",cursive',fK:1,
    cvBg:'linear-gradient(160deg,#efe3c4,#cdb37a)',cvCard:'#fffaf0',cvBd:'1.5px solid #b8913f',part:'fleck',partC:['#b8913f','#e2c98a','#fff'],seal:'mono',sealBg:'#b8913f',pan:'paper',flora:'baroque',flC:{accent:'#b8913f'},hero:'frame',photos:[10,11]}),
  cammatthach:th({n:'Cẩm thạch · Vàng',g:'Sang trọng',ivory:'#f8f4ec',paper:'#fffdf8',ink:'#1d1d1d',mute:'#6e6555',line:'#e5dac4',red:'#8b6a2b',gold:'#b48f45',gold2:'#e1cd9a',pat:'marble',patV:'#c19a4a',fName:'"Pinyon Script",cursive',
@@ -1466,10 +1530,25 @@ const THEMES={
    cvBg:'linear-gradient(160deg,#3b342d,#151210)',cvCard:'#f6f0e5',cvBd:'1px solid #a8854f',part:'fleck',partC:['#a8854f','#e9d6b0','#ffffff'],seal:'mono',sealBg:'#24201c',sealInk:'#e9d6b0',pan:'dark',flora:'leaves',flC:{main:'#8a7a5c',second:'#d8ccb4',leaf:'#7b7a5c',accent:'#a8854f'},hero:'film',photos:[11,3,19]}),
  vonghoa:th({n:'Vòng hoa · Hồng phấn',g:'Khung ảnh',ivory:'#fdf5f4',paper:'#ffffff',ink:'#46252c',mute:'#8f6f75',line:'#f1e0e1',red:'#b65a6e',gold:'#c79a6a',gold2:'#f6dcd6',pat:'none',fName:'"Pinyon Script",cursive',fK:1.02,
    cvBg:'linear-gradient(160deg,#f7dde0,#e7aab6)',cvCard:'#ffffff',part:'petal',partC:['#f3b7c3','#fbe0e5','#ffffff'],seal:'flower',sealBg:'#b65a6e',pan:'paper',flora:'rose',flC:{main:'#e994a6',second:'#fbe3e7',leaf:'#7f9a72',accent:'#e7c08a'},hero:'wreath',photos:[3,10]}),
- rensatin:th({n:'Ren trắng · Satin đen',g:'Khung ảnh',dark:true,ivory:'#121214',paper:'#1c1c20',ink:'#f2efe9',mute:'#b9b4ab',line:'#ffffff26',red:'#e9e2d4',on:'#121214',gold:'#d9cdb4',gold2:'#f4ecdc',head:'#f4ecdc',pat:'dots',patV:'#d9cdb4',fName:'"Great Vibes",cursive',fK:1.04,
-   cvBg:'linear-gradient(118deg,#0b0b0d 18%,#2b2b31 36%,#0d0d10 54%,#303037 72%,#0b0b0e 90%)',cvCard:'#f7f4ee',cvInk:'#25221e',cvName:'#25221e',cvMute:'#6f6a62',cvBtn:'#25221e',cvBtnInk:'#f4ecdc',part:'petal',partC:['#ffffff','#e9e2d4','#cfc6b6'],seal:'mono',sealBg:'#f4ecdc',sealInk:'#25221e',pan:'outline',flora:'peony',flC:{main:'#f6f2ea',second:'#e3dccd',leaf:'#8d9483',accent:'#d9cdb4'},hero:'lace',photos:[12,11]}),
+ rensatin:th({n:'Ren trắng · Satin xanh than',g:'Khung ảnh',dark:true,ivory:'#111b33',paper:'#18243f',ink:'#f2efe9',mute:'#b9b4ab',line:'#ffffff26',red:'#e9e2d4',on:'#121214',gold:'#d9cdb4',gold2:'#f4ecdc',head:'#f4ecdc',pat:'dots',patV:'#d9cdb4',fName:'"Great Vibes",cursive',fK:1.04,
+   cvBg:'linear-gradient(118deg,#0c1631 18%,#24375f 36%,#0e1934 54%,#2a3e68 72%,#0b142d 90%)',cvCard:'#f7f4ee',cvInk:'#1c2847',cvName:'#1c2847',cvMute:'#5f6a82',cvBtn:'#1c2847',cvBtnInk:'#f4ecdc',part:'petal',partC:['#ffffff','#e9e2d4','#cfc6b6'],seal:'mono',sealBg:'#f4ecdc',sealInk:'#1c2847',pan:'outline',flora:'peony',flC:{main:'#f6f2ea',second:'#e3dccd',leaf:'#8d9483',accent:'#d9cdb4'},hero:'lace',photos:[12,11]}),
  thuphap:th({n:'Thư pháp · Hoa trà (không khung)',g:'Nghệ thuật',ivory:'#f9f6ef',paper:'#fffdf8',ink:'#2f2a22',mute:'#857b6c',line:'#ebe3d4',red:'#8c5b3e',gold:'#b8955a',gold2:'#efdfbf',pat:'water',patV:'#f6d9cf',patW:'#e2e8d4',fName:'"Great Vibes",cursive',fK:1.1,
-   cvBg:'linear-gradient(160deg,#f3ebdc,#dcc9a6)',cvCard:'#fffdf8',cvBd:'1px solid #b8955a',part:'petal',partC:['#f4d9cf','#e8b9a5','#ffffff'],seal:'flower',sealBg:'#8c5b3e',pan:'paper',flora:'peony',flC:{main:'#f1c9bf',second:'#fbeae2',leaf:'#8a9a76',accent:'#d9b26a'},hero:'script',photos:[3,11]})};
+   cvBg:'linear-gradient(160deg,#f3ebdc,#dcc9a6)',cvCard:'#fffdf8',cvBd:'1px solid #b8955a',part:'petal',partC:['#f4d9cf','#e8b9a5','#ffffff'],seal:'flower',sealBg:'#8c5b3e',pan:'paper',flora:'peony',flC:{main:'#f1c9bf',second:'#fbeae2',leaf:'#8a9a76',accent:'#d9b26a'},hero:'script',photos:[3,11]}) ,
+ // ===== 7 mẫu theo các mẫu bạn gửi (thêm khung ảnh khi mẫu gốc không có) =====
+ tim:th({n:'Tối giản · Tím',g:'Tối giản',ivory:'#f6f1f8',paper:'#fffbff',ink:'#2f1b3a',mute:'#7b6a86',line:'#e8dcee',red:'#5b2a73',gold:'#b8905e',gold2:'#efdcc0',fName:'"Noto Serif Display",Georgia,serif',fW:300,fK:1.05,
+   cvBg:'linear-gradient(160deg,#6b3587,#2c1238)',cvCard:'#fbf6fd',part:'petal',partC:['#e6d3f0','#b88fd0','#ffffff','#c9a35d'],flora:'peony',flC:{main:'#9461b5',second:'#f1e4f7',leaf:'#7f7a8f',accent:'#c9a35d'},hero:'envelope',photos:[7,3]}),
+ mailan:th({n:'Mai Lan · Xanh lá nhạt',g:'Thiên nhiên',ivory:'#f2f5ee',paper:'#ffffff',ink:'#24301f',mute:'#6c7763',line:'#dfe6d6',red:'#3f5e3a',gold:'#c4a258',gold2:'#efe0b6',pat:'water',patV:'#d6e3cc',patW:'#eef1e4',fName:'"Cormorant Garamond",Georgia,serif',fW:500,fK:.95,caps:1,headLS:'.08em',
+   cvBg:'radial-gradient(45% 35% at 8% 6%,#cfdfc3cc,#0000 70%),radial-gradient(40% 32% at 96% 14%,#e6ecd9cc,#0000 70%),radial-gradient(44% 34% at 8% 96%,#dbe6d0cc,#0000 70%),#f2f5ee',cvCard:'#ffffff',cvBd:'1.5px solid #c4a258',part:'leaf',partC:['#a9c29a','#d9e5cf','#ffffff'],seal:'leaf',sealBg:'#3f5e3a',pan:'paper',flora:'peony',flC:{main:'#fbfaf4',second:'#eef0e3',leaf:'#6e8f62',accent:'#c4a258'},hero:'maila',photos:[2,6]}),
+ songlong:th({n:'Song Long · Lam ngọc',g:'Truyền thống',ivory:'#eef0e2',paper:'#f8f9ef',ink:'#1d2c55',mute:'#5b6683',line:'#d9dcc8',red:'#22397a',gold:'#b89b5e',gold2:'#e9dcb8',pat:'hy',fName:'"Playfair Display",Georgia,serif',fK:.92,
+   cvBg:'linear-gradient(160deg,#2a4590,#101e46)',cvCard:'#f8f9ef',cvBd:'1.5px solid #22397a',cardHy:1,part:'hy',partC:['#22397a','#b89b5e','#ffffff'],seal:'hy',sealBg:'#22397a',sealInk:'#ffffff',pan:'dark',flora:'cloud',flC:{main:'#22397a',accent:'#b89b5e'},hero:'duet',photos:[8,15]}),
+ baroquexanh:th({n:'Baroque V2 · Xanh đậm',g:'Sang trọng',dark:true,ivory:'#0f2a1f',paper:'#153526',ink:'#f3ead8',mute:'#cbbf9f',line:'#d8bc8555',red:'#d8bc85',on:'#0f2a1f',gold:'#d8bc85',gold2:'#f3e4c4',head:'#f3e4c4',pat:'damask',patV:'#d8bc85',fName:'"Pinyon Script",cursive',fK:1.02,
+   cvBg:'radial-gradient(110% 80% at 50% 0,#1d4733,#071811)',cvCard:'#143224',cvInk:'#f3ead8',cvName:'#f3e4c4',cvMute:'#cbbf9f',cvBtn:'#d8bc85',cvBtnInk:'#0f2a1f',cvBd:'1.5px solid #d8bc85',part:'petal',partC:['#f3eee2','#d8bc85','#9fbf97'],seal:'mono',sealBg:'#d8bc85',sealInk:'#0f2a1f',pan:'outline',flora:'peony',flC:{main:'#f3eee2',second:'#d9d0b9',leaf:'#5d7d58',accent:'#d8bc85'},hero:'mirror',photos:[10,13]}),
+ baroquedo:th({n:'Baroque V2 · Đỏ đậm',g:'Sang trọng',dark:true,ivory:'#3a0d15',paper:'#47121c',ink:'#f6e9df',mute:'#dcc0b2',line:'#e0c08a55',red:'#e0c08a',on:'#3a0d15',gold:'#e0c08a',gold2:'#f5e3c2',head:'#f5e3c2',pat:'damask',patV:'#e0c08a',fName:'"Pinyon Script",cursive',fK:1.02,
+   cvBg:'radial-gradient(110% 80% at 50% 0,#5e1624,#1e050a)',cvCard:'#43111a',cvInk:'#f6e9df',cvName:'#f5e3c2',cvMute:'#dcc0b2',cvBtn:'#e0c08a',cvBtnInk:'#3a0d15',cvBd:'1.5px solid #e0c08a',part:'petal',partC:['#f4d9d2','#e0c08a','#ffffff'],seal:'mono',sealBg:'#e0c08a',sealInk:'#3a0d15',pan:'outline',flora:'peony',flC:{main:'#f6efe6',second:'#efd3cc',leaf:'#6f7d58',accent:'#e0c08a'},hero:'mirror',photos:[11,13]}),
+ vuonxuando:th({n:'Vườn Xuân · Đỏ san hô',g:'Thiên nhiên',ivory:'#fffaf8',paper:'#ffffff',ink:'#4a2a2a',mute:'#8f6f6c',line:'#f3e1de',red:'#d0524c',gold:'#e8968e',gold2:'#fbdcd8',pat:'none',fName:'"Great Vibes",cursive',fK:1.06,
+   cvBg:'radial-gradient(48% 36% at 18% 8%,#f28b82cc,#0000 70%),radial-gradient(44% 34% at 86% 6%,#ef6f6cb8,#0000 70%),radial-gradient(40% 30% at 50% 30%,#f7b2abaa,#0000 72%),#fffaf8',cvCard:'#ffffff',part:'petal',partC:['#f4a29b','#fbd3cf','#ffffff'],seal:'flower',sealBg:'#d0524c',pan:'paper',flora:'wild',flC:{main:'#ef7f78',second:'#fbd9d5',leaf:'#8aa06e',accent:'#f2c46d'},hero:'wash',photos:[3,11]}),
+ hoangkimden:th({n:'Hoàng Kim · Đen chữ vàng',g:'Sang trọng',dark:true,ivory:'#131110',paper:'#1d1a16',ink:'#e9d39d',mute:'#cdb47e',line:'#d8b56a55',red:'#d8b56a',on:'#131110',gold:'#d8b56a',gold2:'#f2dca3',head:'#f2dca3',pat:'dots',patV:'#d8b56a',fName:'"Pinyon Script",cursive',fK:1,
+   cvBg:'radial-gradient(110% 80% at 50% 0,#2b251c,#080706)',cvCard:'#1b1814',cvInk:'#e9d39d',cvName:'#f2dca3',cvMute:'#cdb47e',cvBtn:'#d8b56a',cvBtnInk:'#131110',cvBd:'1.5px solid #d8b56a',part:'fleck',partC:['#f2dca3','#d8b56a','#fff0c4'],seal:'mono',sealBg:'#d8b56a',sealInk:'#131110',pan:'outline',flora:'baroque',flC:{accent:'#d8b56a'},hero:'frame',photos:[10,13]})};
 const GROUPS=['Tối giản','Truyền thống','Cổ điển','Sang trọng','Hoa','Thiên nhiên','Khung ảnh','Nghệ thuật'];
 
 const $=id=>document.getElementById(id), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1564,6 +1643,11 @@ function heroHTML(t){const g=CFG.groomShort,b=CFG.brideShort,ph=t.photos,M=phx(p
    case'film':return W('Our love story')+`<div class="flw hi" style="--d:2"><div class="fls">${[ph[1],ph[0],ph[2]||ph[1]].map((n,i)=>`<figure class="flf${i===1?' main':''}">${phx(n)}</figure>`).join('')}</div></div>`+names+date+sub;
    case'wreath':return W('Save the date')+`<div class="wrw hi" style="--d:2"><figure class="wrc">${M}</figure>${wreathSVG(t)}</div>`+names+date+sub;
    case'lace':return W('Save the date')+`<div class="lcw hi" style="--d:2"><div class="lcs"><figure class="pol lp">${M}</figure><div class="lcp"></div></div><span class="lcseal">${sealGlyph(t)}</span>${fl(t,'bl','50%','-12%','-12%',3)}${fl(t,'tr','30%','-6%','30%',5)}</div>`+names+date+sub;
+   case'regal':{const gd={main:t.gold,second:t.gold2,leaf:t.gold,accent:t.gold};return`<div class="rgw"><div class="rgc tr">${DEC.corner('baroque',gd,31)}</div><div class="rgc bl">${DEC.corner('baroque',gd,33)}</div>${fl(t,'tl','50%','-11%','-5%',3)}${fl(t,'br','50%','-11%','-4%',6)}`+W('Together with their families')+`<svg class="rgd hi" style="--d:2" viewBox="0 0 132 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M4 11h28M100 11h28"/><path d="M34 11c6-7 14-7 18-1-4 4-9 3-10-1M98 11c-6-7-14-7-18-1 4 4 9 3 10-1"/><path d="M66 17c-6-4-10-7-10-10a4 4 0 0 1 8-1l2 2 2-2a4 4 0 0 1 8 1c0 3-4 6-10 10Z" fill="currentColor" stroke="none"/></svg><figure class="rgp">${M}</figure>`+names+`<svg class="rgd hi" style="--d:4" viewBox="0 0 132 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M4 11h28M100 11h28"/><path d="M34 11c6-7 14-7 18-1-4 4-9 3-10-1M98 11c-6-7-14-7-18-1 4 4 9 3 10-1"/><path d="M66 17c-6-4-10-7-10-10a4 4 0 0 1 8-1l2 2 2-2a4 4 0 0 1 8 1c0 3-4 6-10 10Z" fill="currentColor" stroke="none"/></svg>`+date.replace('--d:4','--d:5')+sub.replace('--d:5','--d:6')+`</div>`}
+   case'maila':return`<div class="mlw"><div class="mla"></div>${fl(t,'tl','60%','-22%','-6%',3)}${fl(t,'tr','38%','-14%','34%',8)}${fl(t,'br','54%','-20%','-6%',6)}`+W('Welcome to our wedding')+`<svg class="rgd hi" style="--d:2" viewBox="0 0 132 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M4 11h28M100 11h28"/><path d="M34 11c6-7 14-7 18-1-4 4-9 3-10-1M98 11c-6-7-14-7-18-1 4 4 9 3 10-1"/><path d="M66 17c-6-4-10-7-10-10a4 4 0 0 1 8-1l2 2 2-2a4 4 0 0 1 8 1c0 3-4 6-10 10Z" fill="currentColor" stroke="none"/></svg><figure class="mlp">${M}</figure>`+names+`<svg class="rgd hi" style="--d:4" viewBox="0 0 132 22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M4 11h28M100 11h28"/><path d="M34 11c6-7 14-7 18-1-4 4-9 3-10-1M98 11c-6-7-14-7-18-1 4 4 9 3 10-1"/><path d="M66 17c-6-4-10-7-10-10a4 4 0 0 1 8-1l2 2 2-2a4 4 0 0 1 8 1c0 3-4 6-10 10Z" fill="currentColor" stroke="none"/></svg>`+date.replace('--d:4','--d:5')+sub.replace('--d:5','--d:6')+`</div>`;
+   case'duet':return`<div class="dtop"></div>`+W('Thiệp mời cưới')+`<div class="dtw hi" style="--d:2"><div class="dtband"></div><figure class="dtc l">${phx(ph[0],CFG.groom)}</figure><span class="dthy">囍</span><figure class="dtc r">${phx(ph[1],CFG.bride)}</figure></div><div class="dtn hi" style="--d:3"><div><small data-e="lbl_cr">Chú rể</small><b data-k="groomShort">${esc(g)}</b></div><div><small data-e="lbl_cd">Cô dâu</small><b data-k="brideShort">${esc(b)}</b></div></div>`+date+sub;
+   case'mirror':{const iv={main:'#f3e4c4',second:'#fff6e3',leaf:'#f3e4c4',accent:'#f1dfb9'};return W('Save the date')+`<div class="mrw hi" style="--d:2"><div class="mrf"></div><div class="mri">${M}</div><div class="mrc tl">${DEC.corner('baroque',iv,41)}</div><div class="mrc tr">${DEC.corner('baroque',iv,42)}</div><div class="mrc bl">${DEC.corner('baroque',iv,43)}</div><div class="mrc br">${DEC.corner('baroque',iv,44)}</div><div class="mrcrest"><svg viewBox="0 0 140 60"><defs><linearGradient id="crg" x1="0" x2="1"><stop offset="0" stop-color="#e9d3a5"/><stop offset=".5" stop-color="#fff7e4"/><stop offset="1" stop-color="#c9a873"/></linearGradient></defs><g fill="url(#crg)" stroke="#8e6b37" stroke-width=".8"><path d="M70 6c10 6 14 18 10 30-4-6-6-14-10-18-4 4-6 12-10 18-4-12 0-24 10-30Z"/><path d="M58 40c-10-2-22 4-30 14 10-2 18 0 26 4 2-6 4-12 4-18ZM82 40c10-2 22 4 30 14-10-2-18 0-26 4-2-6-4-12-4-18Z"/><path d="M40 38c-12-10-26-6-34 2 10 0 16 4 20 10 4-6 8-10 14-12ZM100 38c12-10 26-6 34 2-10 0-16 4-20 10-4-6-8-10-14-12Z"/><circle cx="70" cy="44" r="6"/></g></svg></div>${fl(t,'bl','60%','-34%','-8%',3)}${fl(t,'tr','52%','-32%','14%',5)}</div>`+names+date+sub}
+   case'wash':return`<div class="wsb"></div>`+W('Save the date')+`<div class="wsw hi" style="--d:2"><div class="wsp">${M}</div></div>`+names+date+sub;
    case'script':return`<div class="scf">${DEC.corner(t.flora,t.flC,21)}</div><div class="scf2">${DEC.corner(t.flora,t.flC,6)}</div>`+W('Save the date')+`<h1 class="scn hi" style="--d:2"><span data-k="groomShort">${esc(g)}</span><i>&amp;</i><span data-k="brideShort">${esc(b)}</span></h1>`+date.replace('--d:4','--d:3')+sub.replace('--d:5','--d:4')+`<p class="scq hi" style="--d:5" data-e="sc_q">Hai trái tim, một lời hẹn ước</p>`;
   }}
 // Dấu bưu điện / tem theo bên đang xem (nơi tổ chức + ngày lễ chính)
@@ -2050,6 +2134,13 @@ applyText();loadOV();
 /* ======================= MUSIC: MP3 phát ẩn + YouTube ======================= */
 let player=null,ytReady=null,ytLang=CFG.firstSong.lang,idx=CFG.firstSong.i,playing=false,mode='off',src=null,tab=null;
 let mp3s=(CFG.mp3||[]).slice(),mi=0,firstSong=true;const au=new Audio();au.preload='auto';au.volume=.85;
+// Đoạn hay nhất (thường là điệp khúc) của từng bài, tính sẵn bằng phân tích âm thanh: đoạn lặp lại nhiều + năng lượng cao, căn theo nhịp.
+// Khách thường chỉ nán lại thiệp 1–3 phút, nên mỗi bài vào thẳng đoạn này (nhỏ dần lên trong ~2,5 giây), hết bài chuyển bài khác cũng từ đoạn hay.
+// Bài mới thêm chưa có trong danh sách thì phát từ đầu.
+const HOOK=/*HOOK*/{"Bruno Mars - Just The Way You Are (Official Music Video).mp3":66.5,"Bruno Mars - Marry You (Official Lyric Video).mp3":27.5,"Calum Scott - You Are The Reason (Official Video).mp3":115.2,"Christina Perri - A Thousand Years [Official Music Video].mp3":124.8,"Cưới Nhau Đi Bùi Anh Tuấn Hiền Hồ MV Lyrics HD Lúm.mp3":80.3,"ERIK x Kai Đinh ‘Váy Cưới’ Official MV From the Wedding Ceremony of Ms. Vien Vibi and Mr.Linh.mp3":65.6,"Ed Sheeran - Perfect (Official Music Video).mp3":177.3,"Ed Sheeran Thinking Out Loud Official Music Video.mp3":51.6,"Elvis Presley - Can't Help Falling in Love (Lyrics).mp3":21.4,"Jason Mraz - I'm Yours (Official Video) [4K Remaster].mp3":65.2,"LỄ ĐƯỜNG của Hải Long Salim KAI ĐINH Official MV.mp3":132.5,"Lỡ Thương Nhau Bò Sữa Bay OST Mounter x Nguyễn Hùng Official MV.mp3":56.8,"MV YOON MI RAE 윤미래 You are my world 그대라는 세상 The Legend of The Blue Sea 푸른 바다의 전설 OST Part.2.mp3":128.1,"Maroon 5 - Sugar (Official Music Video).mp3":70.7,"Một đời 14 Casper Bon Nghiêm feat.buitruonglinh Track 03 Album SỐ KHÔNG.mp3":173.1,"Official MV 50 NĂM VỀ SAU ĐẶNG THANH TUYỀN x F47 COVER x MECHILL.mp3":87.7,"Shane Filan - Beautiful In White (Official Video).mp3":178.0,"[MV] Gummy(거미) - You Are My Everything l Descendants of the Sun 태양의 후예 OST.mp3":152.9,"[MV] Yurisangja(유리상자)_May I love you_(사랑해도 될까요_).mp3":70.2,"[도깨비 OST Part 4] 크러쉬 (Crush) - Beautiful MV (ENG Sub).mp3":55.1,"Đức Phúc - Em Đồng Ý (I Do) (feat. 911 & Khắc Hưng) (Official Music Video) _ Valentine 2023.mp3":86.1,"Đức Phúc Ngày Đầu Tiên Official Music Video Valentine 2022.mp3":129.1,"莫文蔚 Karen Mok《慢慢喜歡你》Official Music Video.mp3":199.2}/*/HOOK*/;
+const hookOf=s=>{try{const f=decodeURIComponent(String(s).split(/[?#]/)[0].split('/').pop()).normalize('NFC');return +HOOK[f]||0}catch(_){return 0}};
+let curHook=0,fadeT=0;function fadeIn(){clearInterval(fadeT);let v=0;au.volume=0;fadeT=setInterval(()=>{v=Math.min(.85,v+.035);try{au.volume=v}catch(_){}if(v>=.85)clearInterval(fadeT)},100)}
+au.addEventListener('loadedmetadata',()=>{if(curHook&&au.currentTime<curHook-1.5&&(!isFinite(au.duration)||au.duration>curHook+30))try{au.currentTime=curHook}catch(_){}});
 // Mỗi lần mở link: trộn ngẫu nhiên thứ tự nhạc (phát hết lượt mới lặp lại), bài mở đầu khác bài mở đầu lần trước.
 function mixSongs(){if(src==='mp3'||mp3s.length<2)return;const m=shuffle(mp3s);let last='';try{last=localStorage.getItem('thiep_bai_dau')||''}catch(_){}
   if(m[0].src===last){const j=1+Math.floor(Math.random()*(m.length-1));[m[0],m[j]]=[m[j],m[0]]}mp3s.splice(0,mp3s.length,...m)}
@@ -2076,7 +2167,7 @@ let dockPos=null;
  bar.addEventListener('pointermove',e=>{if(!d0)return;dockPos={r:d0.r-(e.clientX-d0.x),b:d0.b-(e.clientY-d0.y)};place()});bar.addEventListener('pointerup',()=>d0=null);bar.addEventListener('pointercancel',()=>d0=null)}
 addEventListener('resize',place);$('sheet').querySelector('.pn').addEventListener('scroll',()=>mode==='sheet'&&place());
 function mp3Play(i){if(!mp3s.length)return;mi=(i+mp3s.length)%mp3s.length;if(firstSong){firstSong=false;try{localStorage.setItem('thiep_bai_dau',mp3s[mi].src)}catch(_){}}src='mp3';if(pReady&&playing)player.pauseVideo();pending=false;mode='off';place();
-  const u=new URL(mp3s[mi].src,location.href).href;if(au.src!==u)au.src=u;au.play().catch(()=>spin());renderSongs()}
+  const u=new URL(mp3s[mi].src,location.href).href;if(au.src.split('#')[0]!==u){curHook=hookOf(mp3s[mi].src);au.src=curHook?u+'#t='+curHook:u;if(curHook)fadeIn();else{clearInterval(fadeT);au.volume=.85}}au.play().catch(()=>spin());renderSongs()}
 au.addEventListener('ended',()=>{if(src==='mp3')mp3Play(mi+1)});au.addEventListener('play',()=>{spin();renderSongs()});au.addEventListener('pause',()=>{spin();renderSongs()});
 au.addEventListener('error',()=>{if(src==='mp3'&&mp3s.length>1&&au.src)setTimeout(()=>mp3Play(mi+1),400)});
 // Đọc danh sách file nhạc trong thư mục nhac/ của repo GitHub (link dạng <tài khoản>.github.io/<repo>/thiep/), nhớ 30 phút.
@@ -2315,7 +2406,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130134444';
+const BUILD='20261130141830';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
