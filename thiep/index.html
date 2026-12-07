@@ -925,6 +925,11 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 .shdup[hidden]{display:none}.shdup p{margin:0 0 8px}.shdup b{color:var(--head)}
 #shten.warn{border-color:#d9822b!important;box-shadow:0 0 0 3px #d9822b33;animation:shk .4s}@keyframes shk{25%{translate:-5px 0}50%{translate:5px 0}75%{translate:-3px 0}}
 .shl{display:flex;gap:8px;align-items:center;margin-top:4px}.shl[hidden]{display:none}
+.shar{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:14px 0 4px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;text-align:left}.shar[hidden]{display:none}
+.shar input{position:absolute;opacity:0;pointer-events:none}.shar b{display:block;font-weight:600;font-size:14.5px}.shar small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.shar i{width:44px;height:26px;border-radius:999px;background:#cfc6bf;position:relative;transition:.25s}.shar i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:.25s}
+.shar input:checked~i{background:var(--red)}.shar input:checked~i::after{left:21px}.shar input:focus-visible~i{outline:2px solid var(--red);outline-offset:2px}
+.shdb{display:flex;flex-wrap:wrap;gap:8px}.shdb .btn{width:auto!important;margin:0!important}.shdb .btn.ghost{background:transparent!important;color:var(--red)!important;box-shadow:inset 0 0 0 1.5px var(--red)!important}
 .shl .btn{flex:none;width:auto!important;margin:0!important;min-height:42px;padding:0 16px}
 .shl input{flex:1 1 auto;width:auto!important;min-width:0;font-size:13px!important;padding:10px 12px!important;color:var(--mute)!important}
 .rnum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
@@ -1294,12 +1299,13 @@ html.editing .fairy,html.editing .fairyfx{display:none}
       <label class="flab" for="shten">Tên người nhận</label>
       <input id="shten" maxlength="60" placeholder="Ví dụ: Anh Tuấn và gia đình" autocomplete="off" enterkeyhint="done">
       <p class="shh" id="shh0">Để trống nếu gửi vào nhóm, thiệp sẽ ghi “Quý khách”.</p>
+      <label class="shar" id="sharw"><input type="checkbox" id="shar" checked><span><b>Mời cả tiệc áp rạp</b><small id="sharsm"></small></span><i aria-hidden="true"></i></label>
       <div class="flab">Gửi thiệp với tư cách</div>
       <div class="shopt" id="shopt">
         <button type="button" data-shben="trai"><span><b>Nhà trai</b><small>Lễ thành hôn · CN 20/12/2026 · Móng Cái</small></span><i>Gửi ➜</i></button>
         <button type="button" data-shben="gai"><span><b>Nhà gái</b><small>Lễ vu quy · CN 13/12/2026 · Bàu Cạn, Gia Lai</small></span><i>Gửi ➜</i></button>
       </div>
-      <div class="shdup" id="shdup" hidden role="alert"><p id="shdupt"></p><button class="btn sm" type="button" id="shre">Gửi lại link cũ</button></div>
+      <div class="shdup" id="shdup" hidden role="alert"><p id="shdupt"></p><div class="shdb"><button class="btn sm" type="button" id="shre">Gửi lại link cũ</button><button class="btn sm ghost" type="button" id="shnew" hidden>Gửi link mới cho người này</button></div></div>
       <div class="shl" id="shl" hidden><input id="shurl" readonly aria-label="Link thiệp vừa tạo"><button class="btn sm" type="button" id="shcp">Sao chép</button></div>
       <p class="gbmsg" id="shst" role="status"></p>
     </div>
@@ -1338,7 +1344,8 @@ html.editing .fairy,html.editing .fairyfx{display:none}
 (function(){
   var E=null;window.addEventListener('error',function(e){if(!E&&!window.__thiepReady&&e.message)E=e.message+(e.lineno?' · dòng '+e.lineno:'')});
   function q(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search);if(!m)return'';try{return decodeURIComponent(m[1].replace(/\+/g,' '))}catch(_){return m[1]}}
-  var ben=q('ben'),to=q('to').replace(/\s+/g,' ').replace(/^\s|\s$/g,'').slice(0,60),g='Vương',b='Đan';
+  var ben=q('ben'),to=q('to').replace(/\s+/g,' ').replace(/^\s|\s$/g,''),g='Vương',b='Đan';
+  var po=(to.match(/\(/g)||[]).length,pc=(to.match(/\)/g)||[]).length;while(po>pc){to+=')';pc++}to=to.slice(0,62);
   var ns=document.querySelectorAll('#cover [data-k]');
   if(ns.length>=2){ns[0].textContent=ben==='gai'?b:g;ns[1].textContent=ben==='gai'?g:b}
   if(to){var gn=document.getElementById('gn');if(gn)gn.textContent=to}
@@ -1362,7 +1369,7 @@ const CFG={
   groomFather:'Ông Phạm Đức Minh', groomMother:'Bà Khiếu Thị Hoa', brideFather:'', brideMother:'Bà Nguyễn Thị Tám',
   mainTime:'10:30', mainISO:'2026-12-20T10:30:00+07:00',
   events:[
-    {d:'2026-12-19',wd:'Thứ bảy',lunar:'11/11 Bính Ngọ',title:'Tiệc áp rạp',time:'17:00',place:'Nhà trai · Ngõ 6, khu phố Thác Hàn, Móng Cái 2, Quảng Ninh',map:true,start:'20261219T100000Z',end:'20261219T140000Z'},
+    {d:'2026-12-19',wd:'Thứ bảy',lunar:'11/11 Bính Ngọ',title:'Tiệc áp rạp',ar:true,time:'17:00',place:'Nhà trai · Ngõ 6, khu phố Thác Hàn, Móng Cái 2, Quảng Ninh',map:true,start:'20261219T100000Z',end:'20261219T140000Z'},
     {d:'2026-12-20',wd:'Chủ nhật',lunar:'12/11 Bính Ngọ',title:'Lễ thành hôn · Tiệc cưới',time:'10:30',place:'Tư gia nhà trai · Ngõ 6, khu phố Thác Hàn, Móng Cái 2, Quảng Ninh',map:true,main:true,start:'20261220T033000Z',end:'20261220T070000Z'}],
   // ---- BÊN NHÀ GÁI: khách chọn "Nhà gái · Bạn cô dâu" khi mở thiệp (hoặc link có ?ben=gai) sẽ thấy lịch, giờ, địa điểm dưới đây.
   gai:{
@@ -1605,7 +1612,9 @@ document.documentElement.style.setProperty('--heart',svgUrl(`<svg xmlns='http://
 // ---- fill text
 const CFG0=JSON.parse(JSON.stringify(CFG)),EV0=CFG0.events;
 const SIDEK=new Set(['t_lich','lich_lead','moi','thu','ngay','thang','nam','am','gio','noi','diachi','hdate','hsub','v_ten','v_dc','v_note']);
-const SD=()=>side==='gai'?{ev:CFG.gai.events,e0:CFG0.gai.events,p:'evg',iso:CFG.gai.mainISO,home:CFG.gai.home}:{ev:CFG.events,e0:EV0,p:'ev',iso:CFG.mainISO,home:D.home};
+// Link gửi khách có ar=0: khách không được mời tiệc áp rạp → ẩn tiệc áp rạp ở mọi chỗ (lịch, thiệp, xác nhận tham dự…).
+const noAR=new URLSearchParams(location.search).get('ar')==='0',arF=a=>noAR?a.filter(e=>!e.ar):a;
+const SD=()=>side==='gai'?{ev:arF(CFG.gai.events),all:CFG.gai.events,e0:CFG0.gai.events,p:'evg',iso:CFG.gai.mainISO,home:CFG.gai.home}:{ev:arF(CFG.events),all:CFG.events,e0:EV0,p:'ev',iso:CFG.mainISO,home:D.home};
 for(const el of $$('[data-k]')){const k=el.dataset.k;el.textContent=CFG[k]||'';if(!CFG[k]&&el.tagName==='P')el.hidden=true}
 $$('[data-e]').forEach(el=>{if(el.dataset.def==null)el.dataset.def=el.textContent});
 // cấu hình chủ thiệp đã lưu (chữ đã sửa, ảnh tiêu biểu, ảnh thêm, mẫu mặc định) — bản lưu tạm trên máy, cập nhật từ máy chủ ngay sau
@@ -1618,7 +1627,9 @@ const QS=new URLSearchParams(location.search);
 const BENQ=(QS.get('ben')||'').toLowerCase(),benFixed=BENQ==='gai'||BENQ==='trai';let benLast=null;try{const v=localStorage.getItem('thiep_ben');if(v==='gai'||v==='trai')benLast=v}catch(_){}
 let side=benFixed?BENQ:(benLast||'trai');document.documentElement.dataset.ben=side;
 // Tên người nhận (?to=): thiệp chào đúng tên ở bìa, ở tấm thiệp tóm tắt khi mở và ở lời mời.
-const to=(QS.get('to')||'').replace(/\s+/g,' ').trim().slice(0,60)||null;if(to)$('guest').textContent=to;
+// Zalo / Messenger hay bỏ mất dấu ")" ở cuối link khi nhận diện đường dẫn → tên thiếu ngoặc đóng thì tự thêm lại cho đủ.
+const fixParen=t=>{const o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;return o>c?t+')'.repeat(o-c):t};
+const to=fixParen((QS.get('to')||'').replace(/\s+/g,' ').trim()).slice(0,62)||null;if(to)$('guest').textContent=to;
 
 
 /* ======================= BỘ ẢNH THEO CHỦ ĐỀ ======================= */
@@ -1749,7 +1760,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 function watchRv(root){$$('.rv:not(.in)',root).forEach(el=>io.observe(el))}
 // ---- events (home cards + timeline tab)
 const gcal=e=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.title+' · '+CFG.groom+' & '+CFG.bride)}&dates=${e.start}/${e.end}&location=${encodeURIComponent(e.place)}&details=${encodeURIComponent('Thiệp cưới: '+location.href.split('?')[0])}`;
-function renderEvents(){const S=SD(),E=(e,i,f)=>`data-e="${S.p}${i}_${f}" data-def="${esc(S.e0[i][f])}"`;
+function renderEvents(){const S=SD(),E=(e,i0,f)=>{const i=S.all.indexOf(e);return`data-e="${S.p}${i}_${f}" data-def="${esc(S.e0[i][f])}"`};
   $('evs').innerHTML=S.ev.map((e,i)=>{const [y,m,d]=e.d.split('-');return`<div class="evc rv"><h3 ${E(e,i,'title')}>${esc(e.title)}</h3><div class="tm" ${E(e,i,'time')}>${esc(e.time)}</div><div class="dl">${esc(e.wd)}, ${d}/${m}/${y}</div><div class="lu">Âm lịch ${esc(e.lunar)}</div><p class="pl" ${E(e,i,'place')}>${esc(e.place)}</p><div class="btns">${e.start?`<a class="btn sm" target="_blank" rel="noopener" href="${gcal(e)}">Thêm vào lịch</a>`:''}${e.map?'<button class="btn red sm" type="button" data-go="map">Chỉ đường</button>':''}</div></div>`}).join('');
   $('tl').innerHTML=S.ev.map((e,i)=>{const [y,m,d]=e.d.split('-');return`<div class="ev rv${e.main?' main':''}"><div class="dt"><b>${d}.${m}</b><span>${esc(e.wd)} · âm lịch ${esc(e.lunar)}</span></div><h3 ${E(e,i,'title')}>${esc(e.title)}</h3><p>Thời gian: <b ${E(e,i,'time')}>${esc(e.time)}</b></p><p ${E(e,i,'place')}>${esc(e.place)}</p><div class="btns">${e.start?`<a class="btn sm" target="_blank" rel="noopener" href="${gcal(e)}">Thêm vào lịch</a>`:''}${e.map?'<button class="btn red sm" type="button" data-go="map">Chỉ đường</button>':''}</div></div>`}).join('');
   if(views)watchRv(views[cur]);if(editing)refreshEditable()}
@@ -1826,7 +1837,7 @@ function shSave(e){const h=shHist().filter(x=>!(x.k===e.k&&x.b===e.b));h.unshift
 let shLast=null,shHit=null;
 const shName=()=>$('shten').value.replace(/\s+/g,' ').trim().slice(0,60);
 function shReset(msg){$('shl').hidden=true;$('shdup').hidden=true;$('shten').classList.remove('warn');$$('#shopt button').forEach(b=>b.classList.remove('done'));$('shst').textContent=msg||''}
-$('share').addEventListener('click',()=>{shLast=null;shHit=null;shReset('');shPing(true);const n=shHist().length;$('shh0').textContent='Để trống nếu gửi vào nhóm, thiệp sẽ ghi “Quý khách”.'+(n?` Máy này đã tạo ${n} link theo tên.`:'');mdl('sharem',true);setTimeout(()=>{try{$('shten').focus({preventScroll:true})}catch(_){}},450)});
+$('share').addEventListener('click',()=>{shLast=null;shHit=null;shReset('');shPing(true);sharInfo();const n=shHist().length;$('shh0').textContent='Để trống nếu gửi vào nhóm, thiệp sẽ ghi “Quý khách”.'+(n?` Máy này đã tạo ${n} link theo tên.`:'');mdl('sharem',true);setTimeout(()=>{try{$('shten').focus({preventScroll:true})}catch(_){}},450)});
 $('shten').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('shten').addEventListener('focus',()=>shPing());
 $('shten').addEventListener('input',()=>{$('shten').classList.remove('warn');$('shdup').hidden=true;if(shLast&&shName()!==shLast.nm)shReset('Tên đã đổi · bấm “Gửi” ở bên dưới để tạo link mới cho tên này.')});
@@ -1837,20 +1848,33 @@ let shOK=null,shPingT=0;
 async function shPing(force){if(!force&&shOK!==null&&Date.now()-shPingT<20000)return;shPingT=Date.now();
   try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),3500);const r=await fetch(SHARE_BASE+'ok?t='+Date.now(),{cache:'no-store',signal:c.signal});clearTimeout(tm);shOK=r.ok&&(await r.text()).trim()==='ok'}catch(_){shOK=false}}
 const shUse=url=>shOK===false&&url.startsWith(SHARE_BASE)?GH_BASE+url.slice(SHARE_BASE.length):url;
-const shareLink=(ben,nm)=>(shOK===false?GH_BASE:SHARE_BASE)+'?ben='+ben+(nm?'&to='+encodeURIComponent(nm):'');
+// Mã hoá cả ( ) ! * ' . ~ và để "ben=…" ở cuối link: Zalo / Messenger không còn cắt mất ký tự cuối của tên (ví dụ dấu ")").
+const encQ=v=>encodeURIComponent(v).replace(/[!'()*.~]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
+const evAR=b=>(b==='gai'?CFG.gai.events:CFG.events).filter(e=>e.ar);
+const shareLink=(ben,nm,ar)=>(shOK===false?GH_BASE:SHARE_BASE)+'?'+(nm?'to='+encQ(nm)+'&':'')+(ar===false&&evAR(ben).length?'ar=0&':'')+'ben='+ben;
+const shAR=()=>$('shar').checked;
+function sharInfo(){const L=[...evAR('trai').map(e=>['nhà trai',e]),...evAR('gai').map(e=>['nhà gái',e])];$('sharw').hidden=!L.length;
+  $('sharsm').textContent=L.map(([w,e])=>`${e.time} ${e.wd.toLowerCase()} ${+e.d.slice(8)}/${+e.d.slice(5,7)} · ${w}`).join(' · ')+(shAR()?' · khách thấy lịch tiệc áp rạp':' · khách chỉ thấy lễ chính')}
+$('shar').addEventListener('change',()=>{sharInfo();if(shLast)shReset('Đã đổi lựa chọn tiệc áp rạp · bấm “Gửi” ở bên dưới để tạo link mới.');shLast=null});
+const arTxt=(b,a)=>evAR(b).length?(a===false?', không kèm tiệc áp rạp':', có tiệc áp rạp'):'';
 async function shareCopy(url){try{await navigator.clipboard.writeText(url);return true}catch(_){const i=$('shurl');i.select();try{return document.execCommand('copy')}catch(__){return false}}}
-async function shSend(ben,nm,url){url=shUse(url);const fb=url.startsWith(GH_BASE)&&!url.startsWith(SHARE_BASE),note=fb?' (Trạm xem trước có tên đang không phản hồi nên mình dùng link chung trên GitHub — khách vẫn được chào đúng tên khi mở.)':'';const g=ben==='gai',names=g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort,S=g?CFG.gai:CFG.trai;
+async function shSend(ben,nm,url,ar){url=shUse(url);const fb=url.startsWith(GH_BASE)&&!url.startsWith(SHARE_BASE),note=fb?' (Trạm xem trước có tên đang không phản hồi nên mình dùng link chung trên GitHub — khách vẫn được chào đúng tên khi mở.)':'';const g=ben==='gai',names=g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort,S=g?CFG.gai:CFG.trai;
   const text=`Trân trọng kính mời ${nm||'bạn'} tới dự ${g?'lễ vu quy':'lễ thành hôn'} của ${names} vào ${S.cdate} ♥`;
   $$('#shopt button').forEach(x=>x.classList.toggle('done',x.dataset.shben===ben));$('shurl').value=url;$('shl').hidden=false;const st=$('shst');st.textContent='';
-  if(navigator.share){try{await navigator.share({title:'Thiệp cưới '+names,text,url});st.textContent='Đã gửi thiệp'+(nm?' cho '+nm:'')+' ♥'+note;return}catch(err){if(err&&err.name==='AbortError'){st.textContent='Link đã sẵn sàng, bấm Sao chép nếu muốn dán vào tin nhắn.'+note;return}}}
-  st.textContent=((await shareCopy(url))?'Đã sao chép link. Dán vào Zalo / Messenger để gửi nhé.':'Bạn giữ vào ô link để sao chép nhé.')+note}
+  const at=ar===false&&evAR(ben).length?' (không kèm tiệc áp rạp)':'';
+  if(navigator.share){try{await navigator.share({title:'Thiệp cưới '+names,text,url});st.textContent='Đã gửi thiệp'+(nm?' cho '+nm:'')+at+' ♥'+note;return}catch(err){if(err&&err.name==='AbortError'){st.textContent='Link đã sẵn sàng, bấm Sao chép nếu muốn dán vào tin nhắn.'+note;return}}}
+  st.textContent=((await shareCopy(url))?'Đã sao chép link'+at+'. Dán vào Zalo / Messenger để gửi nhé.':'Bạn giữ vào ô link để sao chép nhé.')+note}
 $('shopt').addEventListener('click',async e=>{const b=e.target.closest('[data-shben]');if(!b)return;const ben=b.dataset.shben,nm=shName(),k=shKey(nm);
   if(nm&&!(shLast&&shLast.k===k)){const hit=shHist().find(x=>x.k===k);
     if(hit){shHit=hit;const d=new Date(hit.t);$('shdupt').innerHTML='';const p=$('shdupt');
-      p.append('Tên “',Object.assign(document.createElement('b'),{textContent:hit.n}),`” đã có link (${hit.b==='gai'?'nhà gái':'nhà trai'}, ${d.toLocaleDateString('vi-VN')}). Nếu là người khác, bạn thêm chút chi tiết cho khác đi, ví dụ “${hit.n} (Hà Nội)” hoặc “${hit.n} và gia đình”. Nếu đúng là gửi lại cho người này, bấm “Gửi lại link cũ”.`);
-      $('shdup').hidden=false;$('shl').hidden=true;$('shst').textContent='';const i=$('shten');i.classList.remove('warn');void i.offsetWidth;i.classList.add('warn');return}}
-  const url=shareLink(ben,nm);if(nm){shSave({n:nm,k,b:ben,u:url,t:Date.now()});shLast={nm,k,url}}await shSend(ben,nm,url)});
-$('shre').addEventListener('click',async()=>{if(!shHit)return;$('shdup').hidden=true;$('shten').classList.remove('warn');shLast={nm:shName(),k:shHit.k,url:shHit.u};await shSend(shHit.b,shHit.n,shHit.u)});
+      const same=hit.b===ben&&(hit.a!==false)===shAR();shHit.nb=ben;
+      p.append('Tên “',Object.assign(document.createElement('b'),{textContent:hit.n}),`” đã có link (${hit.b==='gai'?'nhà gái':'nhà trai'}${arTxt(hit.b,hit.a)}, ${d.toLocaleDateString('vi-VN')}). Nếu là người khác, bạn thêm chút chi tiết cho khác đi, ví dụ “${hit.n} (Hà Nội)” hoặc “${hit.n} và gia đình”. Nếu đúng là gửi lại cho người này, bấm “Gửi lại link cũ”`+(same?'.':` hoặc “Gửi link mới cho người này” để gửi theo lựa chọn vừa bấm (${ben==='gai'?'nhà gái':'nhà trai'}${arTxt(ben,shAR())}).`));
+      $('shnew').hidden=same;$('shdup').hidden=false;$('shl').hidden=true;$('shst').textContent='';const i=$('shten');i.classList.remove('warn');void i.offsetWidth;i.classList.add('warn');return}}
+  const ar=shAR(),url=shareLink(ben,nm,ar);if(nm){shSave({n:nm,k,b:ben,a:ar,u:url,t:Date.now()});shLast={nm,k,url}}await shSend(ben,nm,url,ar)});
+// Gửi lại: dựng lại link từ tên + bên + lựa chọn áp rạp đã lưu (theo cách mã hoá mới, không bị Zalo cắt chữ)
+$('shre').addEventListener('click',async()=>{if(!shHit)return;$('shdup').hidden=true;$('shten').classList.remove('warn');const url=shareLink(shHit.b,shHit.n,shHit.a);shLast={nm:shName(),k:shHit.k,url};await shSend(shHit.b,shHit.n,url,shHit.a)});
+$('shnew').addEventListener('click',async()=>{if(!shHit)return;$('shdup').hidden=true;$('shten').classList.remove('warn');const ben=shHit.nb||shHit.b,ar=shAR(),url=shareLink(ben,shHit.n,ar);
+  shSave({n:shHit.n,k:shHit.k,b:ben,a:ar,u:url,t:Date.now()});shLast={nm:shName(),k:shHit.k,url};await shSend(ben,shHit.n,url,ar)});
 $('shcp').addEventListener('click',async()=>{$('shst').textContent=(await shareCopy($('shurl').value))?'Đã sao chép link ♥':'Bạn giữ vào ô link để sao chép nhé.'});
 
 /* ======================= BÌA THIỆP + HIỆU ỨNG MỞ ======================= */
@@ -2569,7 +2593,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261130161036';
+const BUILD='20261207121934';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
