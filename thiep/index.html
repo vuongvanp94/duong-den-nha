@@ -1840,7 +1840,8 @@ function shReset(msg){$('shl').hidden=true;$('shdup').hidden=true;$('shten').cla
 $('share').addEventListener('click',()=>{shLast=null;shHit=null;shReset('');shPing(true);sharInfo();const n=shHist().length;$('shh0').textContent='Để trống nếu gửi vào nhóm, thiệp sẽ ghi “Quý khách”.'+(n?` Máy này đã tạo ${n} link theo tên.`:'');mdl('sharem',true);setTimeout(()=>{try{$('shten').focus({preventScroll:true})}catch(_){}},450)});
 $('shten').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('shten').addEventListener('focus',()=>shPing());
-$('shten').addEventListener('input',()=>{$('shten').classList.remove('warn');$('shdup').hidden=true;if(shLast&&shName()!==shLast.nm)shReset('Tên đã đổi · bấm “Gửi” ở bên dưới để tạo link mới cho tên này.')});
+$('shten').addEventListener('blur',()=>shPre(true));
+$('shten').addEventListener('input',()=>{shPre();$('shten').classList.remove('warn');$('shdup').hidden=true;if(shLast&&shName()!==shLast.nm)shReset('Tên đã đổi · bấm “Gửi” ở bên dưới để tạo link mới cho tên này.')});
 // Link gửi đi qua trạm chuyển tiếp Cloudflare: Zalo/Facebook hiện "Thiệp cưới Vương & Đan gửi tới <tên>", bấm vào thì chuyển ngay sang thiệp trên GitHub.
 // Dự phòng: mở khung Gửi thiệp là hỏi thử trạm (/ok). Trạm không trả lời trong 3,5 giây → tự dùng link chung trên GitHub.
 const SHARE_BASE='https://thiep.vuongvanp-94.workers.dev/',GH_BASE=location.origin+location.pathname.replace(/index\.html$/,'');
@@ -1855,10 +1856,20 @@ const shareLink=(ben,nm,ar)=>(shOK===false?GH_BASE:SHARE_BASE)+'?'+(nm?'to='+enc
 const shAR=()=>$('shar').checked;
 function sharInfo(){const L=[...evAR('trai').map(e=>['nhà trai',e]),...evAR('gai').map(e=>['nhà gái',e])];$('sharw').hidden=!L.length;
   $('sharsm').textContent=L.map(([w,e])=>`${e.time} ${e.wd.toLowerCase()} ${+e.d.slice(8)}/${+e.d.slice(5,7)} · ${w}`).join(' · ')+(shAR()?' · khách thấy lịch tiệc áp rạp':' · khách chỉ thấy lễ chính')}
-$('shar').addEventListener('change',()=>{sharInfo();if(shLast)shReset('Đã đổi lựa chọn tiệc áp rạp · bấm “Gửi” ở bên dưới để tạo link mới.');shLast=null});
+$('shar').addEventListener('change',()=>{sharInfo();shPre(true);if(shLast)shReset('Đã đổi lựa chọn tiệc áp rạp · bấm “Gửi” ở bên dưới để tạo link mới.');shLast=null});
 const arTxt=(b,a)=>evAR(b).length?(a===false?', không kèm tiệc áp rạp':', có tiệc áp rạp'):'';
+// Link ngắn, dễ nhìn: thiep.vuongvanp-94.workers.dev/em-san — trạm lưu tên khách + bên + áp rạp, trả về đường dẫn theo tên không dấu.
+// Tạo sẵn ở nền khi gõ xong tên (cho cả hai bên) để bấm "Gửi" là chia sẻ được ngay; trạm không trả lời thì dùng link dài như cũ.
+const shCache=new Map(),arN=(ben,ar)=>evAR(ben).length?ar!==false:true;
+function mkShort(ben,nm,ar){if(!nm||shOK===false)return Promise.resolve(null);ar=arN(ben,ar);const key=ben+'|'+(ar?1:0)+'|'+nm;if(shCache.has(key))return shCache.get(key);
+  const p=(async()=>{try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);const r=await fetch(SHARE_BASE+'n',{method:'POST',body:JSON.stringify({to:nm,ben,ar}),signal:c.signal});clearTimeout(tm);if(!r.ok)throw 0;const j=await r.json();if(!j.slug)throw 0;return SHARE_BASE+j.slug}catch(_){shCache.delete(key);return null}})();
+  shCache.set(key,p);return p}
+// chỉ tạo sẵn cho bên hay gửi nhất trên máy này (mặc định nhà trai), để hai bên không giành nhau đường dẫn đẹp
+const shSide=()=>{try{return localStorage.getItem('thiep_ben_gui')==='gai'?'gai':'trai'}catch(_){return'trai'}};
+let shPreT=0;function shPre(now){clearTimeout(shPreT);shPreT=setTimeout(()=>{const nm=shName();if(nm.length>1)mkShort(shSide(),nm,shAR())},now?0:900)}
+async function pickUrl(ben,nm,ar){const long=shareLink(ben,nm,ar);if(!nm)return long;const s=await Promise.race([mkShort(ben,nm,ar),new Promise(r=>setTimeout(()=>r(null),2500))]);return s||long}
 async function shareCopy(url){try{await navigator.clipboard.writeText(url);return true}catch(_){const i=$('shurl');i.select();try{return document.execCommand('copy')}catch(__){return false}}}
-async function shSend(ben,nm,url,ar){url=shUse(url);const fb=url.startsWith(GH_BASE)&&!url.startsWith(SHARE_BASE),note=fb?' (Trạm xem trước có tên đang không phản hồi nên mình dùng link chung trên GitHub — khách vẫn được chào đúng tên khi mở.)':'';const g=ben==='gai',names=g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort,S=g?CFG.gai:CFG.trai;
+async function shSend(ben,nm,url,ar){if(shOK===false&&url.startsWith(SHARE_BASE))url=shareLink(ben,nm,ar);const fb=url.startsWith(GH_BASE)&&!url.startsWith(SHARE_BASE),note=fb?' (Trạm xem trước có tên đang không phản hồi nên mình dùng link chung trên GitHub — khách vẫn được chào đúng tên khi mở.)':'';const g=ben==='gai',names=g?CFG.brideShort+' & '+CFG.groomShort:CFG.groomShort+' & '+CFG.brideShort,S=g?CFG.gai:CFG.trai;
   const text=`Trân trọng kính mời ${nm||'bạn'} tới dự ${g?'lễ vu quy':'lễ thành hôn'} của ${names} vào ${S.cdate} ♥`;
   $$('#shopt button').forEach(x=>x.classList.toggle('done',x.dataset.shben===ben));$('shurl').value=url;$('shl').hidden=false;const st=$('shst');st.textContent='';
   const at=ar===false&&evAR(ben).length?' (không kèm tiệc áp rạp)':'';
@@ -1870,10 +1881,11 @@ $('shopt').addEventListener('click',async e=>{const b=e.target.closest('[data-sh
       const same=hit.b===ben&&(hit.a!==false)===shAR();shHit.nb=ben;
       p.append('Tên “',Object.assign(document.createElement('b'),{textContent:hit.n}),`” đã có link (${hit.b==='gai'?'nhà gái':'nhà trai'}${arTxt(hit.b,hit.a)}, ${d.toLocaleDateString('vi-VN')}). Nếu là người khác, bạn thêm chút chi tiết cho khác đi, ví dụ “${hit.n} (Hà Nội)” hoặc “${hit.n} và gia đình”. Nếu đúng là gửi lại cho người này, bấm “Gửi lại link cũ”`+(same?'.':` hoặc “Gửi link mới cho người này” để gửi theo lựa chọn vừa bấm (${ben==='gai'?'nhà gái':'nhà trai'}${arTxt(ben,shAR())}).`));
       $('shnew').hidden=same;$('shdup').hidden=false;$('shl').hidden=true;$('shst').textContent='';const i=$('shten');i.classList.remove('warn');void i.offsetWidth;i.classList.add('warn');return}}
-  const ar=shAR(),url=shareLink(ben,nm,ar);if(nm){shSave({n:nm,k,b:ben,a:ar,u:url,t:Date.now()});shLast={nm,k,url}}await shSend(ben,nm,url,ar)});
+  try{localStorage.setItem('thiep_ben_gui',ben)}catch(_){}
+  const ar=shAR(),url=await pickUrl(ben,nm,ar);if(nm){shSave({n:nm,k,b:ben,a:ar,u:url,t:Date.now()});shLast={nm,k,url}}await shSend(ben,nm,url,ar)});
 // Gửi lại: dựng lại link từ tên + bên + lựa chọn áp rạp đã lưu (theo cách mã hoá mới, không bị Zalo cắt chữ)
-$('shre').addEventListener('click',async()=>{if(!shHit)return;$('shdup').hidden=true;$('shten').classList.remove('warn');const url=shareLink(shHit.b,shHit.n,shHit.a);shLast={nm:shName(),k:shHit.k,url};await shSend(shHit.b,shHit.n,url,shHit.a)});
-$('shnew').addEventListener('click',async()=>{if(!shHit)return;$('shdup').hidden=true;$('shten').classList.remove('warn');const ben=shHit.nb||shHit.b,ar=shAR(),url=shareLink(ben,shHit.n,ar);
+$('shre').addEventListener('click',async()=>{if(!shHit)return;$('shdup').hidden=true;$('shten').classList.remove('warn');const url=await pickUrl(shHit.b,shHit.n,shHit.a);shLast={nm:shName(),k:shHit.k,url};await shSend(shHit.b,shHit.n,url,shHit.a)});
+$('shnew').addEventListener('click',async()=>{if(!shHit)return;$('shdup').hidden=true;$('shten').classList.remove('warn');const ben=shHit.nb||shHit.b,ar=shAR(),url=await pickUrl(ben,shHit.n,ar);
   shSave({n:shHit.n,k:shHit.k,b:ben,a:ar,u:url,t:Date.now()});shLast={nm:shName(),k:shHit.k,url};await shSend(ben,shHit.n,url,ar)});
 $('shcp').addEventListener('click',async()=>{$('shst').textContent=(await shareCopy($('shurl').value))?'Đã sao chép link ♥':'Bạn giữ vào ô link để sao chép nhé.'});
 
@@ -2593,7 +2605,7 @@ $('locateG').addEventListener('click',async()=>{initMapG();if(INAPP&&!navigator.
 setSide(side,{save:false,init:true});
 // ---- Tự cập nhật: mỗi lần mở thiệp (và khi quay lại tab) hỏi ban.json xem có bản mới hơn không.
 // Còn ở bìa thiệp → tải ngay bản mới (khách không kịp thấy). Đã vào trong thiệp → hiện nút nhỏ "Cập nhật", không làm gián đoạn.
-const BUILD='20261207121934';
+const BUILD='20261208100804';
 (function(){if(!/^\d{14}$/.test(BUILD)||location.protocol==='file:')return;let last=0,shown=false;
   const fresh=v=>{const u=new URL(location.href);u.searchParams.set('v',v);try{sessionStorage.setItem('thiep_upd',v+'|'+Date.now())}catch(_){}location.replace(u.href)};
   const tried=v=>{try{const [x,t]=(sessionStorage.getItem('thiep_upd')||'').split('|');return x===v&&Date.now()-(+t||0)<60000}catch(_){return false}};
