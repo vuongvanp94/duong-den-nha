@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Thiep cuoi Vuong Dan//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Đám cưới Vương & Đan
+BEGIN:VEVENT
+UID:gai-13-2026@thiep-vuong-dan
+DTSTAMP:20261214T164939Z
+DTSTART:20261213T020000Z
+DTEND:20261213T070000Z
+SUMMARY:Lễ vu quy · Tiệc cưới Đan & Vương
+LOCATION:Tư gia nhà gái · Thôn Tân Lạc\, xã Bàu Cạn\, tỉnh G
+ ia Lai
+DESCRIPTION:Thiệp cưới\, đường đi và lịch: https://vuongvanp9
+ 4.github.io/duong-den-nha/thiep/?ben=gai
+URL:https://vuongvanp94.github.io/duong-den-nha/thiep/?ben=gai
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Ngày mai: Lễ vu quy · Tiệc cưới Đan & Vương
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:2 tiếng nữa: Lễ vu quy · Tiệc cưới Đan & Vương
+END:VALARM
+END:VEVENT
+END:VCALENDAR

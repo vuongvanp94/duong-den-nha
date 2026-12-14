@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Thiep cuoi Vuong Dan//VI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Đám cưới Vương & Đan
+BEGIN:VEVENT
+UID:trai-20-2026@thiep-vuong-dan
+DTSTAMP:20261214T164939Z
+DTSTART:20261220T033000Z
+DTEND:20261220T070000Z
+SUMMARY:Lễ thành hôn · Tiệc cưới Vương & Đan
+LOCATION:Tư gia nhà trai · Ngõ 6\, khu phố Thác Hàn\, Móng Cái 2
+ \, Quảng Ninh
+DESCRIPTION:Thiệp cưới\, đường đi và lịch: https://vuongvanp9
+ 4.github.io/duong-den-nha/thiep/?ben=trai
+URL:https://vuongvanp94.github.io/duong-den-nha/thiep/?ben=trai
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P1D
+DESCRIPTION:Ngày mai: Lễ thành hôn · Tiệc cưới Vương & Đan
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT2H
+DESCRIPTION:2 tiếng nữa: Lễ thành hôn · Tiệc cưới Vương & 
+ Đan
+END:VALARM
+END:VEVENT
+END:VCALENDAR
